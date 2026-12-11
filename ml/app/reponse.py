@@ -12,7 +12,7 @@ TEXTES = json.loads((Path(__file__).parent / "textes.json").read_text(encoding="
 CLE_NOM = {Langue.DARIJA: "dar", Langue.ARABE: "ar", Langue.FRANCAIS: "fr", Langue.ANGLAIS: "en"}
 CATALOGUE = {c["id"]: c for c in _json("crops.json")}
 CULTURES = {c.code: c for c in cultures()}
-# En dessous d'une saison sur deux, on ne conseille pas la culture : on le dit. Seuil produit, à confirmer.
+# En dessous d'une saison sur deux, on ne conseille pas la culture : on le dit. Seuil produit, confirmé le 11/12/2026.
 SEUIL_CONSEIL = 0.5
 
 

@@ -21,3 +21,17 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt 
 - « Bonne saison » = rendement relatif FAO ≥ 80 %. C'est une **simulation** sur le climat réel de NASA POWER, pas un rendement observé.
 - Le test final (2016-17 à 2023-24) **a été ouvert le 11/12/2026** (`rapport/evaluation.json`). Il ne doit plus servir à choisir ou à régler un modèle.
 - Hypothèses : sol moyen de 1 m, culture pluviale, paramètres des cultures non vérifiés (`docs/FAO_CHECKLIST.md`).
+
+## Corpus du classifieur de langue
+Téléchargés par `python -m entrainement.corpus_langue` dans `corpus/`, **hors de Git**. Licences vérifiées le 11/12/2026.
+
+| Corpus | Langues utilisées | Licence | Auteurs et source |
+|---|---|---|---|
+| DODa (Darija Open Dataset) | darija (arabe et latin), anglais | **CC BY-NC 4.0** | Aissam Outchakoucht et Hamza Es-Samaali, [GitHub](https://github.com/darija-open-dataset/dataset), [article](https://arxiv.org/abs/2405.13016) |
+| MASSIVE 1.1 | arabe (ar-SA), français, anglais | CC BY 4.0 | FitzGerald et al., Amazon, 2022, [GitHub](https://github.com/alexa/massive) ; issu de SLURP |
+| Tatoeba | arabe, français, darija | CC BY 2.0 FR | Contributeurs de [Tatoeba](https://tatoeba.org/en/downloads) |
+| OLDI-Seed | darija, français, anglais | CC BY-SA 4.0 | Open Language Data Initiative, à partir de NLLB-Seed, [Hugging Face](https://huggingface.co/datasets/openlanguagedata/oldi_seed) |
+
+- **Usage non commercial** : DODa interdit l'usage commercial. Le classifieur est entraîné dessus : avant toute commercialisation de SAMA, demander l'accord des auteurs ou réentraîner sans DODa.
+- L'article de 2021 parle de licence MIT ; le fichier `LICENSE` actuel du dépôt dit CC BY-NC 4.0. C'est lui qui compte.
+- Modifications : phrases normalisées (minuscules, sans ponctuation ni voyelles arabes), dédoublonnées et échantillonnées.
