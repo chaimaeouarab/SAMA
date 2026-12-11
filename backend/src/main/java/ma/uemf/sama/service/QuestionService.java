@@ -125,11 +125,17 @@ public class QuestionService {
         List<ClimatCalcul.Saison> saisons = ClimatCalcul.saisons(jours, parcelle.getDonneesJusquAu());
 
         Map<String, Object> c = new LinkedHashMap<>();
-        c.put("parcelle", Map.of("latitude", parcelle.getLatitude(), "longitude", parcelle.getLongitude(),
-                "superficie", parcelle.getSuperficie() == null ? 0 : parcelle.getSuperficie()));
+        Map<String, Object> lieu = new LinkedHashMap<>();
+        lieu.put("latitude", parcelle.getLatitude());
+        lieu.put("longitude", parcelle.getLongitude());
+        lieu.put("altitude", parcelle.getAltitude());
+        lieu.put("superficie", parcelle.getSuperficie());
+        c.put("parcelle", lieu);
         c.put("donneesJusquAu", parcelle.getDonneesJusquAu());
         c.put("saisons", saisons.stream().filter(ClimatCalcul.Saison::complete).toList());
         c.put("saisonEnCours", ClimatCalcul.saisonEnCours(jours, parcelle.getDonneesJusquAu()));
+
+        c.put("climat", SerieClimat.depuis(jours));
 
         List<Map<String, Object>> acts = new ArrayList<>();
         for (Activite a : activites.findTop10ByParcelleIdOrderByDateDescIdDesc(parcelle.getId())) {

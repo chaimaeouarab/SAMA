@@ -1,0 +1,9 @@
+numpy==2.5.5
+scikit-learn==1.10.0
+joblib==1.6.0
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+# Tests
+pytest==9.2.0
+httpx==0.29.0

@@ -29,6 +29,10 @@ public class NasaPowerClient {
                        Double vent, Double rayonnement) {
     }
 
+    /** Réponse NASA : altitude de la maille (m, null si absente) et journées triées par date. */
+    public record Releve(Double altitude, List<Jour> jours) {
+    }
+
     private final RestClient client;
     private final String url;
 
@@ -37,7 +41,7 @@ public class NasaPowerClient {
         this.url = props.nasa().url();
     }
 
-    public List<Jour> telecharger(double lat, double lon, LocalDate debut, LocalDate fin) {
+    public Releve telecharger(double lat, double lon, LocalDate debut, LocalDate fin) {
         String adresse = url + "?parameters=" + PARAMETRES + "&community=AG"
                 + "&longitude=" + arrondi(lon) + "&latitude=" + arrondi(lat)
                 + "&start=" + debut.format(FORMAT) + "&end=" + fin.format(FORMAT) + "&format=JSON";
@@ -47,7 +51,7 @@ public class NasaPowerClient {
         } catch (RestClientException e) {
             throw new NasaIndisponibleException("NASA POWER ne répond pas : " + e.getMessage(), e);
         }
-        return lire(racine);
+        return new Releve(altitude(racine), lire(racine));
     }
 
     /** Transforme la réponse JSON de NASA en une liste de jours triée. Séparé pour être testé. */
@@ -66,6 +70,12 @@ public class NasaPowerClient {
         }
         jours.sort((a, b) -> a.date().compareTo(b.date()));
         return jours;
+    }
+
+    /** NASA renvoie geometry.coordinates = [longitude, latitude, altitude]. */
+    static Double altitude(JsonNode racine) {
+        JsonNode z = racine.path("geometry").path("coordinates").path(2);
+        return z.isNumber() && z.asDouble() > VALEUR_MANQUANTE ? z.asDouble() : null;
     }
 
     private static Double valeur(JsonNode p, String parametre, String cle) {

@@ -34,6 +34,13 @@ class NasaPowerClientLectureTest {
     }
 
     @Test
+    void lAltitudeDeLaMailleEstLue() throws Exception {
+        assertThat(NasaPowerClient.altitude(json.readTree("{\"geometry\":{\"coordinates\":[-5.3,33.72,1377.16]}}")))
+                .isEqualTo(1377.16);
+        assertThat(NasaPowerClient.altitude(json.readTree("{}"))).isNull();
+    }
+
+    @Test
     void uneReponseInattendueEstRefusee() throws Exception {
         assertThatThrownBy(() -> NasaPowerClient.lire(json.readTree("{\"messages\":[\"erreur\"]}")))
                 .isInstanceOf(NasaPowerClient.NasaIndisponibleException.class);

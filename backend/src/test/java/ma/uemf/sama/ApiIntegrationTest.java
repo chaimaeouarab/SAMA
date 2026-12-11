@@ -59,7 +59,7 @@ class ApiIntegrationTest {
                 boolean recent = d.isAfter(fin.minusDays(3));
                 jours.add(new NasaPowerClient.Jour(d, recent ? null : 2.0, 8.0, 20.0, 60.0, 2.0, 15.0));
             }
-            return jours;
+            return new NasaPowerClient.Releve(1377.0, jours);
         });
         when(ia.detecterLangue(anyString())).thenReturn(Langue.FRANCAIS);
         when(ia.transcrire(any(), any())).thenReturn(new IaClient.Transcription("wach nzra3 l9am7 had l3am?", Langue.DARIJA));

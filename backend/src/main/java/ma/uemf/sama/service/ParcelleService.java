@@ -103,7 +103,11 @@ public class ParcelleService {
         if (debut.isAfter(hier)) {
             return 0;
         }
-        List<NasaPowerClient.Jour> jours = nasa.telecharger(p.getLatitude(), p.getLongitude(), debut, hier);
+        NasaPowerClient.Releve releve = nasa.telecharger(p.getLatitude(), p.getLongitude(), debut, hier);
+        List<NasaPowerClient.Jour> jours = releve.jours();
+        if (releve.altitude() != null) {
+            p.setAltitude(releve.altitude());
+        }
         LocalDate dernier = dernierJourComplet(jours);
         List<DonneeClimatique> aSauver = new ArrayList<>();
         for (NasaPowerClient.Jour j : jours) {

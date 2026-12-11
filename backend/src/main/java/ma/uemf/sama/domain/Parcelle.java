@@ -25,6 +25,9 @@ public class Parcelle {
     @Column(nullable = false)
     private double longitude;
 
+    /** Altitude (m) de la maille NASA, pas du champ. Null si NASA ne l'a pas donnée. */
+    private Double altitude;
+
     /** Surface en hectares, facultative. */
     private Double superficie;
 
@@ -51,6 +54,8 @@ public class Parcelle {
     public String getNom() { return nom; }
     public double getLatitude() { return latitude; }
     public double getLongitude() { return longitude; }
+    public Double getAltitude() { return altitude; }
+    public void setAltitude(Double a) { this.altitude = a; }
     public Double getSuperficie() { return superficie; }
     public Instant getDateLocalisation() { return dateLocalisation; }
     public LocalDate getDonneesJusquAu() { return donneesJusquAu; }
