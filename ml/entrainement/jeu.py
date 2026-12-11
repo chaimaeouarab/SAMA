@@ -47,11 +47,13 @@ def _prolongement(m, i, k, c):
     return float((ry >= SEUIL_BONNE_SAISON).mean())
 
 
-def construire():
-    """Renvoie (X, y, infos). `infos` est un tableau structuré pour les découpages et les références."""
+def construire(ms=None, premiere=SAISONS_PASSEES_MIN):
+    """Renvoie (X, y, infos). `infos` est un tableau structuré pour les découpages et les références.
+
+    `premiere` : rang de la première saison à prédire (les précédentes servent seulement de passé)."""
     X, y, infos = [], [], []
     cs = cultures_distinctes()
-    for m in mailles():
+    for m in ms or mailles():
         region = REGIONS[m.lieux[0]]
         sol = eau_du_sol(m.pluie, m.et0)
         cumul = np.concatenate([np.zeros((len(m.annees), 1)), m.pluie.cumsum(axis=1)], axis=1)
@@ -59,7 +61,7 @@ def construire():
             rangs = np.array([c.rang_semis(int(a)) for a in m.annees])
             _, _, ry = rendement_relatif(c, m.pluie, m.et0, rangs, m.nb_jours)
             bonne = ry >= SEUIL_BONNE_SAISON
-            for i in range(SAISONS_PASSEES_MIN, len(m.annees)):
+            for i in range(premiere, len(m.annees)):
                 normale = cumul[:i, PLUIE_UTILE]
                 for k in DATES:
                     ecoule = k - rangs[i]
