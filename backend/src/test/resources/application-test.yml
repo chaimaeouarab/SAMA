@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:sama;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;NON_KEYWORDS=DATE,VALUE,TYPE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+sama:
+  jwt:
+    secret: cle-de-test-suffisamment-longue-pour-hmac-sha256
+  audio:
+    dossier: ./target/audio-test
+  mise-a-jour-nasa:
+    cron: "-"

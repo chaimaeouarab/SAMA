@@ -1,0 +1,194 @@
+[
+ {
+  "code": "softwheat",
+  "nom": "Blé tendre",
+  "categorie": "cereal",
+  "dureeCycle": 190
+ },
+ {
+  "code": "durumwheat",
+  "nom": "Blé dur",
+  "categorie": "cereal",
+  "dureeCycle": 190
+ },
+ {
+  "code": "barley",
+  "nom": "Orge",
+  "categorie": "cereal",
+  "dureeCycle": 170
+ },
+ {
+  "code": "oats",
+  "nom": "Avoine",
+  "categorie": "cereal",
+  "dureeCycle": 170
+ },
+ {
+  "code": "maize",
+  "nom": "Maïs",
+  "categorie": "cereal",
+  "dureeCycle": 150
+ },
+ {
+  "code": "sorghum",
+  "nom": "Sorgho",
+  "categorie": "cereal",
+  "dureeCycle": 125
+ },
+ {
+  "code": "fava",
+  "nom": "Fèves",
+  "categorie": "legume",
+  "dureeCycle": 140
+ },
+ {
+  "code": "chickpea",
+  "nom": "Pois chiche",
+  "categorie": "legume",
+  "dureeCycle": 125
+ },
+ {
+  "code": "lentil",
+  "nom": "Lentilles",
+  "categorie": "legume",
+  "dureeCycle": 115
+ },
+ {
+  "code": "pea",
+  "nom": "Petits pois",
+  "categorie": "legume",
+  "dureeCycle": 105
+ },
+ {
+  "code": "onion",
+  "nom": "Oignon",
+  "categorie": "veg",
+  "dureeCycle": 150
+ },
+ {
+  "code": "garlic",
+  "nom": "Ail",
+  "categorie": "veg",
+  "dureeCycle": 170
+ },
+ {
+  "code": "potato",
+  "nom": "Pomme de terre",
+  "categorie": "veg",
+  "dureeCycle": 130
+ },
+ {
+  "code": "carrot",
+  "nom": "Carotte",
+  "categorie": "veg",
+  "dureeCycle": 120
+ },
+ {
+  "code": "tomato",
+  "nom": "Tomate",
+  "categorie": "veg",
+  "dureeCycle": 145
+ },
+ {
+  "code": "pepper",
+  "nom": "Poivron",
+  "categorie": "veg",
+  "dureeCycle": 125
+ },
+ {
+  "code": "courgette",
+  "nom": "Courgette",
+  "categorie": "veg",
+  "dureeCycle": 90
+ },
+ {
+  "code": "cabbage",
+  "nom": "Chou",
+  "categorie": "veg",
+  "dureeCycle": 165
+ },
+ {
+  "code": "watermelon",
+  "nom": "Pastèque",
+  "categorie": "veg",
+  "dureeCycle": 110
+ },
+ {
+  "code": "melon",
+  "nom": "Melon",
+  "categorie": "veg",
+  "dureeCycle": 120
+ },
+ {
+  "code": "sunflower",
+  "nom": "Tournesol",
+  "categorie": "industrial",
+  "dureeCycle": 130
+ },
+ {
+  "code": "rapeseed",
+  "nom": "Colza",
+  "categorie": "industrial",
+  "dureeCycle": 170
+ },
+ {
+  "code": "sugarbeet",
+  "nom": "Betterave sucrière",
+  "categorie": "industrial",
+  "dureeCycle": 215
+ },
+ {
+  "code": "alfalfa",
+  "nom": "Luzerne",
+  "categorie": "industrial",
+  "dureeCycle": 260
+ },
+ {
+  "code": "olive",
+  "nom": "Olivier",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "almond",
+  "nom": "Amandier",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "grape",
+  "nom": "Vigne",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "fig",
+  "nom": "Figuier",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "citrus",
+  "nom": "Agrumes",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "apple",
+  "nom": "Pommier",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "pomegranate",
+  "nom": "Grenadier",
+  "categorie": "tree",
+  "dureeCycle": null
+ },
+ {
+  "code": "plum",
+  "nom": "Prunier",
+  "categorie": "tree",
+  "dureeCycle": null
+ }
+]

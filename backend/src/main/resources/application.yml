@@ -1,0 +1,55 @@
+# Configuration de l'API SAMA.
+# Tous les secrets viennent de variables d'environnement : rien n'est versionné.
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: sama-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sama}
+    username: ${DB_USER:sama}
+    password: ${DB_PASSWORD:sama}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 500
+        order_inserts: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+sama:
+  jwt:
+    # Clé HMAC d'au moins 32 caractères, obligatoire. Aucune valeur par défaut : sans JWT_SECRET, l'application ne démarre pas.
+    secret: ${JWT_SECRET:}
+    duree-heures: ${JWT_DUREE_HEURES:72}
+  nasa:
+    url: ${NASA_URL:https://power.larc.nasa.gov/api/temporal/daily/point}
+    premiere-annee: 1984
+    timeout-secondes: 180
+  ia:
+    url: ${IA_URL:http://localhost:8000}
+    timeout-secondes: 120
+  audio:
+    dossier: ${AUDIO_DIR:./donnees/audio}
+  cors:
+    origines: ${CORS_ORIGINES:http://localhost:4200}
+  mise-a-jour-nasa:
+    # Chaque nuit à 3 h (heure du serveur).
+    cron: ${NASA_CRON:0 0 3 * * *}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
