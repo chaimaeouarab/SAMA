@@ -40,3 +40,11 @@ Without it, the farm screen shows the accessible list and coordinates instead of
 - Morocco UTC+1 for sunrise/sunset display: confirm.
 - Credit to the AgriSat authors (Oulghazi Mustapha & Lahcen Asnaoui): ideas used (regional comparison, explainability); no code or data taken.
   **Ask the owner before adding the credit to About.**
+
+## 5. Service IA (`ml/`)
+- `TODO(source)` **Périodes de semis** : `crops.json` n'a qu'une date de référence par culture. Après cette date, l'assistant renvoie à l'année suivante, même si un semis tardif reste possible.
+- Seuil de conseil (au moins 5 bonnes saisons sur 10, `app/reponse.py`) : choix produit à confirmer.
+- Phrases darija et arabes (`app/textes.json`) et vocabulaire (`app/question.py`) : `reviewed:false`, à relire par un locuteur natif.
+- Blé tendre et blé dur ont les mêmes paramètres : l'assistant ne peut pas les départager.
+- Sol moyen et culture pluviale supposés partout ; l'irrigation enregistrée n'est pas prise en compte dans le suivi.
+- Suivi après semis : le modèle a été évalué avec les dates de semis de référence, pas avec les dates réelles saisies par l'agriculteur.

@@ -2,6 +2,7 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
 from app.contrat import DemandeLangue, DemandePrediction, DemandeSynthese
+from app.reponse import repondre
 
 app = FastAPI(title="SAMA - service IA", version="0.1.0")
 
@@ -18,7 +19,7 @@ def sante():
 
 @app.post("/predire")
 def predire(demande: DemandePrediction):
-    raise _pas_encore("D")
+    return repondre(demande)
 
 
 @app.post("/detecter-langue")

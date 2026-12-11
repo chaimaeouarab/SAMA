@@ -15,7 +15,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt 
 | `entrainement/` | Jeu d'apprentissage, comparaison des modèles |
 | `rapport/` | Résultats chiffrés |
 
-État : `/predire`, `/detecter-langue`, `/transcrire` et `/synthese` répondent encore 501 (« pas encore disponible »).
+État : `/predire` fonctionne (phrases modèles, aucun texte généré). `/detecter-langue`, `/transcrire` et `/synthese` répondent encore 501.
 
 ## À savoir avant d'utiliser les résultats
 - « Bonne saison » = rendement relatif FAO ≥ 80 %. C'est une **simulation** sur le climat réel de NASA POWER, pas un rendement observé.

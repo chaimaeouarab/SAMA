@@ -78,8 +78,11 @@ def et0_penman_monteith(tmax, tmin, rh, vent, rs, latitude, altitude, jour_annee
     return np.maximum(0, num / (delta + gamma * (1 + 0.34 * vent)))
 
 
-def rendement_relatif(culture: Culture, pluie, et0, rang_semis, nb_jours, sol: Sol = Sol()):
-    """Simule chaque saison jour par jour, en culture pluviale. Renvoie (etc, eta, rendement relatif)."""
+def rendement_relatif(culture: Culture, pluie, et0, rang_semis, nb_jours, sol: Sol = Sol(), manque=None):
+    """Simule chaque saison jour par jour, en culture pluviale. Renvoie (etc, eta, rendement relatif).
+
+    `manque` : tableau (saisons, jours) facultatif, rempli avec l'eau qui manque chaque jour à la culture (mm).
+    """
     n = len(pluie)
     taw = sol.reserve_mm_par_m * min(culture.zr_max, sol.profondeur_m)
     raw = culture.p * taw
@@ -95,6 +98,8 @@ def rendement_relatif(culture: Culture, pluie, et0, rang_semis, nb_jours, sol: S
         jour_eta = ks * jour_etc
         etc += en_cycle * jour_etc
         eta += en_cycle * jour_eta
+        if manque is not None:
+            manque[:, i] = en_cycle * (jour_etc - jour_eta)
         dr = np.minimum(taw, dr + np.where(en_cycle, jour_eta, sol.kc_jachere * et0[:, i]))
     ry = np.full(n, np.nan) if culture.ky is None else np.clip(1 - culture.ky * (1 - eta / etc), 0, 1)
     return etc, eta, ry

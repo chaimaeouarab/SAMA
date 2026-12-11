@@ -32,5 +32,4 @@ def test_une_langue_inconnue_est_refusee():
 
 def test_ce_qui_n_est_pas_pret_le_dit():
     assert client.get("/sante").status_code == 200
-    assert client.post("/predire", json=demande()).status_code == 501
     assert client.post("/detecter-langue", json={"texte": "salam"}).status_code == 501
