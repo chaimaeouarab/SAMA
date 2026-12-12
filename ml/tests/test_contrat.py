@@ -32,4 +32,4 @@ def test_une_langue_inconnue_est_refusee():
 
 def test_ce_qui_n_est_pas_pret_le_dit():
     assert client.get("/sante").status_code == 200
-    assert client.post("/synthese", json={"texte": "salam", "langue": "DARIJA"}).status_code == 501
+    assert client.post("/transcrire", files={"audio": ("q.webm", b"x")}).status_code == 501

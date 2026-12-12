@@ -1,9 +1,10 @@
 """Service IA de SAMA. Appelé uniquement par le backend ; ne garde aucune donnée d'agriculteur."""
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Response, UploadFile
 
 from app.contrat import DemandeLangue, DemandePrediction, DemandeSynthese
 from app.langue import detecter
 from app.reponse import repondre
+from app.voix import VoixIndisponible, parler
 
 app = FastAPI(title="SAMA - service IA", version="0.1.0")
 
@@ -36,4 +37,10 @@ def transcrire(audio: UploadFile = File(...)):
 
 @app.post("/synthese")
 def synthese(demande: DemandeSynthese):
-    raise _pas_encore("F")
+    if not demande.texte.strip():
+        raise HTTPException(status_code=422, detail="Texte vide")
+    try:
+        return Response(parler(demande.texte, demande.langue.value), media_type="audio/wav")
+    except (VoixIndisponible, ImportError) as e:
+        # Le backend garde alors la réponse écrite.
+        raise HTTPException(status_code=503, detail=f"Voix indisponible : {e}")

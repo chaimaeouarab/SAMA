@@ -14,8 +14,30 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt 
 | `app/` | Service FastAPI, contrat, lecture des données, bilan hydrique FAO-56 / FAO-33 |
 | `entrainement/` | Jeu d'apprentissage, comparaison des modèles |
 | `rapport/` | Résultats chiffrés |
+| `installer_voix.py` | Télécharge les voix (hors de Git) |
 
-État : `/predire` (phrases modèles, aucun texte généré) et `/detecter-langue` (lettres latines) fonctionnent. `/transcrire` et `/synthese` répondent encore 501.
+## Voix
+```bash
+SAMA_VOIX=D:/SAMA_ia/voix python installer_voix.py                       # une fois, environ 250 Mo
+SAMA_VOIX=D:/SAMA_ia/voix python -m uvicorn app.main:app --port 8000
+```
+Sans `SAMA_VOIX`, `/synthese` répond 503 et l'application garde la réponse écrite. Sur le PC de développement, l'environnement
+Python avec la voix est `D:\SAMA_ia\env`.
+
+| Langue | Voix | Licence |
+|---|---|---|
+| Darija | [maromoya/piper-darija](https://huggingface.co/maromoya/piper-darija) v2 | CC BY 4.0 (DODa / AtlasIA, Jip7e). Construite à partir de la voix Kareem, dont la licence des données n'a pas pu être vérifiée |
+| Arabe | Piper ar_JO clartts | CC BY 4.0 ([ClArTTS](https://www.clartts.com/)), style de lecture classique |
+| Français | Piper fr_FR siwis | CC BY 4.0 ([SIWIS](https://datashare.is.ed.ac.uk/handle/10283/2353)) |
+| Anglais | Piper en_US ljspeech | domaine public ([LJSpeech](https://keithito.com/LJ-Speech-Dataset/)) |
+
+Moteur : `piper-tts`, licence GPL-3.0 : à prendre en compte avant de distribuer le service.
+
+**Contrôle automatique (une réponse par langue, retranscrite par un modèle de reconnaissance) :** français et anglais presque
+sans faute, arabe 7 % de lettres fausses, darija 41 %. Ce dernier chiffre mélange les erreurs de la voix et celles du transcripteur :
+**seule l'écoute par un locuteur natif peut valider la voix darija.** Les nombres sont prononcés en arabe standard.
+
+État : `/predire` (phrases modèles, aucun texte généré) et `/detecter-langue` (lettres latines) et `/synthese` (4 voix) fonctionnent. `/transcrire` répond encore 501.
 
 ## À savoir avant d'utiliser les résultats
 - « Bonne saison » = rendement relatif FAO ≥ 80 %. C'est une **simulation** sur le climat réel de NASA POWER, pas un rendement observé.
