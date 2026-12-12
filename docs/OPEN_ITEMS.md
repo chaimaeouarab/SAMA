@@ -46,6 +46,6 @@ Without it, the farm screen shows the accessible list and coordinates instead of
 - Seuil de conseil : au moins 5 bonnes saisons sur 10 (`app/reponse.py`). Confirmé le 11/12/2026 ; choix produit, pas une norme agronomique.
 - Phrases darija et arabes (`app/textes.json`) et vocabulaire (`app/question.py`) : `reviewed:false`, à relire par un locuteur natif.
 - Blé tendre et blé dur ont les mêmes paramètres : l'assistant ne peut pas les départager.
-- **Détection de la langue** : modèle figé en lettres latines seulement ; en lettres arabes, langue du compte (darija si le compte est en français ou en anglais), car darija et arabe standard ne sont pas séparés de façon fiable. Test final avec de vraies questions à faire. Questions d'un seul mot peu fiables.
+- **Détection de la langue** : modèle figé en lettres latines seulement ; en lettres arabes, langue du compte (darija si le compte est en français ou en anglais), car darija et arabe standard ne sont pas séparés de façon fiable. Test final fait sur 120 questions **synthétiques** (générées par une IA) : 75/75 en lettres latines, score probablement optimiste. **Test avec de vraies questions d'agriculteurs à faire.** Questions d'un seul mot peu fiables.
 - Sol moyen et culture pluviale supposés partout ; l'irrigation enregistrée n'est pas prise en compte dans le suivi.
 - Suivi après semis : le modèle a été évalué avec les dates de semis de référence, pas avec les dates réelles saisies par l'agriculteur.
