@@ -6,9 +6,13 @@ tous les modèles sur le même corpus extérieur, la partie marocaine de Casabla
 
 1. Choix : 60 extraits de 2 à 12 secondes du fichier « validation », tirés avec une graine fixe.
 2. Mesures : WER (part de mots faux) et CER (part de lettres fausses), après la même normalisation que le détecteur
-   de langue ; temps de calcul divisé par la durée du son, sur ce PC, sans carte graphique ; mémoire utilisée.
-3. Règle : le plus petit CER parmi les modèles plus rapides que 2 fois la durée du son. Le CER passe avant le WER
+   de langue ; temps de calcul médian par extrait, sur ce PC, sans carte graphique ; mémoire utilisée.
+3. Règle : le plus petit CER parmi les modèles qui répondent en 20 s au plus (temps médian). Le CER passe avant le WER
    car la darija n'a pas d'orthographe fixe : « لقمح » et « القمح » comptent comme un mot faux mais peu de lettres.
+   Modifié avant de voir un taux d'erreur : la limite était « 2 fois la durée du son », sans intérêt pour des
+   extraits de 4 s, car Whisper traite toujours une fenêtre de 30 s. Une seule tentative et 100 jetons au plus,
+   pour tous les modèles : sinon quelques extraits tournent en boucle.
+   Écarté avant mesure : amineouaki/whisper-small-darija-combined, dont le fichier publié est un Wav2Vec2.
 4. Le fichier « test » de Casablanca reste fermé, pour une seule mesure du modèle retenu.
 
 Casablanca vient de séries télévisées : ce n'est ni un champ, ni le vocabulaire agricole. Seuls de vrais
@@ -20,6 +24,7 @@ import io
 import json
 import os
 import random
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -74,13 +79,16 @@ def mesurer(dossier, sons):
     moi = psutil.Process(os.getpid())
     avant = moi.memory_info().rss
     m = WhisperModel(dossier, device="cpu", compute_type="int8", cpu_threads=4)
-    paires, debut = [], time.time()
+    paires, temps = [], []
     for son, vrai in sons:
-        segments, _ = m.transcribe(son, language="ar", beam_size=1, condition_on_previous_text=False)
+        debut = time.time()
+        segments, _ = m.transcribe(son, language="ar", beam_size=1, condition_on_previous_text=False,
+                                  temperature=0, max_new_tokens=100)
         paires.append((vrai, " ".join(s.text for s in segments)))
-    duree = time.time() - debut
+        temps.append(time.time() - debut)
     wer, cer = taux(paires)
-    return {"wer": round(wer, 4), "cer": round(cer, 4), "temps_sur_duree": round(duree / sum(len(s) for s, _ in sons) * 16000, 2),
+    return {"wer": round(wer, 4), "cer": round(cer, 4), "secondes_par_extrait": round(statistics.median(temps), 1),
+            "secondes_max": round(max(temps), 1),
             "memoire_mo": round((moi.memory_info().rss - avant) / 1e6)}, paires
 
 
@@ -94,7 +102,7 @@ def main():
         print(nom, res[nom], flush=True)
         for vrai, trouve in paires[:3]:
             print("   vrai  :", vrai, "\n   trouvé:", trouve, flush=True)
-    rapides = [n for n in res if res[n]["temps_sur_duree"] <= 2]
+    rapides = [n for n in res if res[n]["secondes_par_extrait"] <= 20]
     choix = min(rapides, key=lambda n: res[n]["cer"]) if rapides else None
     print("Choix :", choix)
     RAPPORT.write_text(json.dumps({"corpus": "Casablanca, Maroc, validation", "extraits": len(sons), "modeles": res,
