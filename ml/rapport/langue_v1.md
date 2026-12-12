@@ -20,3 +20,6 @@ Détails et autres modèles : `langue_v1.json`.
 Avec une validation sur la même source, on aurait annoncé un score F1 d'environ 0,95. Le test sur une source jamais
 vue a montré que le modèle reconnaissait une façon d'écrire, pas une langue. C'est un cas d'apprentissage d'un
 raccourci (« shortcut learning ») : l'explication par « ال » est la plus probable, elle n'est pas prouvée par ce seul test.
+
+**Correction après la version 2** : uniformiser « ال » n'a presque rien changé (voir `langue_v2.md`). L'article n'était
+donc pas la cause principale. Ce qui reste établi : le modèle ne passe pas d'une source de darija à une autre.

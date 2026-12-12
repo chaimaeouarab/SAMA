@@ -30,12 +30,14 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import make_union
 from sklearn.svm import LinearSVC
 
-from app.langue import FICHIER, ModeleLangue, langue_et_marge, normaliser, unifier_article
+from app.langue import ModeleLangue, langue_et_marge, normaliser, unifier_article
 from entrainement import corpus_langue as corpus
 from entrainement.langue import CANDIDATS as V1
 from entrainement.langue import Regle, _moitie, couper, preparer
 
 RAPPORT = Path(__file__).resolve().parents[1] / "rapport" / "langue_v2.json"
+# Hors de app/ : le service ne charge un modèle que s'il a été accepté.
+FICHIER = Path(__file__).resolve().parents[1] / "modele" / "langue_v2.joblib"
 RECETTE_V1 = "Version 1 (Naive Bayes, 1-4 lettres)"
 REGLE = "Règle (alphabet + mots)"
 MODELES = {
@@ -72,7 +74,7 @@ def morceaux(textes):
 
 
 def groupes():
-    """{(source, langue, alphabet, rôle imposé ou None): textes bruts}"""
+    """{(source, langue, alphabet, rôle imposé ou None): {"entrainement": textes, "validation": textes, "entier": textes}}"""
     lignes = corpus.doda()
     g = {("doda", "DARIJA", "arabe", None): [x[1] for x in lignes],
          ("doda", "ANGLAIS", "latin", None): [x[2] for x in lignes],
@@ -86,7 +88,13 @@ def groupes():
         g["doda", "DARIJA", "latin", role] = [x[0] for x in lignes if _moitie(normaliser(x[2])) == m]
     for langue in corpus.MASSIVE:
         g["massive", langue, "arabe" if langue == "ARABE" else "latin", None] = corpus.massive(langue)
-    return g
+    # Préparé une seule fois. Un tirage de 20 000 phrases suffit : on en garde 8 000 au plus.
+    res = {}
+    for cle, textes in g.items():
+        t = random.Random(3).sample(textes, min(len(textes), 20000))
+        res[cle] = {"entrainement": preparer(morceaux(t), alphabet=cle[2]), "entier": preparer(t, alphabet=cle[2]),
+                    "validation": preparer([couper(x) for x in t], alphabet=cle[2])}
+    return res
 
 
 def pli(g, choisies):
@@ -98,10 +106,8 @@ def pli(g, choisies):
             if alph != alphabet:
                 continue
             r = role or ("entrainement" if source in choisies else "validation")
-            ajouts = {"entrainement": morceaux(textes)} if r == "entrainement" else {
-                "validation": [couper(t) for t in textes], "entier": textes}
-            for nom, t in ajouts.items():
-                t = preparer(t, alphabet=alphabet)
+            for nom in ("entrainement",) if r == "entrainement" else ("validation", "entier"):
+                t = textes[nom]
                 for liste, valeur in zip(roles[nom], (t, [langue] * len(t), [source] * len(t))):
                     liste += valeur
         vus = set(roles["entrainement"][0])

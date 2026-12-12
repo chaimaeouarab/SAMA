@@ -1,0 +1,2274 @@
+{
+ "protocole": "validation par source, 4 plis ; test final (vraies questions) non ouvert",
+ "plis": [
+  [
+   "doda",
+   "massive"
+  ],
+  [
+   "doda",
+   "tatoeba"
+  ],
+  [
+   "oldi",
+   "massive"
+  ],
+  [
+   "oldi",
+   "tatoeba"
+  ]
+ ],
+ "validation_6_mots": {
+  "Version 1 (Naive Bayes, 1-4 lettres)": {
+   "critere": 0.8267758845822005,
+   "groupes": {
+    "ARABE (arabe)": 0.945386340592972,
+    "DARIJA (arabe)": 0.23540770903047814,
+    "ANGLAIS (latin)": 0.9764610059686727,
+    "DARIJA (latin)": 0.9892346186070946,
+    "FRANCAIS (latin)": 0.987389748711785
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.9392956026081549,
+    "DARIJA (arabe) / oldi": 0.057027463651050075,
+    "DARIJA (arabe) / tatoeba-darija": 0.3799603174603175,
+    "ANGLAIS (latin) / oldi": 0.9729773462783171,
+    "DARIJA (latin) / doda": 0.9892346186070946,
+    "FRANCAIS (latin) / oldi": 0.980800388852884,
+    "FRANCAIS (latin) / tatoeba": 0.9950606477429036,
+    "ARABE (arabe) / massive": 0.9514770785777891,
+    "ANGLAIS (latin) / massive": 0.9739157302491548,
+    "FRANCAIS (latin) / massive": 0.9863082095395677,
+    "DARIJA (arabe) / doda": 0.2692353459800668,
+    "ANGLAIS (latin) / doda": 0.9824899413785461
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.9504,
+     0.9282
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.0764,
+     0.0376
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.6296,
+     0.4259,
+     0.2946,
+     0.1696
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9924,
+     0.9536
+    ],
+    "DARIJA (latin) / doda": [
+     0.9904,
+     0.9911,
+     0.9867,
+     0.9887
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9762,
+     0.9854
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9935,
+     0.9966
+    ],
+    "ARABE (arabe) / massive": [
+     0.9655,
+     0.9375
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9732,
+     0.9746
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9865,
+     0.9861
+    ],
+    "DARIJA (arabe) / doda": [
+     0.3443,
+     0.1942
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9917,
+     0.9732
+    ]
+   }
+  },
+  "Règle (alphabet + mots)": {
+   "critere": 0.6723148350986344,
+   "groupes": {
+    "ARABE (arabe)": 0.9971859480884255,
+    "DARIJA (arabe)": 0.19149016971765184,
+    "ANGLAIS (latin)": 0.8588147829810552,
+    "DARIJA (latin)": 0.3464980923632288,
+    "FRANCAIS (latin)": 0.9675851823428108
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.9997499218417809,
+    "DARIJA (arabe) / oldi": 0.10032310177705978,
+    "DARIJA (arabe) / tatoeba-darija": 0.17278439153439157,
+    "ANGLAIS (latin) / oldi": 0.897411003236246,
+    "DARIJA (latin) / doda": 0.3464980923632288,
+    "FRANCAIS (latin) / oldi": 0.9727802981205443,
+    "FRANCAIS (latin) / tatoeba": 0.954107790421408,
+    "ARABE (arabe) / massive": 0.99462197433507,
+    "ANGLAIS (latin) / massive": 0.8294867519093527,
+    "FRANCAIS (latin) / massive": 0.9758674584864798,
+    "DARIJA (arabe) / doda": 0.30136301584150416,
+    "ANGLAIS (latin) / doda": 0.8495465937975667
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.9997,
+     0.9997
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.1003,
+     0.1003
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.1759,
+     0.1759,
+     0.1696,
+     0.1696
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.8974,
+     0.8974
+    ],
+    "DARIJA (latin) / doda": [
+     0.3465,
+     0.3465,
+     0.3465,
+     0.3465
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9728,
+     0.9728
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9541,
+     0.9541
+    ],
+    "ARABE (arabe) / massive": [
+     0.9946,
+     0.9946
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.8298,
+     0.8291
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9759,
+     0.9759
+    ],
+    "DARIJA (arabe) / doda": [
+     0.3014,
+     0.3013
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.8498,
+     0.8493
+    ]
+   }
+  },
+  "Naive Bayes, lettres": {
+   "critere": 0.8523363395338281,
+   "groupes": {
+    "ARABE (arabe)": 0.6949603551254666,
+    "DARIJA (arabe)": 0.6064664448157844,
+    "ANGLAIS (latin)": 0.9767504781717115,
+    "DARIJA (latin)": 0.996369789381782,
+    "FRANCAIS (latin)": 0.9871346301743961
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6185175426192906,
+    "DARIJA (arabe) / oldi": 0.408562197092084,
+    "DARIJA (arabe) / tatoeba-darija": 0.6905588624338623,
+    "ANGLAIS (latin) / oldi": 0.968284789644013,
+    "DARIJA (latin) / doda": 0.996369789381782,
+    "FRANCAIS (latin) / oldi": 0.9834737524303305,
+    "FRANCAIS (latin) / tatoeba": 0.9958109290984118,
+    "ARABE (arabe) / massive": 0.7714031676316426,
+    "ANGLAIS (latin) / massive": 0.9780402216101165,
+    "FRANCAIS (latin) / massive": 0.9821192089944457,
+    "DARIJA (arabe) / doda": 0.7202782749214067,
+    "ANGLAIS (latin) / doda": 0.983926423261005
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6812,
+     0.5558
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4931,
+     0.3241
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8519,
+     0.7407,
+     0.6964,
+     0.4732
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9841,
+     0.9524
+    ],
+    "DARIJA (latin) / doda": [
+     0.9967,
+     0.9962,
+     0.9961,
+     0.9964
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9819,
+     0.9851
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9955,
+     0.9961
+    ],
+    "ARABE (arabe) / massive": [
+     0.873,
+     0.6698
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9726,
+     0.9835
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9854,
+     0.9789
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7856,
+     0.6549
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9897,
+     0.9781
+    ]
+   }
+  },
+  "Régression logistique, lettres": {
+   "critere": 0.8425181832194323,
+   "groupes": {
+    "ARABE (arabe)": 0.7080857838363351,
+    "DARIJA (arabe)": 0.5567527632229377,
+    "ANGLAIS (latin)": 0.9636231064600337,
+    "DARIJA (latin)": 0.9971208612267506,
+    "FRANCAIS (latin)": 0.9870084013511047
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6520223638510092,
+    "DARIJA (arabe) / oldi": 0.3775444264943457,
+    "DARIJA (arabe) / tatoeba-darija": 0.6278935185185185,
+    "ANGLAIS (latin) / oldi": 0.9782362459546925,
+    "DARIJA (latin) / doda": 0.9971208612267506,
+    "FRANCAIS (latin) / oldi": 0.9864711600777706,
+    "FRANCAIS (latin) / tatoeba": 0.9911216706264849,
+    "ARABE (arabe) / massive": 0.7641492038216611,
+    "ANGLAIS (latin) / massive": 0.9594053540127707,
+    "FRANCAIS (latin) / massive": 0.9834323733490582,
+    "DARIJA (arabe) / doda": 0.6648203446559489,
+    "ANGLAIS (latin) / doda": 0.9532277194126377
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6846,
+     0.6195
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3897,
+     0.3654
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8519,
+     0.7222,
+     0.5536,
+     0.3839
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9924,
+     0.9641
+    ],
+    "DARIJA (latin) / doda": [
+     0.9974,
+     0.9969,
+     0.9971,
+     0.9971
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9844,
+     0.9885
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.99,
+     0.9922
+    ],
+    "ARABE (arabe) / massive": [
+     0.8661,
+     0.6622
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9604,
+     0.9584
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9826,
+     0.9842
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7331,
+     0.5965
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9846,
+     0.9219
+    ]
+   }
+  },
+  "SVM linéaire, lettres": {
+   "critere": 0.856817238565825,
+   "groupes": {
+    "ARABE (arabe)": 0.7436885244552707,
+    "DARIJA (arabe)": 0.5816278175257336,
+    "ANGLAIS (latin)": 0.9731644389098365,
+    "DARIJA (latin)": 0.9964636763005317,
+    "FRANCAIS (latin)": 0.9891417356377529
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6956609555559128,
+    "DARIJA (arabe) / oldi": 0.41470113085621974,
+    "DARIJA (arabe) / tatoeba-darija": 0.6479828042328043,
+    "ANGLAIS (latin) / oldi": 0.985032362459547,
+    "DARIJA (latin) / doda": 0.9964636763005317,
+    "FRANCAIS (latin) / oldi": 0.9871192482177576,
+    "FRANCAIS (latin) / tatoeba": 0.9929348505689634,
+    "ARABE (arabe) / massive": 0.7917160933546286,
+    "ANGLAIS (latin) / massive": 0.9703546544384625,
+    "FRANCAIS (latin) / massive": 0.9873711081265377,
+    "DARIJA (arabe) / doda": 0.6821995174881765,
+    "ANGLAIS (latin) / doda": 0.9641062998314998
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.728,
+     0.6633
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.452,
+     0.3774
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8333,
+     0.7407,
+     0.5714,
+     0.4464
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9945,
+     0.9756
+    ],
+    "DARIJA (latin) / doda": [
+     0.9965,
+     0.9967,
+     0.9957,
+     0.9969
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9841,
+     0.9901
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.991,
+     0.9949
+    ],
+    "ARABE (arabe) / massive": [
+     0.8581,
+     0.7253
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.975,
+     0.9657
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9865,
+     0.9882
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7317,
+     0.6327
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9859,
+     0.9424
+    ]
+   }
+  },
+  "Naive Bayes, lettres + mots": {
+   "critere": 0.8661256204038335,
+   "groupes": {
+    "ARABE (arabe)": 0.7249992048859839,
+    "DARIJA (arabe)": 0.625584494411368,
+    "ANGLAIS (latin)": 0.989610548259415,
+    "DARIJA (latin)": 0.9971208690617601,
+    "FRANCAIS (latin)": 0.9933129854006397
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6732216355083405,
+    "DARIJA (arabe) / oldi": 0.43400646203554116,
+    "DARIJA (arabe) / tatoeba-darija": 0.6996527777777777,
+    "ANGLAIS (latin) / oldi": 0.9924757281553398,
+    "DARIJA (latin) / doda": 0.9971208690617601,
+    "FRANCAIS (latin) / oldi": 0.9918178872326636,
+    "FRANCAIS (latin) / tatoeba": 0.9980617731649368,
+    "ARABE (arabe) / massive": 0.7767767742636272,
+    "ANGLAIS (latin) / massive": 0.9857994788406159,
+    "FRANCAIS (latin) / massive": 0.9900592958043187,
+    "DARIJA (arabe) / doda": 0.7430942434207852,
+    "ANGLAIS (latin) / doda": 0.9905564377822889
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7332,
+     0.6132
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.5002,
+     0.3679
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8426,
+     0.7685,
+     0.6786,
+     0.5089
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9964,
+     0.9885
+    ],
+    "DARIJA (latin) / doda": [
+     0.9974,
+     0.9971,
+     0.9969,
+     0.9971
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9914,
+     0.9922
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9979,
+     0.9982
+    ],
+    "ARABE (arabe) / massive": [
+     0.8643,
+     0.6893
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.984,
+     0.9876
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9916,
+     0.9885
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7678,
+     0.7184
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9946,
+     0.9865
+    ]
+   }
+  },
+  "Régression logistique, lettres + mots": {
+   "critere": 0.8511206335130069,
+   "groupes": {
+    "ARABE (arabe)": 0.7128993537984084,
+    "DARIJA (arabe)": 0.5784984305293852,
+    "ANGLAIS (latin)": 0.9757265563146044,
+    "DARIJA (latin)": 0.9981536055804824,
+    "FRANCAIS (latin)": 0.9903252213421535
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6557130218440888,
+    "DARIJA (arabe) / oldi": 0.4024232633279483,
+    "DARIJA (arabe) / tatoeba-darija": 0.6316137566137566,
+    "ANGLAIS (latin) / oldi": 0.9913430420711974,
+    "DARIJA (latin) / doda": 0.9981536055804824,
+    "FRANCAIS (latin) / oldi": 0.9911697990926767,
+    "FRANCAIS (latin) / tatoeba": 0.9940602726022258,
+    "ARABE (arabe) / massive": 0.7700856857527281,
+    "ANGLAIS (latin) / massive": 0.9691651198823088,
+    "FRANCAIS (latin) / massive": 0.9857455923315579,
+    "DARIJA (arabe) / doda": 0.7014582716464508,
+    "ANGLAIS (latin) / doda": 0.9666715069903071
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.699,
+     0.6125
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4336,
+     0.3712
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.787,
+     0.7037,
+     0.5625,
+     0.4732
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9958,
+     0.9869
+    ],
+    "DARIJA (latin) / doda": [
+     0.9982,
+     0.9984,
+     0.9977,
+     0.9982
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9904,
+     0.9919
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9929,
+     0.9952
+    ],
+    "ARABE (arabe) / massive": [
+     0.8581,
+     0.682
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9725,
+     0.9659
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.985,
+     0.9865
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7633,
+     0.6397
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9889,
+     0.9445
+    ]
+   }
+  },
+  "SVM linéaire, lettres + mots": {
+   "critere": 0.8601250362327482,
+   "groupes": {
+    "ARABE (arabe)": 0.7365592707253014,
+    "DARIJA (arabe)": 0.5960052863825402,
+    "ANGLAIS (latin)": 0.9790645325592178,
+    "DARIJA (latin)": 0.9978093744384257,
+    "FRANCAIS (latin)": 0.9911867170582557
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6937873862546975,
+    "DARIJA (arabe) / oldi": 0.45395799676898224,
+    "DARIJA (arabe) / tatoeba-darija": 0.640542328042328,
+    "ANGLAIS (latin) / oldi": 0.9924757281553398,
+    "DARIJA (latin) / doda": 0.9978093744384257,
+    "FRANCAIS (latin) / oldi": 0.9904406999351911,
+    "FRANCAIS (latin) / tatoeba": 0.9942478429411029,
+    "ARABE (arabe) / massive": 0.7793311551959052,
+    "ANGLAIS (latin) / massive": 0.9729205114561161,
+    "FRANCAIS (latin) / massive": 0.9888716082984732,
+    "DARIJA (arabe) / doda": 0.6935155343363104,
+    "ANGLAIS (latin) / doda": 0.9717973580661974
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7369,
+     0.6507
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4994,
+     0.4086
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7963,
+     0.6944,
+     0.5893,
+     0.4821
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.996,
+     0.989
+    ],
+    "DARIJA (latin) / doda": [
+     0.9981,
+     0.9982,
+     0.9974,
+     0.9975
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9888,
+     0.9921
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9926,
+     0.9959
+    ],
+    "ARABE (arabe) / massive": [
+     0.8362,
+     0.7224
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9791,
+     0.9667
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9875,
+     0.9902
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7372,
+     0.6498
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9882,
+     0.9554
+    ]
+   }
+  },
+  "Naive Bayes, lettres, ال uniformisé": {
+   "critere": 0.8559714290780189,
+   "groupes": {
+    "ARABE (arabe)": 0.6852984132448454,
+    "DARIJA (arabe)": 0.6343038344173594,
+    "ANGLAIS (latin)": 0.9767504781717115,
+    "DARIJA (latin)": 0.996369789381782,
+    "FRANCAIS (latin)": 0.9871346301743961
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6135788625028854,
+    "DARIJA (arabe) / oldi": 0.4665589660743134,
+    "DARIJA (arabe) / tatoeba-darija": 0.6972552910052909,
+    "ANGLAIS (latin) / oldi": 0.968284789644013,
+    "DARIJA (latin) / doda": 0.996369789381782,
+    "FRANCAIS (latin) / oldi": 0.9834737524303305,
+    "FRANCAIS (latin) / tatoeba": 0.9958109290984118,
+    "ARABE (arabe) / massive": 0.7570179639868055,
+    "ANGLAIS (latin) / massive": 0.9780402216101165,
+    "FRANCAIS (latin) / massive": 0.9821192089944457,
+    "DARIJA (arabe) / doda": 0.7390972461724736,
+    "ANGLAIS (latin) / doda": 0.983926423261005
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6782,
+     0.5489
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.5478,
+     0.3853
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8519,
+     0.7407,
+     0.6964,
+     0.5
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9841,
+     0.9524
+    ],
+    "DARIJA (latin) / doda": [
+     0.9967,
+     0.9962,
+     0.9961,
+     0.9964
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9819,
+     0.9851
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9955,
+     0.9961
+    ],
+    "ARABE (arabe) / massive": [
+     0.8519,
+     0.6622
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9726,
+     0.9835
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9854,
+     0.9789
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7998,
+     0.6784
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9897,
+     0.9781
+    ]
+   }
+  },
+  "Régression logistique, lettres, ال uniformisé": {
+   "critere": 0.8476735895594594,
+   "groupes": {
+    "ARABE (arabe)": 0.7083666972036721,
+    "DARIJA (arabe)": 0.5822488815557352,
+    "ANGLAIS (latin)": 0.9636231064600337,
+    "DARIJA (latin)": 0.9971208612267506,
+    "FRANCAIS (latin)": 0.9870084013511047
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6564622713281882,
+    "DARIJA (arabe) / oldi": 0.42964458804523425,
+    "DARIJA (arabe) / tatoeba-darija": 0.6299603174603174,
+    "ANGLAIS (latin) / oldi": 0.9782362459546925,
+    "DARIJA (latin) / doda": 0.9971208612267506,
+    "FRANCAIS (latin) / oldi": 0.9864711600777706,
+    "FRANCAIS (latin) / tatoeba": 0.9911216706264849,
+    "ARABE (arabe) / massive": 0.7602711230791559,
+    "ANGLAIS (latin) / massive": 0.9594053540127707,
+    "FRANCAIS (latin) / massive": 0.9834323733490582,
+    "DARIJA (arabe) / doda": 0.6871417391616539,
+    "ANGLAIS (latin) / doda": 0.9532277194126377
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6945,
+     0.6185
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4451,
+     0.4142
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8241,
+     0.7315,
+     0.5536,
+     0.4107
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9924,
+     0.9641
+    ],
+    "DARIJA (latin) / doda": [
+     0.9974,
+     0.9969,
+     0.9971,
+     0.9971
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9844,
+     0.9885
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.99,
+     0.9922
+    ],
+    "ARABE (arabe) / massive": [
+     0.8594,
+     0.6612
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9604,
+     0.9584
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9826,
+     0.9842
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7596,
+     0.6147
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9846,
+     0.9219
+    ]
+   }
+  },
+  "SVM linéaire, lettres, ال uniformisé": {
+   "critere": 0.8574362853095794,
+   "groupes": {
+    "ARABE (arabe)": 0.7397495781516874,
+    "DARIJA (arabe)": 0.5886619975480888,
+    "ANGLAIS (latin)": 0.9731644389098365,
+    "DARIJA (latin)": 0.9964636763005317,
+    "FRANCAIS (latin)": 0.9891417356377529
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.693348635500398,
+    "DARIJA (arabe) / oldi": 0.44789983844911146,
+    "DARIJA (arabe) / tatoeba-darija": 0.6365740740740741,
+    "ANGLAIS (latin) / oldi": 0.985032362459547,
+    "DARIJA (latin) / doda": 0.9964636763005317,
+    "FRANCAIS (latin) / oldi": 0.9871192482177576,
+    "FRANCAIS (latin) / tatoeba": 0.9929348505689634,
+    "ARABE (arabe) / massive": 0.7861505208029769,
+    "ANGLAIS (latin) / massive": 0.9703546544384625,
+    "FRANCAIS (latin) / massive": 0.9873711081265377,
+    "DARIJA (arabe) / doda": 0.6815120801210808,
+    "ANGLAIS (latin) / doda": 0.9641062998314998
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7305,
+     0.6562
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.485,
+     0.4108
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8241,
+     0.7222,
+     0.5625,
+     0.4375
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9945,
+     0.9756
+    ],
+    "DARIJA (latin) / doda": [
+     0.9965,
+     0.9967,
+     0.9957,
+     0.9969
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9841,
+     0.9901
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.991,
+     0.9949
+    ],
+    "ARABE (arabe) / massive": [
+     0.8527,
+     0.7196
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.975,
+     0.9657
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9865,
+     0.9882
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7336,
+     0.6294
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9859,
+     0.9424
+    ]
+   }
+  },
+  "Naive Bayes, lettres + mots, ال uniformisé": {
+   "critere": 0.8673143343056647,
+   "groupes": {
+    "ARABE (arabe)": 0.7215280467007681,
+    "DARIJA (arabe)": 0.6349992221057409,
+    "ANGLAIS (latin)": 0.989610548259415,
+    "DARIJA (latin)": 0.9971208690617601,
+    "FRANCAIS (latin)": 0.9933129854006397
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.670533236677096,
+    "DARIJA (arabe) / oldi": 0.45541195476575125,
+    "DARIJA (arabe) / tatoeba-darija": 0.7018022486772486,
+    "ANGLAIS (latin) / oldi": 0.9924757281553398,
+    "DARIJA (latin) / doda": 0.9971208690617601,
+    "FRANCAIS (latin) / oldi": 0.9918178872326636,
+    "FRANCAIS (latin) / tatoeba": 0.9980617731649368,
+    "ARABE (arabe) / massive": 0.7725228567244401,
+    "ANGLAIS (latin) / massive": 0.9857994788406159,
+    "FRANCAIS (latin) / massive": 0.9900592958043187,
+    "DARIJA (arabe) / doda": 0.7477834628742228,
+    "ANGLAIS (latin) / doda": 0.9905564377822889
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7302,
+     0.6108
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.5176,
+     0.3932
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8333,
+     0.7685,
+     0.6964,
+     0.5089
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9964,
+     0.9885
+    ],
+    "DARIJA (latin) / doda": [
+     0.9974,
+     0.9971,
+     0.9969,
+     0.9971
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9914,
+     0.9922
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9979,
+     0.9982
+    ],
+    "ARABE (arabe) / massive": [
+     0.8551,
+     0.6899
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.984,
+     0.9876
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9916,
+     0.9885
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7721,
+     0.7234
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9946,
+     0.9865
+    ]
+   }
+  },
+  "Régression logistique, lettres + mots, ال uniformisé": {
+   "critere": 0.8538808645956658,
+   "groupes": {
+    "ARABE (arabe)": 0.7071781527954442,
+    "DARIJA (arabe)": 0.5980207869456448,
+    "ANGLAIS (latin)": 0.9757265563146044,
+    "DARIJA (latin)": 0.9981536055804824,
+    "FRANCAIS (latin)": 0.9903252213421535
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6490245450891466,
+    "DARIJA (arabe) / oldi": 0.44773828756058154,
+    "DARIJA (arabe) / tatoeba-darija": 0.626984126984127,
+    "ANGLAIS (latin) / oldi": 0.9913430420711974,
+    "DARIJA (latin) / doda": 0.9981536055804824,
+    "FRANCAIS (latin) / oldi": 0.9911697990926767,
+    "FRANCAIS (latin) / tatoeba": 0.9940602726022258,
+    "ARABE (arabe) / massive": 0.7653317605017418,
+    "ANGLAIS (latin) / massive": 0.9691651198823088,
+    "FRANCAIS (latin) / massive": 0.9857455923315579,
+    "DARIJA (arabe) / doda": 0.7193399462922259,
+    "ANGLAIS (latin) / doda": 0.9666715069903071
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6982,
+     0.5998
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4882,
+     0.4073
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7778,
+     0.6944,
+     0.5625,
+     0.4732
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9958,
+     0.9869
+    ],
+    "DARIJA (latin) / doda": [
+     0.9982,
+     0.9984,
+     0.9977,
+     0.9982
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9904,
+     0.9919
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9929,
+     0.9952
+    ],
+    "ARABE (arabe) / massive": [
+     0.8494,
+     0.6813
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9725,
+     0.9659
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.985,
+     0.9865
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7809,
+     0.6578
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9889,
+     0.9445
+    ]
+   }
+  },
+  "SVM linéaire, lettres + mots, ال uniformisé": {
+   "critere": 0.8607869931193323,
+   "groupes": {
+    "ARABE (arabe)": 0.7333394028996594,
+    "DARIJA (arabe)": 0.6025349386411026,
+    "ANGLAIS (latin)": 0.9790645325592178,
+    "DARIJA (latin)": 0.9978093744384257,
+    "FRANCAIS (latin)": 0.9911867170582557
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6877233309741506,
+    "DARIJA (arabe) / oldi": 0.47084006462035544,
+    "DARIJA (arabe) / tatoeba-darija": 0.6383101851851851,
+    "ANGLAIS (latin) / oldi": 0.9924757281553398,
+    "DARIJA (latin) / doda": 0.9978093744384257,
+    "FRANCAIS (latin) / oldi": 0.9904406999351911,
+    "FRANCAIS (latin) / tatoeba": 0.9942478429411029,
+    "ARABE (arabe) / massive": 0.7789554748251681,
+    "ANGLAIS (latin) / massive": 0.9729205114561161,
+    "FRANCAIS (latin) / massive": 0.9888716082984732,
+    "DARIJA (arabe) / doda": 0.6984545661177676,
+    "ANGLAIS (latin) / doda": 0.9717973580661974
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7326,
+     0.6428
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.52,
+     0.4216
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7778,
+     0.713,
+     0.5893,
+     0.4732
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.996,
+     0.989
+    ],
+    "DARIJA (latin) / doda": [
+     0.9981,
+     0.9982,
+     0.9974,
+     0.9975
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9888,
+     0.9921
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9926,
+     0.9959
+    ],
+    "ARABE (arabe) / massive": [
+     0.8344,
+     0.7236
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9791,
+     0.9667
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9875,
+     0.9902
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7396,
+     0.6573
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9882,
+     0.9554
+    ]
+   }
+  }
+ },
+ "validation_entier": {
+  "Version 1 (Naive Bayes, 1-4 lettres)": {
+   "critere": 0.8265445909004663,
+   "groupes": {
+    "ARABE (arabe)": 0.9469880097407471,
+    "DARIJA (arabe)": 0.21675510787326066,
+    "ANGLAIS (latin)": 0.9859488583484808,
+    "DARIJA (latin)": 0.9903629536921152,
+    "FRANCAIS (latin)": 0.9926680248477279
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.938001678878543,
+    "DARIJA (arabe) / oldi": 0.00831852689387821,
+    "DARIJA (arabe) / tatoeba-darija": 0.3810181050580499,
+    "ANGLAIS (latin) / oldi": 0.9947478991596639,
+    "DARIJA (latin) / doda": 0.9903629536921152,
+    "FRANCAIS (latin) / oldi": 0.9931363049095607,
+    "FRANCAIS (latin) / tatoeba": 0.9957489372343086,
+    "ARABE (arabe) / massive": 0.9559743406029513,
+    "ANGLAIS (latin) / massive": 0.9784221820628365,
+    "FRANCAIS (latin) / massive": 0.9891188323993141,
+    "DARIJA (arabe) / doda": 0.2609286916678538,
+    "ANGLAIS (latin) / doda": 0.9846764938229419
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.9495,
+     0.9265
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.0129,
+     0.0037
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.6239,
+     0.4312,
+     0.292,
+     0.177
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9987,
+     0.9908
+    ],
+    "DARIJA (latin) / doda": [
+     0.9912,
+     0.9921,
+     0.9887,
+     0.9894
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9919,
+     0.9943
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9944,
+     0.9971
+    ],
+    "ARABE (arabe) / massive": [
+     0.9707,
+     0.9412
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9777,
+     0.9791
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9899,
+     0.9884
+    ],
+    "DARIJA (arabe) / doda": [
+     0.3372,
+     0.1846
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.993,
+     0.9764
+    ]
+   }
+  },
+  "Règle (alphabet + mots)": {
+   "critere": 0.682652758987894,
+   "groupes": {
+    "ARABE (arabe)": 0.9972480843207363,
+    "DARIJA (arabe)": 0.1860268767101104,
+    "ANGLAIS (latin)": 0.8945316907213484,
+    "DARIJA (latin)": 0.35819774718397995,
+    "FRANCAIS (latin)": 0.9772593960032948
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.9998748670222344,
+    "DARIJA (arabe) / oldi": 0.07090938459053464,
+    "DARIJA (arabe) / tatoeba-darija": 0.18023869448729402,
+    "ANGLAIS (latin) / oldi": 0.9875565610859729,
+    "DARIJA (latin) / doda": 0.35819774718397995,
+    "FRANCAIS (latin) / oldi": 0.9919250645994832,
+    "FRANCAIS (latin) / tatoeba": 0.9617404351087772,
+    "ARABE (arabe) / massive": 0.9946213016192383,
+    "ANGLAIS (latin) / massive": 0.8458317373889097,
+    "FRANCAIS (latin) / massive": 0.9781126883016242,
+    "DARIJA (arabe) / doda": 0.3069325510525025,
+    "ANGLAIS (latin) / doda": 0.8502067736891629
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.9999,
+     0.9999
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.0709,
+     0.0709
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.1835,
+     0.1835,
+     0.177,
+     0.177
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9876,
+     0.9876
+    ],
+    "DARIJA (latin) / doda": [
+     0.3582,
+     0.3582,
+     0.3582,
+     0.3582
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9919,
+     0.9919
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9617,
+     0.9617
+    ],
+    "ARABE (arabe) / massive": [
+     0.9946,
+     0.9946
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.8462,
+     0.8455
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9781,
+     0.9781
+    ],
+    "DARIJA (arabe) / doda": [
+     0.307,
+     0.3069
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.8506,
+     0.8498
+    ]
+   }
+  },
+  "Naive Bayes, lettres": {
+   "critere": 0.8498901554911946,
+   "groupes": {
+    "ARABE (arabe)": 0.6990376834426115,
+    "DARIJA (arabe)": 0.5745896979329105,
+    "ANGLAIS (latin)": 0.986911561015566,
+    "DARIJA (latin)": 0.9967772215269086,
+    "FRANCAIS (latin)": 0.9921346135379757
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6248207442495826,
+    "DARIJA (arabe) / oldi": 0.3089969310289129,
+    "DARIJA (arabe) / tatoeba-darija": 0.6843184216935941,
+    "ANGLAIS (latin) / oldi": 0.9942630898513252,
+    "DARIJA (latin) / doda": 0.9967772215269086,
+    "FRANCAIS (latin) / oldi": 0.9929748062015504,
+    "FRANCAIS (latin) / tatoeba": 0.9967491872968242,
+    "ARABE (arabe) / massive": 0.7732546226356405,
+    "ANGLAIS (latin) / massive": 0.9818595960070097,
+    "FRANCAIS (latin) / massive": 0.9866798471155528,
+    "DARIJA (arabe) / doda": 0.7304537410762242,
+    "ANGLAIS (latin) / doda": 0.9846119971883633
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6977,
+     0.552
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4098,
+     0.2082
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.844,
+     0.7339,
+     0.6814,
+     0.4779
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9977,
+     0.9908
+    ],
+    "DARIJA (latin) / doda": [
+     0.9972,
+     0.9964,
+     0.9967,
+     0.9967
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9924,
+     0.9935
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9966,
+     0.9969
+    ],
+    "ARABE (arabe) / massive": [
+     0.8869,
+     0.6596
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9776,
+     0.9861
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9892,
+     0.9841
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7989,
+     0.662
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9904,
+     0.9789
+    ]
+   }
+  },
+  "Régression logistique, lettres": {
+   "critere": 0.8412787659739595,
+   "groupes": {
+    "ARABE (arabe)": 0.7064504975234434,
+    "DARIJA (arabe)": 0.5401698490663988,
+    "ANGLAIS (latin)": 0.9722697985293117,
+    "DARIJA (latin)": 0.9970901126408009,
+    "FRANCAIS (latin)": 0.9904135721098424
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6563423621987077,
+    "DARIJA (arabe) / oldi": 0.3011629785172024,
+    "DARIJA (arabe) / tatoeba-darija": 0.6377770561013234,
+    "ANGLAIS (latin) / oldi": 0.9957983193277311,
+    "DARIJA (latin) / doda": 0.9970901126408009,
+    "FRANCAIS (latin) / oldi": 0.994751291989664,
+    "FRANCAIS (latin) / tatoeba": 0.9914978744686171,
+    "ARABE (arabe) / massive": 0.7565586328481789,
+    "ANGLAIS (latin) / massive": 0.9655396091500814,
+    "FRANCAIS (latin) / massive": 0.9849915498712458,
+    "DARIJA (arabe) / doda": 0.6815695125806704,
+    "ANGLAIS (latin) / doda": 0.9554714671101224
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7021,
+     0.6106
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.256,
+     0.3463
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.844,
+     0.7248,
+     0.5664,
+     0.4159
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9982,
+     0.9934
+    ],
+    "DARIJA (latin) / doda": [
+     0.9971,
+     0.9972,
+     0.9967,
+     0.9972
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9943,
+     0.9952
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.99,
+     0.993
+    ],
+    "ARABE (arabe) / massive": [
+     0.8798,
+     0.6334
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9667,
+     0.9644
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9851,
+     0.9849
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7491,
+     0.6141
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9842,
+     0.9267
+    ]
+   }
+  },
+  "SVM linéaire, lettres": {
+   "critere": 0.8525303996845619,
+   "groupes": {
+    "ARABE (arabe)": 0.745915118384508,
+    "DARIJA (arabe)": 0.5486657810460772,
+    "ANGLAIS (latin)": 0.9791016086063568,
+    "DARIJA (latin)": 0.9968710888610763,
+    "FRANCAIS (latin)": 0.9920984015247916
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6971352745190331,
+    "DARIJA (arabe) / oldi": 0.30536262316265544,
+    "DARIJA (arabe) / tatoeba-darija": 0.6466266136234473,
+    "ANGLAIS (latin) / oldi": 0.9970911441499677,
+    "DARIJA (latin) / doda": 0.9968710888610763,
+    "FRANCAIS (latin) / oldi": 0.9944282945736433,
+    "FRANCAIS (latin) / tatoeba": 0.9933108277069267,
+    "ARABE (arabe) / massive": 0.7946949622499828,
+    "ANGLAIS (latin) / massive": 0.9744854565652772,
+    "FRANCAIS (latin) / massive": 0.9885560822938049,
+    "DARIJA (arabe) / doda": 0.6940081063521287,
+    "ANGLAIS (latin) / doda": 0.9657282251038253
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7419,
+     0.6524
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3147,
+     0.2961
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8257,
+     0.7431,
+     0.5664,
+     0.4513
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9985,
+     0.9956
+    ],
+    "DARIJA (latin) / doda": [
+     0.9974,
+     0.9965,
+     0.9966,
+     0.997
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9942,
+     0.9947
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.992,
+     0.9946
+    ],
+    "ARABE (arabe) / massive": [
+     0.8702,
+     0.7191
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9788,
+     0.9701
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9882,
+     0.9889
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7417,
+     0.6463
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9881,
+     0.9434
+    ]
+   }
+  },
+  "Naive Bayes, lettres + mots": {
+   "critere": 0.8634591477341287,
+   "groupes": {
+    "ARABE (arabe)": 0.7313479321002876,
+    "DARIJA (arabe)": 0.6003118128898325,
+    "ANGLAIS (latin)": 0.9929450164366657,
+    "DARIJA (latin)": 0.9974655819774718,
+    "FRANCAIS (latin)": 0.9952253952663862
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.679190173628172,
+    "DARIJA (arabe) / oldi": 0.36423841059602646,
+    "DARIJA (arabe) / tatoeba-darija": 0.691117967037428,
+    "ANGLAIS (latin) / oldi": 0.9987879767291532,
+    "DARIJA (latin) / doda": 0.9974655819774718,
+    "FRANCAIS (latin) / oldi": 0.9949935400516796,
+    "FRANCAIS (latin) / tatoeba": 0.9984996249062266,
+    "ARABE (arabe) / massive": 0.7835056905724032,
+    "ANGLAIS (latin) / massive": 0.988491308361497,
+    "FRANCAIS (latin) / massive": 0.9921830208412524,
+    "DARIJA (arabe) / doda": 0.7455790610360429,
+    "ANGLAIS (latin) / doda": 0.9915557642193469
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7501,
+     0.6083
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4456,
+     0.2828
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8349,
+     0.7615,
+     0.6637,
+     0.5044
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.999,
+     0.9985
+    ],
+    "DARIJA (latin) / doda": [
+     0.9976,
+     0.9971,
+     0.9976,
+     0.9975
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9945,
+     0.9955
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9984,
+     0.9986
+    ],
+    "ARABE (arabe) / massive": [
+     0.878,
+     0.689
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9874,
+     0.9896
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9935,
+     0.9909
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7738,
+     0.7173
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9952,
+     0.9879
+    ]
+   }
+  },
+  "Régression logistique, lettres + mots": {
+   "critere": 0.8474115946873176,
+   "groupes": {
+    "ARABE (arabe)": 0.7131113590062563,
+    "DARIJA (arabe)": 0.5534245131035455,
+    "ANGLAIS (latin)": 0.9804141747798437,
+    "DARIJA (latin)": 0.9980600750938673,
+    "FRANCAIS (latin)": 0.9920478514530755
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6604137052984105,
+    "DARIJA (arabe) / oldi": 0.3225650137296075,
+    "DARIJA (arabe) / tatoeba-darija": 0.6281968011691159,
+    "ANGLAIS (latin) / oldi": 0.9984647705235941,
+    "DARIJA (latin) / doda": 0.9980600750938673,
+    "FRANCAIS (latin) / oldi": 0.9945897932816538,
+    "FRANCAIS (latin) / tatoeba": 0.9948737184296075,
+    "ARABE (arabe) / massive": 0.7658090127141022,
+    "ANGLAIS (latin) / massive": 0.9739849402303167,
+    "FRANCAIS (latin) / massive": 0.9866800426479656,
+    "DARIJA (arabe) / doda": 0.7095117244119131,
+    "ANGLAIS (latin) / doda": 0.9687928135856205
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7164,
+     0.6044
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3176,
+     0.3276
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7798,
+     0.7064,
+     0.5575,
+     0.469
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.999,
+     0.9979
+    ],
+    "DARIJA (latin) / doda": [
+     0.9981,
+     0.9984,
+     0.9976,
+     0.9981
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9942,
+     0.995
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9942,
+     0.9955
+    ],
+    "ARABE (arabe) / massive": [
+     0.8699,
+     0.6617
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9781,
+     0.9699
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9861,
+     0.9872
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7686,
+     0.6505
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9894,
+     0.9482
+    ]
+   }
+  },
+  "SVM linéaire, lettres + mots": {
+   "critere": 0.8557612025718753,
+   "groupes": {
+    "ARABE (arabe)": 0.7386281139322113,
+    "DARIJA (arabe)": 0.5666174672679681,
+    "ANGLAIS (latin)": 0.9830419140984219,
+    "DARIJA (latin)": 0.9976220275344181,
+    "FRANCAIS (latin)": 0.9928964900263569
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6938847765081018,
+    "DARIJA (arabe) / oldi": 0.36286544984655145,
+    "DARIJA (arabe) / tatoeba-darija": 0.6349151579118293,
+    "ANGLAIS (latin) / oldi": 0.9990303813833226,
+    "DARIJA (latin) / doda": 0.9976220275344181,
+    "FRANCAIS (latin) / oldi": 0.9945090439276485,
+    "FRANCAIS (latin) / tatoeba": 0.9944361090272569,
+    "ARABE (arabe) / massive": 0.7833714513563207,
+    "ANGLAIS (latin) / massive": 0.9771133824633872,
+    "FRANCAIS (latin) / massive": 0.9897443171241656,
+    "DARIJA (arabe) / doda": 0.7020717940455234,
+    "ANGLAIS (latin) / doda": 0.9729819784485556
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7454,
+     0.6424
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3797,
+     0.346
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7982,
+     0.6972,
+     0.5752,
+     0.469
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9992,
+     0.9989
+    ],
+    "DARIJA (latin) / doda": [
+     0.9976,
+     0.9979,
+     0.9976,
+     0.9974
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9942,
+     0.9948
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9931,
+     0.9957
+    ],
+    "ARABE (arabe) / massive": [
+     0.8486,
+     0.7181
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9831,
+     0.9711
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9884,
+     0.9911
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7446,
+     0.6596
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9895,
+     0.9565
+    ]
+   }
+  },
+  "Naive Bayes, lettres, ال uniformisé": {
+   "critere": 0.8549640053455544,
+   "groupes": {
+    "ARABE (arabe)": 0.692155957934623,
+    "DARIJA (arabe)": 0.6068406727126984,
+    "ANGLAIS (latin)": 0.986911561015566,
+    "DARIJA (latin)": 0.9967772215269086,
+    "FRANCAIS (latin)": 0.9921346135379757
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6215055149954449,
+    "DARIJA (arabe) / oldi": 0.3794217412372799,
+    "DARIJA (arabe) / tatoeba-darija": 0.6909555898351871,
+    "ANGLAIS (latin) / oldi": 0.9942630898513252,
+    "DARIJA (latin) / doda": 0.9967772215269086,
+    "FRANCAIS (latin) / oldi": 0.9929748062015504,
+    "FRANCAIS (latin) / tatoeba": 0.9967491872968242,
+    "ARABE (arabe) / massive": 0.7628064008738011,
+    "ANGLAIS (latin) / massive": 0.9818595960070097,
+    "FRANCAIS (latin) / massive": 0.9866798471155528,
+    "DARIJA (arabe) / doda": 0.7501446870656281,
+    "ANGLAIS (latin) / doda": 0.9846119971883633
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.6962,
+     0.5468
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.477,
+     0.2819
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.844,
+     0.7339,
+     0.6814,
+     0.5044
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9977,
+     0.9908
+    ],
+    "DARIJA (latin) / doda": [
+     0.9972,
+     0.9964,
+     0.9967,
+     0.9967
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9924,
+     0.9935
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9966,
+     0.9969
+    ],
+    "ARABE (arabe) / massive": [
+     0.8651,
+     0.6605
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9776,
+     0.9861
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9892,
+     0.9841
+    ],
+    "DARIJA (arabe) / doda": [
+     0.8147,
+     0.6856
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9904,
+     0.9789
+    ]
+   }
+  },
+  "Régression logistique, lettres, ال uniformisé": {
+   "critere": 0.8448655658138357,
+   "groupes": {
+    "ARABE (arabe)": 0.7092969351477622,
+    "DARIJA (arabe)": 0.5552574106414614,
+    "ANGLAIS (latin)": 0.9722697985293117,
+    "DARIJA (latin)": 0.9970901126408009,
+    "FRANCAIS (latin)": 0.9904135721098424
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6614749516394667,
+    "DARIJA (arabe) / oldi": 0.33080277822645776,
+    "DARIJA (arabe) / tatoeba-darija": 0.633271088739141,
+    "ANGLAIS (latin) / oldi": 0.9957983193277311,
+    "DARIJA (latin) / doda": 0.9970901126408009,
+    "FRANCAIS (latin) / oldi": 0.994751291989664,
+    "FRANCAIS (latin) / tatoeba": 0.9914978744686171,
+    "ARABE (arabe) / massive": 0.7571189186560576,
+    "ANGLAIS (latin) / massive": 0.9655396091500814,
+    "FRANCAIS (latin) / massive": 0.9849915498712458,
+    "DARIJA (arabe) / doda": 0.7016983649587856,
+    "ANGLAIS (latin) / doda": 0.9554714671101224
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7121,
+     0.6109
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.2922,
+     0.3694
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8257,
+     0.7339,
+     0.5575,
+     0.4159
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9982,
+     0.9934
+    ],
+    "DARIJA (latin) / doda": [
+     0.9971,
+     0.9972,
+     0.9967,
+     0.9972
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9943,
+     0.9952
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.99,
+     0.993
+    ],
+    "ARABE (arabe) / massive": [
+     0.872,
+     0.6422
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9667,
+     0.9644
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9851,
+     0.9849
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7704,
+     0.633
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9842,
+     0.9267
+    ]
+   }
+  },
+  "SVM linéaire, lettres, ال uniformisé": {
+   "critere": 0.8518138441092937,
+   "groupes": {
+    "ARABE (arabe)": 0.7414738533037539,
+    "DARIJA (arabe)": 0.5495242682504901,
+    "ANGLAIS (latin)": 0.9791016086063568,
+    "DARIJA (latin)": 0.9968710888610763,
+    "FRANCAIS (latin)": 0.9920984015247916
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6939457810856373,
+    "DARIJA (arabe) / oldi": 0.3240187368761105,
+    "DARIJA (arabe) / tatoeba-darija": 0.6331087115369003,
+    "ANGLAIS (latin) / oldi": 0.9970911441499677,
+    "DARIJA (latin) / doda": 0.9968710888610763,
+    "FRANCAIS (latin) / oldi": 0.9944282945736433,
+    "FRANCAIS (latin) / tatoeba": 0.9933108277069267,
+    "ARABE (arabe) / massive": 0.7890019255218705,
+    "ANGLAIS (latin) / massive": 0.9744854565652772,
+    "FRANCAIS (latin) / massive": 0.9885560822938049,
+    "DARIJA (arabe) / doda": 0.6914453563384595,
+    "ANGLAIS (latin) / doda": 0.9657282251038253
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7419,
+     0.646
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3229,
+     0.3251
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8165,
+     0.7248,
+     0.5487,
+     0.4425
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9985,
+     0.9956
+    ],
+    "DARIJA (latin) / doda": [
+     0.9974,
+     0.9965,
+     0.9966,
+     0.997
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9942,
+     0.9947
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.992,
+     0.9946
+    ],
+    "ARABE (arabe) / massive": [
+     0.8594,
+     0.7186
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9788,
+     0.9701
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9882,
+     0.9889
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7428,
+     0.6401
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9881,
+     0.9434
+    ]
+   }
+  },
+  "Naive Bayes, lettres + mots, ال uniformisé": {
+   "critere": 0.8648214844778727,
+   "groupes": {
+    "ARABE (arabe)": 0.7256548401656496,
+    "DARIJA (arabe)": 0.6128165885431899,
+    "ANGLAIS (latin)": 0.9929450164366657,
+    "DARIJA (latin)": 0.9974655819774718,
+    "FRANCAIS (latin)": 0.9952253952663862
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6750608949697217,
+    "DARIJA (arabe) / oldi": 0.3941204974963657,
+    "DARIJA (arabe) / tatoeba-darija": 0.6932491678168385,
+    "ANGLAIS (latin) / oldi": 0.9987879767291532,
+    "DARIJA (latin) / doda": 0.9974655819774718,
+    "FRANCAIS (latin) / oldi": 0.9949935400516796,
+    "FRANCAIS (latin) / tatoeba": 0.9984996249062266,
+    "ARABE (arabe) / massive": 0.7762487853615776,
+    "ANGLAIS (latin) / massive": 0.988491308361497,
+    "FRANCAIS (latin) / massive": 0.9921830208412524,
+    "DARIJA (arabe) / doda": 0.7510801003163655,
+    "ANGLAIS (latin) / doda": 0.9915557642193469
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7462,
+     0.6039
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.4687,
+     0.3195
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.8257,
+     0.7615,
+     0.6814,
+     0.5044
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.999,
+     0.9985
+    ],
+    "DARIJA (latin) / doda": [
+     0.9976,
+     0.9971,
+     0.9976,
+     0.9975
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9945,
+     0.9955
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9984,
+     0.9986
+    ],
+    "ARABE (arabe) / massive": [
+     0.8646,
+     0.6879
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9874,
+     0.9896
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9935,
+     0.9909
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7794,
+     0.7227
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9952,
+     0.9879
+    ]
+   }
+  },
+  "Régression logistique, lettres + mots, ال uniformisé": {
+   "critere": 0.8489425531379318,
+   "groupes": {
+    "ARABE (arabe)": 0.7080121930010513,
+    "DARIJA (arabe)": 0.5661784713618213,
+    "ANGLAIS (latin)": 0.9804141747798437,
+    "DARIJA (latin)": 0.9980600750938673,
+    "FRANCAIS (latin)": 0.9920478514530755
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6539705352274816,
+    "DARIJA (arabe) / oldi": 0.3501857535131643,
+    "DARIJA (arabe) / tatoeba-darija": 0.6213972558252822,
+    "ANGLAIS (latin) / oldi": 0.9984647705235941,
+    "DARIJA (latin) / doda": 0.9980600750938673,
+    "FRANCAIS (latin) / oldi": 0.9945897932816538,
+    "FRANCAIS (latin) / tatoeba": 0.9948737184296075,
+    "ARABE (arabe) / massive": 0.7620538507746211,
+    "ANGLAIS (latin) / massive": 0.9739849402303167,
+    "FRANCAIS (latin) / massive": 0.9866800426479656,
+    "DARIJA (arabe) / doda": 0.7269524047470175,
+    "ANGLAIS (latin) / doda": 0.9687928135856205
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7127,
+     0.5952
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3405,
+     0.3599
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7706,
+     0.6972,
+     0.5487,
+     0.469
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.999,
+     0.9979
+    ],
+    "DARIJA (latin) / doda": [
+     0.9981,
+     0.9984,
+     0.9976,
+     0.9981
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9942,
+     0.995
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9942,
+     0.9955
+    ],
+    "ARABE (arabe) / massive": [
+     0.8579,
+     0.6662
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9781,
+     0.9699
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9861,
+     0.9872
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7846,
+     0.6693
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9894,
+     0.9482
+    ]
+   }
+  },
+  "SVM linéaire, lettres + mots, ال uniformisé": {
+   "critere": 0.8549464270061715,
+   "groupes": {
+    "ARABE (arabe)": 0.7335294798759746,
+    "DARIJA (arabe)": 0.567642223495686,
+    "ANGLAIS (latin)": 0.9830419140984219,
+    "DARIJA (latin)": 0.9976220275344181,
+    "FRANCAIS (latin)": 0.9928964900263569
+   },
+   "sources": {
+    "ARABE (arabe) / tatoeba": 0.6876917079809834,
+    "DARIJA (arabe) / oldi": 0.3619770634792441,
+    "DARIJA (arabe) / tatoeba-darija": 0.6371275472923602,
+    "ANGLAIS (latin) / oldi": 0.9990303813833226,
+    "DARIJA (latin) / doda": 0.9976220275344181,
+    "FRANCAIS (latin) / oldi": 0.9945090439276485,
+    "FRANCAIS (latin) / tatoeba": 0.9944361090272569,
+    "ARABE (arabe) / massive": 0.7793672517709657,
+    "ANGLAIS (latin) / massive": 0.9771133824633872,
+    "FRANCAIS (latin) / massive": 0.9897443171241656,
+    "DARIJA (arabe) / doda": 0.7038220597154539,
+    "ANGLAIS (latin) / doda": 0.9729819784485556
+   },
+   "par_pli": {
+    "ARABE (arabe) / tatoeba": [
+     0.7415,
+     0.6339
+    ],
+    "DARIJA (arabe) / oldi": [
+     0.3791,
+     0.3449
+    ],
+    "DARIJA (arabe) / tatoeba-darija": [
+     0.7798,
+     0.7156,
+     0.5752,
+     0.4779
+    ],
+    "ANGLAIS (latin) / oldi": [
+     0.9992,
+     0.9989
+    ],
+    "DARIJA (latin) / doda": [
+     0.9976,
+     0.9979,
+     0.9976,
+     0.9974
+    ],
+    "FRANCAIS (latin) / oldi": [
+     0.9942,
+     0.9948
+    ],
+    "FRANCAIS (latin) / tatoeba": [
+     0.9931,
+     0.9957
+    ],
+    "ARABE (arabe) / massive": [
+     0.84,
+     0.7188
+    ],
+    "ANGLAIS (latin) / massive": [
+     0.9831,
+     0.9711
+    ],
+    "FRANCAIS (latin) / massive": [
+     0.9884,
+     0.9911
+    ],
+    "DARIJA (arabe) / doda": [
+     0.7453,
+     0.6623
+    ],
+    "ANGLAIS (latin) / doda": [
+     0.9895,
+     0.9565
+    ]
+   }
+  }
+ },
+ "choix": "Naive Bayes, lettres + mots, ال uniformisé",
+ "doute": {
+  "arabe": {
+   "seuil": 24.42172713239455,
+   "justes": 1.0,
+   "part_acceptee": 0.0015819774660241616,
+   "par_groupe": {
+    "ARABE / massive": {
+     "acceptees": 0.0004377462322556438,
+     "justes": 1.0
+    },
+    "ARABE / tatoeba": {
+     "acceptees": 0.0001875586120662707,
+     "justes": 1.0
+    },
+    "DARIJA / doda": {
+     "acceptees": 6.252344629235963e-05,
+     "justes": 1.0
+    },
+    "DARIJA / oldi": {
+     "acceptees": 0.0004038772213247173,
+     "justes": 1.0
+    },
+    "DARIJA / tatoeba-darija": {
+     "acceptees": 0.006818181818181818,
+     "justes": 1.0
+    }
+   }
+  },
+  "latin": {
+   "seuil": 0.0010365207642522023,
+   "justes": 0.9922700358107598,
+   "part_acceptee": 1.0000000000008649,
+   "par_groupe": {
+    "ANGLAIS / doda": {
+     "acceptees": 1.0,
+     "justes": 0.9905536440412888
+    },
+    "ANGLAIS / massive": {
+     "acceptees": 1.0,
+     "justes": 0.9858009632826672
+    },
+    "ANGLAIS / oldi": {
+     "acceptees": 1.0,
+     "justes": 0.9924757281553398
+    },
+    "DARIJA / doda": {
+     "acceptees": 1.0,
+     "justes": 0.9971208612380297
+    },
+    "FRANCAIS / massive": {
+     "acceptees": 1.0,
+     "justes": 0.9900593935604877
+    },
+    "FRANCAIS / oldi": {
+     "acceptees": 1.0,
+     "justes": 0.9918178872326636
+    },
+    "FRANCAIS / tatoeba": {
+     "acceptees": 1.0,
+     "justes": 0.9980617731649368
+    }
+   }
+  }
+ }
+}

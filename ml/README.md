@@ -38,4 +38,4 @@ Téléchargés par `python -m entrainement.corpus_langue` dans `corpus/`, **hors
 
 ## Classifieur de langue
 - Version 1 : refusée après le test final. Résultats et explication : `rapport/langue_v1.md`.
-- Version 2 : `entrainement/langue_v2.py`.
+- Version 2 : bonne en lettres latines, insuffisante pour séparer darija et arabe en lettres arabes ; non activée. `rapport/langue_v2.md`.
