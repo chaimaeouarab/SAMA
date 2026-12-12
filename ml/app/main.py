@@ -2,6 +2,7 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
 from app.contrat import DemandeLangue, DemandePrediction, DemandeSynthese
+from app.langue import detecter
 from app.reponse import repondre
 
 app = FastAPI(title="SAMA - service IA", version="0.1.0")
@@ -24,7 +25,8 @@ def predire(demande: DemandePrediction):
 
 @app.post("/detecter-langue")
 def detecter_langue(demande: DemandeLangue):
-    raise _pas_encore("E")
+    # null = pas de réponse fiable (doute ou lettres arabes) : le backend choisit selon la langue du compte.
+    return {"langue": detecter(demande.texte)}
 
 
 @app.post("/transcrire")

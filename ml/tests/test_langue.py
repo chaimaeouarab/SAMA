@@ -3,9 +3,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.contrat import Langue
-from app.langue import FICHIER, detecter, ecriture, normaliser, unifier_article
+from app.langue import detecter, ecriture, normaliser, unifier_article
 from app.main import app
 from entrainement.langue_v2 import choisir_seuil, morceaux
+from entrainement.tester_langue import evaluer
 
 
 def test_normaliser_efface_les_habitudes_d_ecriture():
@@ -35,20 +36,29 @@ def test_seuil_de_doute_pese_les_groupes_a_egalite():
     assert r["justes"] >= 0.98 and r["par_groupe"]["b"]["acceptees"] == 0
 
 
-sans_modele = pytest.mark.skipif(not FICHIER.exists(), reason="aucun modèle de langue accepté (voir ml/rapport/langue_v2.md)")
-
-
 # Phrases simples et sans ambiguïté : un contrôle de bon fonctionnement, pas une évaluation.
-@sans_modele
 @pytest.mark.parametrize("texte, langue", [
     ("Est-ce que je peux planter du blé cette année ?", "FRANCAIS"),
     ("How much water do I need for my tomatoes?", "ANGLAIS"),
-    ("واش نقدر نزرع القمح هاد العام ولا لا؟", "DARIJA"),
     ("wach n9der nzra3 l9am7 had l3am wla la?", "DARIJA"),
-    ("ما هي كمية الماء التي يحتاجها القمح في هذا الموسم؟", "ARABE"),
 ])
 def test_phrases_claires(texte, langue):
     assert detecter(texte) == langue
+
+
+@pytest.mark.parametrize("texte", ["واش نقدر نزرع القمح هاد العام ولا لا؟", "ما هي كمية الماء التي يحتاجها القمح؟"])
+def test_en_lettres_arabes_on_ne_devine_pas(texte):
+    assert detecter(texte) is None
+
+
+def test_final_compte_les_doutes_comme_des_erreurs_et_suit_la_langue_du_compte():
+    r = evaluer([{"texte": "How much water do I need for my tomatoes?", "langue": "ANGLAIS"},
+                 {"texte": "2026 ?", "langue": "FRANCAIS"},
+                 {"texte": "شنو نزرع؟", "langue": "DARIJA"}])
+    assert r["lettres_latines"]["ANGLAIS"]["part"] == 1 and r["lettres_latines"]["FRANCAIS"]["part"] == 0
+    assert r["lettres_arabes"]["DARIJA"] == {"n": 1, "compte_DARIJA": 1, "compte_ARABE": 0, "compte_FRANCAIS": 1,
+                                             "compte_ANGLAIS": 1}
+    assert not r["reussi"]
 
 
 @pytest.mark.parametrize("texte", ["", "???", "2026"])
@@ -56,7 +66,6 @@ def test_sans_mot_on_ne_devine_pas(texte):
     assert detecter(texte) is None
 
 
-@sans_modele
 def test_endpoint_et_noms_du_contrat():
     r = TestClient(app).post("/detecter-langue", json={"texte": "How much water do I need for my tomatoes?"})
     assert r.status_code == 200 and Langue(r.json()["langue"]) is Langue.ANGLAIS

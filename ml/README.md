@@ -15,7 +15,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt 
 | `entrainement/` | Jeu d'apprentissage, comparaison des modèles |
 | `rapport/` | Résultats chiffrés |
 
-État : `/predire` fonctionne (phrases modèles, aucun texte généré). `/detecter-langue`, `/transcrire` et `/synthese` répondent encore 501.
+État : `/predire` (phrases modèles, aucun texte généré) et `/detecter-langue` (lettres latines) fonctionnent. `/transcrire` et `/synthese` répondent encore 501.
 
 ## À savoir avant d'utiliser les résultats
 - « Bonne saison » = rendement relatif FAO ≥ 80 %. C'est une **simulation** sur le climat réel de NASA POWER, pas un rendement observé.
@@ -38,4 +38,7 @@ Téléchargés par `python -m entrainement.corpus_langue` dans `corpus/`, **hors
 
 ## Classifieur de langue
 - Version 1 : refusée après le test final. Résultats et explication : `rapport/langue_v1.md`.
-- Version 2 : bonne en lettres latines, insuffisante pour séparer darija et arabe en lettres arabes ; non activée. `rapport/langue_v2.md`.
+- Version 2 : bonne en lettres latines, insuffisante pour séparer darija et arabe en lettres arabes. `rapport/langue_v2.md`.
+- **Solution figée le 12/12/2026** : `app/langue.joblib` (version 2, lettres latines seulement). En lettres arabes, pas de devinette : langue du compte, ou darija si le compte est en français ou en anglais.
+- `app/langue.joblib` est entraîné sur des corpus CC BY-NC (DODa) et CC BY-SA (OLDI) : usage non commercial, avec citation.
+- Test final, une seule fois : `python -m entrainement.tester_langue questions.csv` (colonnes `texte`, `langue`). Les questions ne doivent pas être vues avant.

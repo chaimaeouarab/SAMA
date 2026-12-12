@@ -1,7 +1,8 @@
-"""Détecte la langue d'une question : darija (lettres arabes ou latines), arabe, français ou anglais.
+"""Détecte la langue d'une question en lettres latines : darija, français ou anglais.
 
-Le modèle est entraîné par entrainement/langue.py. Quand il doute, `detecter` renvoie None : le backend
-utilise alors la langue préférée du compte.
+Modèle entraîné par entrainement/langue_v2.py et figé par entrainement/figer_langue.py. `detecter` renvoie None
+quand il doute, et toujours en lettres arabes : la darija et l'arabe standard n'y sont pas séparés de façon fiable
+(rapport/langue_v2.md). Le backend choisit alors à partir de la langue du compte.
 """
 import re
 import unicodedata
@@ -80,6 +81,8 @@ class ModeleLangue:
 
     def detecter(self, t: str) -> str | None:
         a = ecriture(t)
+        if a not in self.par_alphabet:
+            return None
         traits, modele = self.par_alphabet[a]
         langues, marges = langue_et_marge(modele, traits.transform([unifier_article(t) if self.unifier else t]))
         return str(langues[0]) if marges[0] >= self.seuils[a] else None

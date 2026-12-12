@@ -75,7 +75,7 @@ public class QuestionService {
         Agriculteur agri = agriculteurs.findById(agriculteurId)
                 .orElseThrow(() -> ApiException.introuvable("Agriculteur"));
         Parcelle parcelle = parcelleService.parcelleDe(agriculteurId, null);
-        Langue langue = langueDetectee != null ? langueDetectee : agri.getLanguePreferee();
+        Langue langue = langueDeReponse(texte, langueDetectee, agri.getLanguePreferee());
 
         Conversation conv = conversationId == null
                 ? conversations.save(new Conversation(agri, langue))
@@ -106,6 +106,18 @@ public class QuestionService {
         messages.save(reponse);
 
         return new QuestionDto.Reponse(conv.getId(), langue, Vues.message(question), Vues.message(reponse));
+    }
+
+    /**
+     * Le modèle ne sépare pas la darija et l'arabe standard de façon fiable en lettres arabes : il renvoie null.
+     * On prend alors la langue du compte, ou la darija si le compte est en français ou en anglais.
+     */
+    static Langue langueDeReponse(String texte, Langue detectee, Langue preferee) {
+        if (detectee != null) {
+            return detectee;
+        }
+        boolean lettresArabes = texte.chars().anyMatch(c -> c >= 0x0600 && c <= 0x06FF);
+        return lettresArabes && preferee != Langue.DARIJA && preferee != Langue.ARABE ? Langue.DARIJA : preferee;
     }
 
     /** Si la voix échoue, la réponse écrite reste disponible : l'application ne reste jamais muette sans texte. */

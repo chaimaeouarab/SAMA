@@ -33,7 +33,12 @@ Critère (moyenne des 5 groupes) : règle 0,672, recette v1 0,827, version 2 0,8
 - Score un peu optimiste : le meilleur de 12 modèles a été choisi sur ces mêmes données.
 
 ## Décision
-Modèle **non activé** : `/detecter-langue` répond toujours 501.
+Solution figée le 12/12/2026, avant tout test final :
+- **Lettres latines** : le modèle est utilisé (`app/langue.joblib`, sha256 `5c82fdd847ca852cb2900651627dd66f62b9a9f1f5d21c9a9fd69887e18ed68c`).
+- **Lettres arabes** : on ne devine pas. Langue du compte si c'est la darija ou l'arabe, sinon darija. Conséquence : une personne dont le compte est en darija et qui écrit en arabe standard reçoit une réponse en darija (et inversement).
+- **Objectif annoncé du test final** : au moins 90 % pour chaque langue en lettres latines (`entrainement/tester_langue.py`).
+- **Limite vue pendant les essais** : sur un seul mot, le modèle répond sans vraiment savoir (« tomate » donne anglais, un mot inventé donne français). Il ne doute presque jamais en lettres latines. Non corrigé, pour ne pas régler le modèle à la main.
+
 Le modèle final est entraîné sur DODa et OLDI ensemble ; il peut être meilleur que ces plis, mais rien ne le mesure encore.
 
 ## Limites des données

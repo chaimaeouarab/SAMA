@@ -16,7 +16,7 @@ import java.util.Map;
  * Client du service IA Python (dossier ml/). Contrat :
  * <ul>
  *   <li>POST /transcrire (multipart "audio") → {texte, langue}</li>
- *   <li>POST /detecter-langue {texte} → {langue} ; langue null = le modèle doute</li>
+ *   <li>POST /detecter-langue {texte} → {langue} ; langue null = doute, ou lettres arabes</li>
  *   <li>POST /predire {question, langue, contexte} → {reponse, recommandation}</li>
  *   <li>POST /synthese {texte, langue} → audio (audio/mpeg ou audio/wav)</li>
  * </ul>

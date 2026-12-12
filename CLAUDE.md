@@ -74,7 +74,7 @@ L'assistant, la connexion et le premier chargement NASA demandent Internet. Sans
 | Endpoint | Entrée | Sortie |
 |---|---|---|
 | `POST /transcrire` | multipart `audio` | `{texte, langue}` |
-| `POST /detecter-langue` | `{texte}` | `{langue}` |
+| `POST /detecter-langue` | `{texte}` | `{langue}` ; `null` si doute ou lettres arabes : le backend prend la langue du compte (darija si le compte est en français ou en anglais) |
 | `POST /predire` | `{question, langue, contexte}` | `{reponse, recommandation}` |
 | `POST /synthese` | `{texte, langue}` | `audio/mpeg` ou `audio/wav` |
 
