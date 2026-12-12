@@ -185,6 +185,17 @@ class ApiIntegrationTest {
     }
 
     @Test
+    void siLaLangueEstDouteuseOnPrendLaLanguePreferee() throws Exception {
+        when(ia.detecterLangue(anyString())).thenReturn(null);
+        String jeton = inscrire();
+        creerParcelle(jeton);
+        mvc.perform(post("/api/v1/questions").header("Authorization", "Bearer " + jeton)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"texte\":\"ok ?\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reponse.texte").value(org.hamcrest.Matchers.startsWith("Réponse en DARIJA")));
+    }
+
+    @Test
     void siLIaEstIndisponibleOnRenvoie503() throws Exception {
         String jeton = inscrire();
         creerParcelle(jeton);

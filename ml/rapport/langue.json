@@ -1,0 +1,1621 @@
+{
+ "groupes": {
+  "doda / DARIJA / latin / 0": 4000,
+  "doda / DARIJA / arabe / 0": 4000,
+  "doda / ANGLAIS / latin / 0": 4000,
+  "doda / DARIJA / latin / 1": 4000,
+  "doda / DARIJA / arabe / 1": 4000,
+  "doda / ANGLAIS / latin / 1": 4000,
+  "massive / ARABE / arabe / None": 8000,
+  "massive / FRANCAIS / latin / None": 8000,
+  "massive / ANGLAIS / latin / None": 8000,
+  "tatoeba / ARABE / arabe / None": 8000,
+  "tatoeba / FRANCAIS / latin / None": 8000
+ },
+ "validation": {
+  "Règle (alphabet + mots)": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.7318140551020598,
+    "detail": {
+     "ARABE (arabe)": 0.9996,
+     "DARIJA (arabe)": 0.3012,
+     "DARIJA (latin)": 0.3656,
+     "FRANCAIS (latin)": 0.9606
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7993,
+       3,
+       0
+      ],
+      [
+       12,
+       2787,
+       2662,
+       2523
+      ],
+      [
+       315,
+       0,
+       0,
+       7682
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.7627541713706173,
+    "detail": {
+     "ANGLAIS (latin)": 0.8457,
+     "ARABE (arabe)": 0.9946,
+     "DARIJA (arabe)": 0.3011,
+     "DARIJA (latin)": 0.3656,
+     "FRANCAIS (latin)": 0.9781
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6763,
+       0,
+       0,
+       1234
+      ],
+      [
+       0,
+       7953,
+       43,
+       0
+      ],
+      [
+       12,
+       2788,
+       2662,
+       2523
+      ],
+      [
+       175,
+       0,
+       0,
+       7822
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.7472841132363386
+  },
+  "Naive Bayes, 1-3 lettres": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.913741700727389,
+    "detail": {
+     "ARABE (arabe)": 0.9839,
+     "DARIJA (arabe)": 0.5496,
+     "DARIJA (latin)": 0.9795,
+     "FRANCAIS (latin)": 0.9851
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7867,
+       129,
+       0
+      ],
+      [
+       66,
+       1796,
+       6106,
+       16
+      ],
+      [
+       117,
+       0,
+       2,
+       7878
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.8939059547408941,
+    "detail": {
+     "ANGLAIS (latin)": 0.9497,
+     "ARABE (arabe)": 0.964,
+     "DARIJA (arabe)": 0.3846,
+     "DARIJA (latin)": 0.9855,
+     "FRANCAIS (latin)": 0.9842
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7595,
+       0,
+       2,
+       400
+      ],
+      [
+       0,
+       7708,
+       288,
+       0
+      ],
+      [
+       37,
+       2455,
+       5472,
+       21
+      ],
+      [
+       120,
+       0,
+       6,
+       7871
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9038238277341415
+  },
+  "Naive Bayes, 1-4 lettres": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.9504396884402128,
+    "detail": {
+     "ARABE (arabe)": 0.9715,
+     "DARIJA (arabe)": 0.7718,
+     "DARIJA (latin)": 0.9907,
+     "FRANCAIS (latin)": 0.9954
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       7768,
+       228,
+       0
+      ],
+      [
+       22,
+       910,
+       7037,
+       15
+      ],
+      [
+       35,
+       0,
+       2,
+       7960
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.9397201685339974,
+    "detail": {
+     "ANGLAIS (latin)": 0.9722,
+     "ARABE (arabe)": 0.972,
+     "DARIJA (arabe)": 0.6608,
+     "DARIJA (latin)": 0.9915,
+     "FRANCAIS (latin)": 0.9896
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7775,
+       0,
+       1,
+       221
+      ],
+      [
+       0,
+       7772,
+       224,
+       0
+      ],
+      [
+       14,
+       1353,
+       6598,
+       20
+      ],
+      [
+       76,
+       0,
+       7,
+       7914
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9450799284871051
+  },
+  "Régression logistique, 1-3 lettres": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.9011353709051534,
+    "detail": {
+     "ARABE (arabe)": 0.7511,
+     "DARIJA (arabe)": 0.9356,
+     "DARIJA (latin)": 0.995,
+     "FRANCAIS (latin)": 0.9815
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6006,
+       1990,
+       0
+      ],
+      [
+       7,
+       257,
+       7707,
+       13
+      ],
+      [
+       135,
+       0,
+       13,
+       7849
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.9511441261636024,
+    "detail": {
+     "ANGLAIS (latin)": 0.9596,
+     "ARABE (arabe)": 0.9181,
+     "DARIJA (arabe)": 0.8995,
+     "DARIJA (latin)": 0.9957,
+     "FRANCAIS (latin)": 0.979
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7674,
+       0,
+       46,
+       277
+      ],
+      [
+       0,
+       7341,
+       655,
+       0
+      ],
+      [
+       9,
+       401,
+       7567,
+       8
+      ],
+      [
+       122,
+       0,
+       46,
+       7829
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9261397485343779
+  },
+  "Régression logistique, 1-4 lettres": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.9108918395185087,
+    "detail": {
+     "ARABE (arabe)": 0.774,
+     "DARIJA (arabe)": 0.9418,
+     "DARIJA (latin)": 0.9962,
+     "FRANCAIS (latin)": 0.9856
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6189,
+       1807,
+       0
+      ],
+      [
+       6,
+       232,
+       7737,
+       9
+      ],
+      [
+       97,
+       0,
+       18,
+       7882
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.9561843301977155,
+    "detail": {
+     "ANGLAIS (latin)": 0.965,
+     "ARABE (arabe)": 0.9233,
+     "DARIJA (arabe)": 0.9108,
+     "DARIJA (latin)": 0.996,
+     "FRANCAIS (latin)": 0.9827
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7717,
+       0,
+       51,
+       229
+      ],
+      [
+       0,
+       7383,
+       613,
+       0
+      ],
+      [
+       9,
+       356,
+       7613,
+       7
+      ],
+      [
+       92,
+       0,
+       46,
+       7859
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9335380848581121
+  },
+  "SVM linéaire, 1-4 lettres": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.9149854555022668,
+    "detail": {
+     "ARABE (arabe)": 0.7794,
+     "DARIJA (arabe)": 0.9519,
+     "DARIJA (latin)": 0.996,
+     "FRANCAIS (latin)": 0.9887
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6232,
+       1764,
+       0
+      ],
+      [
+       8,
+       192,
+       7776,
+       8
+      ],
+      [
+       76,
+       0,
+       14,
+       7907
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.9581518236033895,
+    "detail": {
+     "ANGLAIS (latin)": 0.9727,
+     "ARABE (arabe)": 0.9082,
+     "DARIJA (arabe)": 0.9326,
+     "DARIJA (latin)": 0.9967,
+     "FRANCAIS (latin)": 0.9869
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7779,
+       0,
+       36,
+       182
+      ],
+      [
+       5,
+       7262,
+       727,
+       2
+      ],
+      [
+       7,
+       269,
+       7703,
+       6
+      ],
+      [
+       74,
+       0,
+       31,
+       7892
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9365686395528281
+  },
+  "Naive Bayes, 1-4 lettres, par alphabet": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.9076337011334061,
+    "detail": {
+     "ARABE (arabe)": 0.7529,
+     "DARIJA (arabe)": 0.9556,
+     "DARIJA (latin)": 0.9967,
+     "FRANCAIS (latin)": 0.9946
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6020,
+       1976,
+       0
+      ],
+      [
+       8,
+       177,
+       7794,
+       5
+      ],
+      [
+       35,
+       0,
+       8,
+       7954
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.9605191798877557,
+    "detail": {
+     "ANGLAIS (latin)": 0.9727,
+     "ARABE (arabe)": 0.915,
+     "DARIJA (arabe)": 0.9363,
+     "DARIJA (latin)": 0.997,
+     "FRANCAIS (latin)": 0.9877
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7779,
+       0,
+       8,
+       210
+      ],
+      [
+       0,
+       7316,
+       680,
+       0
+      ],
+      [
+       5,
+       254,
+       7719,
+       7
+      ],
+      [
+       88,
+       0,
+       10,
+       7899
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9340764405105809
+  },
+  "Régression logistique, 1-4 lettres, par alphabet": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.8803762160005192,
+    "detail": {
+     "ARABE (arabe)": 0.6782,
+     "DARIJA (arabe)": 0.9601,
+     "DARIJA (latin)": 0.998,
+     "FRANCAIS (latin)": 0.9856
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5423,
+       2573,
+       0
+      ],
+      [
+       5,
+       159,
+       7817,
+       3
+      ],
+      [
+       91,
+       0,
+       24,
+       7882
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.9482676562243186,
+    "detail": {
+     "ANGLAIS (latin)": 0.9601,
+     "ARABE (arabe)": 0.8827,
+     "DARIJA (arabe)": 0.9396,
+     "DARIJA (latin)": 0.998,
+     "FRANCAIS (latin)": 0.981
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7678,
+       0,
+       82,
+       237
+      ],
+      [
+       0,
+       7058,
+       938,
+       0
+      ],
+      [
+       4,
+       241,
+       7736,
+       4
+      ],
+      [
+       91,
+       0,
+       61,
+       7845
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9143219361124189
+  },
+  "SVM linéaire, 1-4 lettres, par alphabet": {
+   "A (validé sur Tatoeba)": {
+    "f1": 0.9032632499126471,
+    "detail": {
+     "ARABE (arabe)": 0.7397,
+     "DARIJA (arabe)": 0.9644,
+     "DARIJA (latin)": 0.9955,
+     "FRANCAIS (latin)": 0.9891
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5915,
+       2081,
+       0
+      ],
+      [
+       10,
+       142,
+       7824,
+       8
+      ],
+      [
+       71,
+       0,
+       16,
+       7910
+      ]
+     ]
+    }
+   },
+   "B (validé sur MASSIVE)": {
+    "f1": 0.954195161677392,
+    "detail": {
+     "ANGLAIS (latin)": 0.9739,
+     "ARABE (arabe)": 0.8847,
+     "DARIJA (arabe)": 0.9469,
+     "DARIJA (latin)": 0.997,
+     "FRANCAIS (latin)": 0.9861
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       7788,
+       0,
+       44,
+       165
+      ],
+      [
+       0,
+       7074,
+       922,
+       0
+      ],
+      [
+       7,
+       212,
+       7761,
+       5
+      ],
+      [
+       70,
+       0,
+       41,
+       7886
+      ]
+     ]
+    }
+   },
+   "f1_moyen": 0.9287292057950196
+  }
+ },
+ "choix": {
+  "modele": "Naive Bayes, 1-4 lettres",
+  "seuil": 0.95,
+  "justes_si_accepte": 0.9820890628522245,
+  "part_acceptee": 0.8721225336002287
+ },
+ "test": {
+  "phrases entières": {
+   "Règle (alphabet + mots)": {
+    "f1": 0.7050071582383143,
+    "detail": {
+     "OLDI ANGLAIS": 0.9876,
+     "OLDI DARIJA": 0.0709,
+     "OLDI FRANCAIS": 0.9919,
+     "Tatoeba DARIJA": 0.1739
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6111,
+       0,
+       0,
+       77
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       5845,
+       459,
+       1
+      ],
+      [
+       50,
+       0,
+       0,
+       6142
+      ]
+     ]
+    }
+   },
+   "Naive Bayes, 1-3 lettres": {
+    "f1": 0.6650278192814341,
+    "detail": {
+     "OLDI ANGLAIS": 0.9924,
+     "OLDI DARIJA": 0.0011,
+     "OLDI FRANCAIS": 0.9903,
+     "Tatoeba DARIJA": 0.2783
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6141,
+       0,
+       1,
+       46
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       6266,
+       39,
+       0
+      ],
+      [
+       59,
+       0,
+       1,
+       6132
+      ]
+     ]
+    }
+   },
+   "Naive Bayes, 1-4 lettres": {
+    "f1": 0.6701684003338971,
+    "detail": {
+     "OLDI ANGLAIS": 0.9953,
+     "OLDI DARIJA": 0.0034,
+     "OLDI FRANCAIS": 0.9937,
+     "Tatoeba DARIJA": 0.4087
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6159,
+       0,
+       1,
+       28
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6238,
+       68,
+       0
+      ],
+      [
+       38,
+       0,
+       1,
+       6153
+      ]
+     ]
+    }
+   },
+   "Régression logistique, 1-3 lettres": {
+    "f1": 0.7665682816196151,
+    "detail": {
+     "OLDI ANGLAIS": 0.9963,
+     "OLDI DARIJA": 0.1735,
+     "OLDI FRANCAIS": 0.9935,
+     "Tatoeba DARIJA": 0.7043
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6165,
+       0,
+       4,
+       19
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5151,
+       1155,
+       0
+      ],
+      [
+       37,
+       0,
+       3,
+       6152
+      ]
+     ]
+    }
+   },
+   "Régression logistique, 1-4 lettres": {
+    "f1": 0.7506931569304364,
+    "detail": {
+     "OLDI ANGLAIS": 0.9977,
+     "OLDI DARIJA": 0.1386,
+     "OLDI FRANCAIS": 0.9942,
+     "Tatoeba DARIJA": 0.7304
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6174,
+       0,
+       3,
+       11
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5364,
+       942,
+       0
+      ],
+      [
+       34,
+       0,
+       2,
+       6156
+      ]
+     ]
+    }
+   },
+   "SVM linéaire, 1-4 lettres": {
+    "f1": 0.7818850118115268,
+    "detail": {
+     "OLDI ANGLAIS": 0.9979,
+     "OLDI DARIJA": 0.2047,
+     "OLDI FRANCAIS": 0.9947,
+     "Tatoeba DARIJA": 0.7304
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6175,
+       0,
+       3,
+       10
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4955,
+       1351,
+       0
+      ],
+      [
+       30,
+       0,
+       3,
+       6159
+      ]
+     ]
+    }
+   },
+   "Naive Bayes, 1-4 lettres, par alphabet": {
+    "f1": 0.7653801049760848,
+    "detail": {
+     "OLDI ANGLAIS": 0.9945,
+     "OLDI DARIJA": 0.1722,
+     "OLDI FRANCAIS": 0.9934,
+     "Tatoeba DARIJA": 0.713
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6154,
+       0,
+       3,
+       31
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       5158,
+       1148,
+       0
+      ],
+      [
+       38,
+       0,
+       3,
+       6151
+      ]
+     ]
+    }
+   },
+   "Régression logistique, 1-4 lettres, par alphabet": {
+    "f1": 0.7916320379206448,
+    "detail": {
+     "OLDI ANGLAIS": 0.9976,
+     "OLDI DARIJA": 0.2273,
+     "OLDI FRANCAIS": 0.994,
+     "Tatoeba DARIJA": 0.7565
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6173,
+       0,
+       4,
+       11
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4812,
+       1494,
+       0
+      ],
+      [
+       34,
+       0,
+       3,
+       6155
+      ]
+     ]
+    }
+   },
+   "SVM linéaire, 1-4 lettres, par alphabet": {
+    "f1": 0.797504769195967,
+    "detail": {
+     "OLDI ANGLAIS": 0.9977,
+     "OLDI DARIJA": 0.2405,
+     "OLDI FRANCAIS": 0.9947,
+     "Tatoeba DARIJA": 0.7565
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6174,
+       0,
+       4,
+       10
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4730,
+       1576,
+       0
+      ],
+      [
+       30,
+       0,
+       3,
+       6159
+      ]
+     ]
+    }
+   },
+   "avec_doute": {
+    "part_acceptee": 0.9819651075671626,
+    "justes": 0.6651043653605101
+   }
+  },
+  "6 premiers mots": {
+   "Règle (alphabet + mots)": {
+    "f1": 0.6834868387893863,
+    "detail": {
+     "OLDI ANGLAIS": 0.8964,
+     "OLDI DARIJA": 0.1,
+     "OLDI FRANCAIS": 0.9696,
+     "Tatoeba DARIJA": 0.1739
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       5547,
+       0,
+       14,
+       627
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       5665,
+       639,
+       1
+      ],
+      [
+       187,
+       0,
+       1,
+       6004
+      ]
+     ]
+    }
+   },
+   "Naive Bayes, 1-3 lettres": {
+    "f1": 0.657584277896052,
+    "detail": {
+     "OLDI ANGLAIS": 0.9636,
+     "OLDI DARIJA": 0.0128,
+     "OLDI FRANCAIS": 0.9738,
+     "Tatoeba DARIJA": 0.2957
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       5963,
+       0,
+       1,
+       224
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       6192,
+       113,
+       0
+      ],
+      [
+       161,
+       0,
+       1,
+       6030
+      ]
+     ]
+    }
+   },
+   "Naive Bayes, 1-4 lettres": {
+    "f1": 0.6798728724181302,
+    "detail": {
+     "OLDI ANGLAIS": 0.9767,
+     "OLDI DARIJA": 0.0341,
+     "OLDI FRANCAIS": 0.9839,
+     "Tatoeba DARIJA": 0.4174
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6044,
+       0,
+       1,
+       143
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       6047,
+       259,
+       0
+      ],
+      [
+       99,
+       0,
+       1,
+       6092
+      ]
+     ]
+    }
+   },
+   "Régression logistique, 1-3 lettres": {
+    "f1": 0.7840298696328086,
+    "detail": {
+     "OLDI ANGLAIS": 0.9837,
+     "OLDI DARIJA": 0.2298,
+     "OLDI FRANCAIS": 0.9827,
+     "Tatoeba DARIJA": 0.7043
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6087,
+       0,
+       9,
+       92
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4802,
+       1504,
+       0
+      ],
+      [
+       98,
+       0,
+       9,
+       6085
+      ]
+     ]
+    }
+   },
+   "Régression logistique, 1-4 lettres": {
+    "f1": 0.7820851003667801,
+    "detail": {
+     "OLDI ANGLAIS": 0.9906,
+     "OLDI DARIJA": 0.2169,
+     "OLDI FRANCAIS": 0.9861,
+     "Tatoeba DARIJA": 0.7304
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6130,
+       0,
+       6,
+       52
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4879,
+       1427,
+       0
+      ],
+      [
+       78,
+       0,
+       8,
+       6106
+      ]
+     ]
+    }
+   },
+   "SVM linéaire, 1-4 lettres": {
+    "f1": 0.814293535174508,
+    "detail": {
+     "OLDI ANGLAIS": 0.9932,
+     "OLDI DARIJA": 0.2914,
+     "OLDI FRANCAIS": 0.9885,
+     "Tatoeba DARIJA": 0.7304
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6146,
+       0,
+       6,
+       36
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4418,
+       1888,
+       0
+      ],
+      [
+       64,
+       0,
+       7,
+       6121
+      ]
+     ]
+    }
+   },
+   "Naive Bayes, 1-4 lettres, par alphabet": {
+    "f1": 0.797669830819959,
+    "detail": {
+     "OLDI ANGLAIS": 0.9748,
+     "OLDI DARIJA": 0.2693,
+     "OLDI FRANCAIS": 0.983,
+     "Tatoeba DARIJA": 0.7391
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6032,
+       0,
+       7,
+       149
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4554,
+       1752,
+       0
+      ],
+      [
+       99,
+       0,
+       6,
+       6087
+      ]
+     ]
+    }
+   },
+   "Régression logistique, 1-4 lettres, par alphabet": {
+    "f1": 0.8178201451137811,
+    "detail": {
+     "OLDI ANGLAIS": 0.9901,
+     "OLDI DARIJA": 0.3054,
+     "OLDI FRANCAIS": 0.9853,
+     "Tatoeba DARIJA": 0.7565
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6127,
+       0,
+       10,
+       51
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4328,
+       1978,
+       0
+      ],
+      [
+       80,
+       0,
+       11,
+       6101
+      ]
+     ]
+    }
+   },
+   "SVM linéaire, 1-4 lettres, par alphabet": {
+    "f1": 0.8305529833888278,
+    "detail": {
+     "OLDI ANGLAIS": 0.9932,
+     "OLDI DARIJA": 0.3347,
+     "OLDI FRANCAIS": 0.988,
+     "Tatoeba DARIJA": 0.7565
+    },
+    "confusion": {
+     "langues": [
+      "ANGLAIS",
+      "ARABE",
+      "DARIJA",
+      "FRANCAIS"
+     ],
+     "lignes": [
+      [
+       6146,
+       0,
+       7,
+       35
+      ],
+      [
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       4147,
+       2159,
+       0
+      ],
+      [
+       66,
+       0,
+       8,
+       6118
+      ]
+     ]
+    }
+   },
+   "avec_doute": {
+    "part_acceptee": 0.9126083699026009,
+    "justes": 0.6714361109482202
+   }
+  }
+ }
+}
