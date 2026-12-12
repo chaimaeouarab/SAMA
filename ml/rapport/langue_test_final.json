@@ -1,0 +1,53 @@
+{
+ "objectif": 0.9,
+ "reussi": true,
+ "lettres_latines": {
+  "DARIJA": {
+   "n": 15,
+   "justes": 15,
+   "doutes": 0,
+   "part": 1.0,
+   "intervalle_95": [
+    0.796,
+    1.0
+   ]
+  },
+  "FRANCAIS": {
+   "n": 30,
+   "justes": 30,
+   "doutes": 0,
+   "part": 1.0,
+   "intervalle_95": [
+    0.886,
+    1.0
+   ]
+  },
+  "ANGLAIS": {
+   "n": 30,
+   "justes": 30,
+   "doutes": 0,
+   "part": 1.0,
+   "intervalle_95": [
+    0.886,
+    1.0
+   ]
+  }
+ },
+ "lettres_arabes": {
+  "DARIJA": {
+   "n": 15,
+   "compte_DARIJA": 15,
+   "compte_ARABE": 0,
+   "compte_FRANCAIS": 15,
+   "compte_ANGLAIS": 15
+  },
+  "ARABE": {
+   "n": 30,
+   "compte_DARIJA": 0,
+   "compte_ARABE": 30,
+   "compte_FRANCAIS": 0,
+   "compte_ANGLAIS": 0
+  }
+ },
+ "erreurs": []
+}
