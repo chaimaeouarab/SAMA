@@ -1,4 +1,6 @@
-"""Entraîne et compare les modèles de langue. Protocole fixé AVANT de regarder les résultats.
+"""VERSION 1, REFUSÉE (rapport/langue_v1.md). Gardée pour reproduire ses résultats ; la suite est langue_v2.py.
+
+Protocole fixé AVANT de regarder les résultats.
 
 Piège : presque toute la darija vient de DODa et l'arabe vient d'ailleurs. Un modèle peut reconnaître la SOURCE
 au lieu de la LANGUE. On valide donc toujours sur une source absente de l'entraînement :
@@ -32,12 +34,13 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import make_pipeline
 from sklearn.svm import LinearSVC
 
-from app.langue import FICHIER, ParAlphabet, ecriture, normaliser
+from app.langue import ParAlphabet, ecriture, normaliser
 from entrainement import corpus_langue as corpus
 
 LANGUES = ["ANGLAIS", "ARABE", "DARIJA", "FRANCAIS"]
 MAX_PAR_GROUPE = 8000
-RAPPORT = Path(__file__).resolve().parents[1] / "rapport" / "langue.json"
+RAPPORT = Path(__file__).resolve().parents[1] / "rapport" / "langue_v1.json"
+FICHIER = Path(__file__).resolve().parents[1] / "modele" / "langue_v1_refuse.joblib"
 
 # Référence sans apprentissage : l'alphabet, puis les mots très courants.
 MOTS = {

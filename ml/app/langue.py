@@ -64,15 +64,40 @@ class ParAlphabet:
         return self._par_groupe(textes, np.zeros((len(textes), len(self.classes_))), remplir)
 
 
+def unifier_article(t: str) -> str:
+    """Retire l'article « ال » et sa forme parlée « ل » : certains écrivent « القمح », d'autres « لقمح ».
+
+    Il faut au moins 3 lettres derrière, pour garder « اللي », « الذي », « لي » et « لا », qui sont de bons indices.
+    """
+    return " ".join(re.sub(r"^ل(?=...)", "", re.sub(r"^([وفبك]?)ال(?=...)", r"\1", m)) for m in t.split())
+
+
+class ModeleLangue:
+    """Version 2 : un classifieur par alphabet. La marge = écart entre les deux meilleures langues (pas une probabilité)."""
+
+    def __init__(self, par_alphabet: dict, unifier: bool, seuils: dict):
+        self.par_alphabet, self.unifier, self.seuils = par_alphabet, unifier, seuils
+
+    def detecter(self, t: str) -> str | None:
+        a = ecriture(t)
+        traits, modele = self.par_alphabet[a]
+        langues, marges = langue_et_marge(modele, traits.transform([unifier_article(t) if self.unifier else t]))
+        return str(langues[0]) if marges[0] >= self.seuils[a] else None
+
+
+def langue_et_marge(modele, X):
+    s = modele.decision_function(X) if hasattr(modele, "decision_function") else modele.predict_log_proba(X)
+    if s.ndim == 1:
+        s = np.column_stack([-s, s])
+    ordre = np.sort(s, axis=1)
+    return modele.classes_[s.argmax(1)], ordre[:, -1] - ordre[:, -2]
+
+
 @lru_cache(maxsize=1)
-def _modele():
+def _modele() -> ModeleLangue:
     return joblib.load(FICHIER)
 
 
 def detecter(texte: str) -> str | None:
     t = normaliser(texte)
-    if not t:
-        return None
-    m = _modele()
-    p = m["modele"].predict_proba([t])[0]
-    return str(m["modele"].classes_[p.argmax()]) if p.max() >= m["seuil"] else None
+    return _modele().detecter(t) if t else None
