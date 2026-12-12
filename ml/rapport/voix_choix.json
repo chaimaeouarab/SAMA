@@ -1,0 +1,28 @@
+{
+ "corpus": "Casablanca, Maroc, validation",
+ "extraits": 60,
+ "modeles": {
+  "Whisper small (général)": {
+   "wer": 0.9195,
+   "cer": 0.457,
+   "secondes_par_extrait": 6.0,
+   "secondes_max": 19.6
+  },
+  "Anass-Srk small (darija)": {
+   "wer": 0.9049,
+   "cer": 0.4784,
+   "secondes_par_extrait": 6.1,
+   "secondes_max": 12.3
+  },
+  "amineouaki medium (darija)": {
+   "wer": 0.1573,
+   "cer": 0.0813,
+   "secondes_par_extrait": 16.9,
+   "secondes_max": 46.3,
+   "score_valide": false,
+   "raison": "Fuite : les 451 phrases verifiees de Casablanca (5 mots et plus) sont dans ses donnees d'entrainement."
+  }
+ },
+ "choix_automatique_annule": "amineouaki medium (darija)",
+ "choix": null
+}

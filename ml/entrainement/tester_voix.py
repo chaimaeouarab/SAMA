@@ -3,6 +3,8 @@
 Les scores annoncés par les auteurs viennent de leurs propres données : on ne les croit pas sans vérifier. On mesure
 tous les modèles sur le même corpus extérieur, la partie marocaine de Casablanca (UBC-NLP, CC BY-NC-ND 4.0,
 évaluation seulement), qui n'est citée dans les données d'entraînement d'aucun candidat.
+ATTENTION, découvert après la mesure : deux corpus d'entraînement du modèle medium contiennent Casablanca sans le dire.
+Son score est annulé (rapport/voix_choix.md).
 
 1. Choix : 60 extraits de 2 à 12 secondes du fichier « validation », tirés avec une graine fixe.
 2. Mesures : WER (part de mots faux) et CER (part de lettres fausses), après la même normalisation que le détecteur
