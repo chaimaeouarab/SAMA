@@ -87,3 +87,5 @@ flutter run -d chrome --web-port 8092 --dart-define=SAMA_API_URL=http://localhos
 | Position du navigateur refusée si l'écart annoncé dépasse 25 km | La maille NASA fait environ 50 km : au-delà de la moitié, ce serait une autre région |
 | Position hors du Maroc : avertissement, un deuxième appui confirme | Un signe moins oublié place la parcelle en Algérie |
 | Statistiques d'usage d'Angular désactivées (`analytics: false`) | L'outil les avait activées seul ; rien ne doit partir vers un tiers sans accord |
+| La voix s'arrête quand on quitte la page de l'assistant | Le bouton « Arrêter la voix » est sur cette page : la voix doit toujours pouvoir être coupée |
+| Si le navigateur refuse la voix automatique, pas de message d'erreur : le bouton « Écouter » reste | C'est un réglage du navigateur, pas une panne |

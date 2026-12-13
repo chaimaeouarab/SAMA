@@ -3,6 +3,7 @@ import { CanActivateFn, Router, Routes } from '@angular/router';
 import { Langues } from './coeur/langues';
 import { Session } from './coeur/session';
 import { Accueil } from './pages/accueil';
+import { Assistant } from './pages/assistant';
 import { ChoixLangue } from './pages/choix-langue';
 import { Connexion } from './pages/connexion';
 import { Position } from './pages/position';
@@ -27,5 +28,6 @@ export const routes: Routes = [
   { path: 'connexion', component: Connexion, canActivate: [etape] },
   { path: 'position', component: Position, canActivate: [etape] },
   { path: '', pathMatch: 'full', component: Accueil, canActivate: [etape] },
+  { path: 'assistant', component: Assistant, canActivate: [etape] },
   { path: '**', redirectTo: '' },
 ];

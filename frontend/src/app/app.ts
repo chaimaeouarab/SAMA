@@ -1,5 +1,5 @@
 import { Component, ElementRef, effect, inject } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Langues } from './coeur/langues';
 import { Reseau } from './coeur/reseau';
 import { Session } from './coeur/session';
@@ -8,7 +8,7 @@ import { Avis } from './pages/avis';
 /** Cadre commun : logo, langue, bandeau hors ligne, puis la page. */
 @Component({
   selector: 'app-root',
-  imports: [Avis, RouterLink, RouterOutlet],
+  imports: [Avis, RouterLink, RouterLinkActive, RouterOutlet],
   template: `
     <header>
       <a routerLink="/" class="logo"><img src="logo.png" alt="SAMA" height="48" /></a>
@@ -18,6 +18,20 @@ import { Avis } from './pages/avis';
         </a>
       }
     </header>
+    @if (session.compte()?.aUneParcelle) {
+      <nav>
+        @for (p of pages; track p.url) {
+          <a
+            [routerLink]="p.url"
+            routerLinkActive="ici"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <span aria-hidden="true">{{ p.icone }}</span> {{ i18n.t(p.cle) }}
+          </a>
+        }
+      </nav>
+    }
     <main>
       @if (!reseau.enLigne()) {
         <app-avis [alerte]="true">{{ i18n.t('hors_ligne') }}</app-avis>
@@ -40,6 +54,27 @@ import { Avis } from './pages/avis';
       align-items: center;
       min-height: 56px;
     }
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0 max(1rem, calc((100% - 60rem) / 2));
+      background: #fff;
+      border-bottom: 2px solid var(--ligne);
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 56px;
+      padding: 0 1rem;
+      border-bottom: 4px solid transparent;
+      color: var(--vert);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    nav a.ici {
+      border-bottom-color: var(--vert);
+    }
     main {
       max-width: 62rem;
       margin: 0 auto;
@@ -53,15 +88,19 @@ import { Avis } from './pages/avis';
 export class App {
   protected readonly i18n = inject(Langues);
   protected readonly reseau = inject(Reseau);
+  protected readonly session = inject(Session);
+  protected readonly pages = [
+    { url: '/', icone: '🏠', cle: 'n_accueil' },
+    { url: '/assistant', icone: '💬', cle: 'n_assistant' },
+  ] as const;
   private readonly racine: HTMLElement = inject(ElementRef).nativeElement;
   private premiere = true;
 
   constructor() {
-    const session = inject(Session);
     const routeur = inject(Router);
     // Jeton refusé pendant une visite : la page de connexion l'explique.
     effect(() => {
-      if (session.expiree()) void routeur.navigateByUrl('/connexion');
+      if (this.session.expiree()) void routeur.navigateByUrl('/connexion');
     });
   }
 

@@ -33,9 +33,9 @@ export class Session {
     this.etat.set(c);
   }
 
-  marquerParcelle(): void {
+  marquerParcelle(aUneParcelle = true): void {
     const c = this.etat();
-    if (c) this.ouvrir({ ...c, aUneParcelle: true });
+    if (c) this.ouvrir({ ...c, aUneParcelle });
   }
 
   fermer(): void {

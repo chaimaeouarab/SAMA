@@ -19,6 +19,27 @@ export interface Parcelle {
   donneesJusquAu: string | null;
 }
 
+export interface Recommandation {
+  /** Un code de culture (assets/data/crops.json). */
+  cultureConseillee: string | null;
+  dateSemis: string | null;
+  /** mm sur toute la saison. */
+  besoinEau: number | null;
+  /** Part des saisons passées qui auraient été bonnes (simulation), de 0 à 1. */
+  confiance: number | null;
+  /** La date habituelle de cette saison est passée : le conseil vaut pour la prochaine. */
+  saisonSuivante: boolean;
+}
+
+export interface Message {
+  id: number;
+  texte: string;
+  /** DARIJA, ARABE, FRANCAIS ou ANGLAIS. */
+  langue: string | null;
+  audioUrl: string | null;
+  recommandation: Recommandation | null;
+}
+
 const V1 = '/api/v1';
 
 /** Le contrat est celui du backend (backend/…/dto). */
@@ -44,6 +65,25 @@ export class Api {
   creerParcelle(latitude: number, longitude: number): Promise<Parcelle> {
     const corps = { latitude, longitude };
     return firstValueFrom(this.http.post<Parcelle>(`${V1}/parcelles`, corps, { timeout: 190_000 }));
+  }
+
+  demander(
+    texte: string,
+    conversationId: number | null,
+  ): Promise<{ conversationId: number; reponse: Message }> {
+    return firstValueFrom(
+      this.http.post<{ conversationId: number; reponse: Message }>(
+        `${V1}/questions`,
+        { texte, conversationId },
+        // Le serveur attend le service IA 120 secondes au plus.
+        { timeout: 130_000 },
+      ),
+    );
+  }
+
+  /** [chemin] : l'adresse « audioUrl » donnée par le serveur. Elle demande le jeton. */
+  audio(chemin: string): Promise<Blob> {
+    return firstValueFrom(this.http.get(chemin, { responseType: 'blob', timeout: 60_000 }));
   }
 
   private async compte(chemin: string, corps: object): Promise<Compte> {
