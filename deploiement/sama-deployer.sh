@@ -67,7 +67,8 @@ activer() {
 
 attendre() {
   local nom="$1" url="$2"
-  for _ in $(seq 60); do
+  # 5 minutes : avec peu de mémoire, Java démarre lentement.
+  for _ in $(seq 150); do
     curl -fsS -m 3 -o /dev/null "$url" 2>/dev/null && { dire "$nom répond"; return 0; }
     sleep 2
   done

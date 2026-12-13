@@ -8,6 +8,8 @@ User=sama
 Group=sama
 WorkingDirectory=/opt/sama/actuelle/ml
 Environment=SAMA_VOIX=/opt/sama/voix PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+# Un seul calcul à la fois et moins de réserves de mémoire.
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MALLOC_ARENA_MAX=2
 # Écoute sur la machine seulement : le backend est son unique client.
 # Sans journal d'accès : le service ne garde rien sur les agriculteurs.
 ExecStart=/opt/sama/actuelle/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
@@ -24,6 +26,9 @@ ProtectKernelModules=true
 ProtectControlGroups=true
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 UMask=0077
+
+# Mesuré sur le PC : jusqu'à 770 Mo quand les 4 voix ont servi.
+MemoryMax=900M
 
 [Install]
 WantedBy=multi-user.target

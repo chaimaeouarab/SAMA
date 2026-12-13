@@ -10,7 +10,8 @@ Group=sama
 WorkingDirectory=/var/lib/sama
 # Secrets : fichier lisible par root seulement, créé par installer-prod-vm.sh.
 EnvironmentFile=/etc/sama/api.env
-ExecStart=/usr/bin/java -Xmx768m -jar /opt/sama/actuelle/api/sama-backend.jar
+# Mesuré le 13/12/2026 sur le PC avec ces limites, après deux chargements NASA : 400 Mo au total.
+ExecStart=/usr/bin/java -Xmx256m -Xss512k -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=64m -XX:+UseSerialGC -jar /opt/sama/actuelle/api/sama-backend.jar
 # Java rend 143 après un arrêt normal.
 SuccessExitStatus=143
 Restart=on-failure
@@ -27,6 +28,9 @@ ProtectKernelModules=true
 ProtectControlGroups=true
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 UMask=0077
+
+# Au-delà, Linux utilise le swap ; si cela ne suffit pas, seul ce service redémarre.
+MemoryMax=640M
 
 [Install]
 WantedBy=multi-user.target

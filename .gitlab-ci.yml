@@ -18,13 +18,14 @@ workflow:
 default:
   tags: [sama]
   interruptible: true
-  timeout: 30 minutes
+  # build-vm n'a que 2 Go de mémoire : une tâche à la fois, et lentement.
+  timeout: 1 hour
 
 backend:
   stage: test
   script:
     # « verify » lance les tests puis crée le jar.
-    - mvn -B -ntp -f backend/pom.xml verify
+    - mvn -B -ntp -f backend/pom.xml -DargLine=-Xmx512m verify
   artifacts:
     when: always
     expire_in: 1 week
@@ -67,11 +68,11 @@ mobile:
     - git diff --exit-code -- lib/core/textes.dart
     - flutter pub get --enforce-lockfile
     - flutter analyze
-    - flutter test
+    - flutter test --concurrency=1
 
 apk:
   stage: construction
-  timeout: 1 hour
+  timeout: 3 hours
   rules:
     - if: $CI_COMMIT_REF_PROTECTED == "true"
   script:
@@ -84,7 +85,8 @@ apk:
       else
         echo "ATTENTION : APK signé avec la clé de test du runner, pas pour une vraie distribution."
       fi
-      flutter build apk --release --build-number "$CI_PIPELINE_IID" --dart-define=SAMA_API_URL="$SAMA_API_URL"
+      # Téléphones seulement (ARM) : compiler aussi pour les émulateurs demanderait plus de mémoire.
+      flutter build apk --release --target-platform android-arm,android-arm64 --build-number "$CI_PIPELINE_IID" --dart-define=SAMA_API_URL="$SAMA_API_URL"
   artifacts:
     expire_in: 1 month
     paths: [build/app/outputs/flutter-apk/app-release.apk]
@@ -124,6 +126,8 @@ production:
     GIT_STRATEGY: none
   script:
     - chmod 600 "$SSH_CLE_DEPLOIEMENT"
+    # Un copier-coller depuis Windows peut changer ou perdre les fins de ligne : SSH refuserait la clé.
+    - sed -i -e 's/\r$//' -e '$a\' "$SSH_CLE_DEPLOIEMENT" "$SSH_HOTES_CONNUS"
     - |
       OPTIONS=(-i "$SSH_CLE_DEPLOIEMENT" -o IdentitiesOnly=yes -o BatchMode=yes
                -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$SSH_HOTES_CONNUS")

@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # build-vm : installe GitLab Runner et les outils (Java, Maven, Node, Python, Flutter, Android).
-# Ubuntu 24.04, 4 processeurs, 8 Go de mémoire, 60 Go de disque.
-# Usage : sudo ACCEPTER_LICENCES_ANDROID=oui ./installer-build-vm.sh
+# Ubuntu 24.04, 2 processeurs, 2 Go de mémoire + 4 Go de swap, 45 Go de disque.
+# À lancer depuis le dossier « deploiement » copié sur la machine.
+# Usage : sudo ACCEPTER_LICENCES_ANDROID=oui bash installer-build-vm.sh
 set -euo pipefail
+
+ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$ICI/commun.sh"
 
 # Mêmes versions que le PC de développement. Empreintes publiées par Node, Flutter et Google, relevées le 13/12/2026.
 NODE=24.20.0
@@ -24,6 +28,8 @@ if [[ "${ACCEPTER_LICENCES_ANDROID:-}" != oui ]]; then
 fi
 
 export DEBIAN_FRONTEND=noninteractive
+attendre_apt
+preparer_swap 4
 apt-get update
 apt-get install -y ca-certificates curl git openssh-client openjdk-17-jdk-headless maven python3 python3-venv \
   unzip xz-utils zip tzdata ufw
@@ -38,6 +44,10 @@ if ! command -v gitlab-runner >/dev/null; then
 fi
 # Sur Ubuntu, ce fichier fait échouer les tâches du runner « shell » (« prepare environment »).
 rm -f /home/gitlab-runner/.bash_logout
+# Une seule tâche à la fois : deux ne tiendraient pas dans 2 Go.
+install -d -m 700 /etc/gitlab-runner
+[[ -s /etc/gitlab-runner/config.toml ]] || (umask 077; echo 'concurrent = 1' > /etc/gitlab-runner/config.toml)
+sed -i 's/^concurrent.*/concurrent = 1/' /etc/gitlab-runner/config.toml
 
 telecharger() { # adresse, empreinte, outil de contrôle, destination
   curl -fSL --retry 3 "$1" -o "$4"
@@ -78,10 +88,21 @@ cat > /etc/profile.d/sama-outils.sh <<FIN
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 export ANDROID_HOME=$ANDROID_HOME
 export PATH="$OUTILS/node/bin:$OUTILS/flutter/bin:\$PATH"
+# Limites pour une machine de 2 Go. Le runner lit ce fichier avant chaque tâche.
+export MAVEN_OPTS="-Xmx384m -XX:+UseSerialGC"
+export NODE_OPTIONS=--max-old-space-size=1024
+export NG_BUILD_MAX_WORKERS=1 VITEST_MAX_WORKERS=1
 FIN
-# Le projet autorise Gradle à prendre plus de mémoire que cette machine n'en a.
+# Le projet autorise Gradle à prendre 8 Go. Ce fichier passe avant les réglages du projet.
+# Sans « daemon » : la mémoire est rendue à la fin de la construction. Kotlin compile dans Gradle, sans deuxième Java.
 install -d -o gitlab-runner -g gitlab-runner /home/gitlab-runner/.gradle
-echo 'org.gradle.jvmargs=-Xmx3G -XX:MaxMetaspaceSize=1G' > /home/gitlab-runner/.gradle/gradle.properties
+cat > /home/gitlab-runner/.gradle/gradle.properties <<'FIN'
+org.gradle.jvmargs=-Xmx1280m -XX:MaxMetaspaceSize=512m -XX:ReservedCodeCacheSize=128m -XX:+UseSerialGC
+org.gradle.daemon=false
+org.gradle.parallel=false
+org.gradle.workers.max=1
+kotlin.compiler.execution.strategy=in-process
+FIN
 chown gitlab-runner:gitlab-runner /home/gitlab-runner/.gradle/gradle.properties
 # Flutter et Gradle écrivent dans leur propre dossier.
 chown -R gitlab-runner:gitlab-runner "$OUTILS/flutter-$FLUTTER" "$ANDROID_HOME"
@@ -93,7 +114,7 @@ ufw --force enable
 
 cat <<'FIN'
 
-Outils installés. Il reste à relier ce runner à GitLab (docs/DEPLOIEMENT.md, partie 3) :
+Outils installés. Il reste à relier ce runner à GitLab (docs/DEPLOIEMENT.md, étape 6) :
   sudo gitlab-runner register --url <URL_GITLAB> --executor shell
 Le jeton « glrt-… » est demandé à l'écran : ne l'écrivez dans aucun fichier du projet.
 FIN

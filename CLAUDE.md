@@ -133,6 +133,7 @@ Les utilisateurs sont peu habitués au numérique : peu de mots, gros boutons, u
 6. **Finition** : tests de bout en bout, accessibilité, relecture des langues, rapport et démonstration.
 
 ### Les 3 VM
+VMware Workstation sur un PC de 7,8 Go de mémoire, VM dans `D:\VM`, Ubuntu Server 24.04 sans interface graphique. Mémoire + swap : 3 + 4 Go, 2 + 4 Go, 1,5 + 2 Go. Jamais les trois en plein travail ensemble ; toute nouvelle dépendance ou tâche doit tenir dans ces limites.
 - **gitlab-vm** : GitLab CE (code, pipeline, artefacts).
 - **build-vm** : GitLab Runner (Java, Node, Flutter, Python) : compilation, tests, APK, puis déploiement par SSH.
 - **prod-vm** : Nginx (site Angular, proxy `/api`), API Spring Boot (systemd), service IA, PostgreSQL, APK dans `/opt/sama/apk`. Seul le port web est ouvert vers l'extérieur ; 8000, 8080 et 5432 restent internes.
