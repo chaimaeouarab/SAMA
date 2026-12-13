@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,56 +6,7 @@ import 'package:sama/session/session.dart';
 import 'package:sama/state/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Backend SIMULÉ : ces tests ne prouvent pas que le vrai serveur répond ainsi.
-class FauxServeur implements HttpClientAdapter {
-  int statut = 200;
-  Object corps = const <String, dynamic>{};
-  bool coupe = false;
-  RequestOptions? derniere;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions o,
-    Stream<Uint8List>? s,
-    Future<void>? c,
-  ) async {
-    derniere = o;
-    if (coupe) {
-      throw DioException.connectionError(requestOptions: o, reason: 'coupé');
-    }
-    return ResponseBody.fromString(
-      jsonEncode(corps),
-      statut,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
-
-class CoffreMemoire implements Coffre {
-  String? valeur;
-  @override
-  Future<String?> lire() async => valeur;
-  @override
-  Future<void> ecrire(String v) async => valeur = v;
-  @override
-  Future<void> effacer() async => valeur = null;
-}
-
-const _compte = {
-  'jeton': 'jeton-de-test',
-  'agriculteur': {
-    'id': 1,
-    'nom': 'Test',
-    'telephone': '0600000000',
-    'langue': 'DARIJA',
-  },
-  'aUneParcelle': false,
-};
+import 'outils.dart';
 
 Matcher _panne(Panne p) =>
     throwsA(isA<ApiErreur>().having((e) => e.panne, 'panne', p));
@@ -92,7 +40,7 @@ void main() {
   test('inscription : envoie la langue, garde le compte et le jeton', () async {
     serveur
       ..statut = 201
-      ..corps = _compte;
+      ..corps = compteApi;
     await session().inscrire('Test', '0600000000', 'secret1');
     expect((serveur.derniere!.data as Map)['langue'], 'DARIJA');
     expect(serveur.derniere!.headers.containsKey('Authorization'), isFalse);
@@ -111,7 +59,7 @@ void main() {
   });
 
   test('401 avec un jeton : la session est fermée et effacée', () async {
-    serveur.corps = _compte;
+    serveur.corps = compteApi;
     await session().connecter('0600000000', 'secret1');
     serveur.statut = 401;
     await expectLater(c.read(apiProvider).tableau(), _panne(Panne.session));

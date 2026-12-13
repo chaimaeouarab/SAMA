@@ -50,6 +50,7 @@ class Api {
     Object? corps,
     Map<String, dynamic>? parametres,
     ResponseType reponse = ResponseType.json,
+    Duration? attente,
   }) async {
     final j = jeton();
     try {
@@ -60,6 +61,7 @@ class Api {
         options: Options(
           method: methode,
           responseType: reponse,
+          receiveTimeout: attente,
           headers: {if (j != null) 'Authorization': 'Bearer $j'},
         ),
       );
@@ -111,11 +113,15 @@ class Api {
         ),
       );
 
-  /// Charge aussi les données NASA depuis 1984 : quelques secondes.
+  Future<bool> aUneParcelle() async =>
+      (await _appel<List<dynamic>>('GET', '$_v1/parcelles')).isNotEmpty;
+
+  /// Charge aussi les données NASA depuis 1984 : le serveur peut attendre NASA 3 minutes.
   Future<void> creerParcelle(double latitude, double longitude) => _appel<Json>(
     'POST',
     '$_v1/parcelles',
     corps: {'latitude': latitude, 'longitude': longitude},
+    attente: const Duration(seconds: 190),
   );
 
   Future<Tableau> tableau() async =>
@@ -129,6 +135,8 @@ class Api {
       'POST',
       '$_v1/questions',
       corps: {'texte': texte, 'conversationId': conversation},
+      // Le serveur attend le service IA 120 secondes au plus.
+      attente: const Duration(seconds: 130),
     );
     return (
       conversation: j['conversationId'] as int,
@@ -167,8 +175,7 @@ final dioProvider = Provider<Dio>(
     BaseOptions(
       baseUrl: adresseApi,
       connectTimeout: const Duration(seconds: 10),
-      // Le premier chargement NASA peut prendre jusqu'à 3 minutes côté serveur.
-      receiveTimeout: const Duration(seconds: 190),
+      receiveTimeout: const Duration(seconds: 60),
     ),
   ),
 );

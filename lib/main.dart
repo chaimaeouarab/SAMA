@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'app_router.dart';
 import 'core/theme.dart';
+import 'routeur.dart';
 import 'state/settings.dart';
 
 Future<void> main() async {
@@ -40,7 +40,7 @@ class SamaApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      routerConfig: ref.watch(routerProvider),
+      routerConfig: ref.watch(routeurProvider),
     );
   }
 }

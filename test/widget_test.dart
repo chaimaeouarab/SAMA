@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:sama/app_router.dart';
 import 'package:sama/data/bundled_data_loader.dart';
 import 'package:sama/data/crops_catalog.dart';
 import 'package:sama/data/nasa_client.dart';
@@ -13,6 +14,7 @@ import 'package:sama/data/nasa_power_repository.dart';
 import 'package:sama/domain/rotation.dart';
 import 'package:sama/features/satellite/gibs.dart';
 import 'package:sama/main.dart';
+import 'package:sama/routeur.dart';
 import 'package:sama/state/assumptions.dart';
 import 'package:sama/state/farm_state.dart';
 import 'package:sama/state/results_provider.dart';
@@ -101,6 +103,8 @@ Future<ProviderContainer> pumpApp(
   final container = ProviderContainer(
     retry: (_, _) => null,
     overrides: [
+      // Anciens écrans : encore testés, mais plus accessibles dans l'application.
+      routeurProvider.overrideWith((ref) => ref.watch(routerProvider)),
       prefsProvider.overrideWithValue(p),
       appDataProvider.overrideWith(
         (ref) => fail ? Future<AppData>.error('boom') : Future.value(data),

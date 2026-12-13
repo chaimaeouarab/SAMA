@@ -192,8 +192,8 @@ class _LangCard extends ConsumerWidget {
           borderRadius: BorderRadius.circular(26),
           onTap: () => ref.read(settingsProvider.notifier).setLang(lang),
           child: Container(
-            height: 84,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            constraints: const BoxConstraints(minHeight: 84),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(26),
               border: Border.all(color: SamaColors.greenTint, width: 2),
@@ -290,7 +290,6 @@ class _TrustRow extends StatelessWidget {
       children: [
         chip(Icons.satellite_alt, 'NASA POWER'),
         chip(Icons.science_outlined, 'FAO-56'),
-        chip(Icons.wifi_off, 'Offline'),
       ],
     );
   }

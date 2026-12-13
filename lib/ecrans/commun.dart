@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+import '../api/api.dart';
+import '../core/colors.dart';
+import '../core/strings.dart';
+import '../state/results_provider.dart';
+import '../widgets/common.dart';
+
+/// Mois marocains et chiffres 0-9, pas les mois ni les chiffres du Moyen-Orient.
+String dateLongue(DateTime d, AppLang l) =>
+    DateFormat('d MMMM y', l.rtl ? 'ar_MA' : l.code).format(d);
+
+/// Certains claviers arabes écrivent ٠١٢ : le serveur attend 012.
+String chiffresLatins(String s) => s.replaceAllMapped(
+  RegExp('[٠-٩]'),
+  (m) => '${m[0]!.codeUnitAt(0) - 0x0660}',
+);
+
+/// Saison écrite « 2025-2026 » à partir de l'année d'octobre.
+String nomSaison(int annee) => '$annee-${annee + 1}';
+
+/// Icône + texte : jamais la couleur seule.
+class Avis extends StatelessWidget {
+  const Avis(
+    this.texte, {
+    super.key,
+    this.icone = Icons.info_outline,
+    this.alerte = false,
+  });
+  final String texte;
+  final IconData icone;
+  final bool alerte;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: alerte,
+    child: Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: alerte ? const Color(0xFFFBEDE4) : SamaColors.greenTint,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icone, color: alerte ? SamaColors.danger : SamaColors.green),
+          const SizedBox(width: 10),
+          Expanded(child: Text(texte, style: const TextStyle(fontSize: 16))),
+        ],
+      ),
+    ),
+  );
+}
+
+class BandeauHorsLigne extends ConsumerWidget {
+  const BandeauHorsLigne({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(onlineProvider).value ?? true) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+      child: Avis(
+        trOf(ref)('hors_ligne'),
+        icone: Icons.cloud_off,
+        alerte: true,
+      ),
+    );
+  }
+}
+
+/// Une panne expliquée, avec « réessayer ».
+class PanneVue extends ConsumerWidget {
+  const PanneVue(this.erreur, {super.key, required this.reessayer});
+  final Object erreur;
+  final VoidCallback reessayer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = trOf(ref);
+    return Padding(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        children: [
+          Avis(
+            t('err_${panneDe(erreur).name}'),
+            icone: Icons.error_outline,
+            alerte: true,
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: reessayer,
+            icon: const Icon(Icons.refresh),
+            label: Text(t('retry')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Chargement, panne, puis contenu.
+class VueAsync<T> extends ConsumerWidget {
+  const VueAsync({
+    super.key,
+    required this.valeur,
+    required this.reessayer,
+    required this.contenu,
+  });
+  final AsyncValue<T> valeur;
+  final VoidCallback reessayer;
+  final Widget Function(T) contenu;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => valeur.when(
+    skipLoadingOnReload: true,
+    data: contenu,
+    error: (e, _) => PanneVue(e, reessayer: reessayer),
+    loading: () => Semantics(
+      label: trOf(ref)('attente'),
+      child: const Column(
+        children: [Skeleton(height: 140), Skeleton(), Skeleton()],
+      ),
+    ),
+  );
+}
+
+class TitrePage extends StatelessWidget {
+  const TitrePage(this.texte, {super.key, this.action});
+  final String texte;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(texte, style: Theme.of(context).textTheme.titleLarge),
+          ),
+        ),
+        ?action,
+      ],
+    ),
+  );
+}

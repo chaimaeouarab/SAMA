@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'ecrans/cadre.dart';
+import 'ecrans/compte.dart';
+import 'ecrans/connexion.dart';
+import 'ecrans/position.dart';
+import 'features/onboarding/language_screen.dart';
+import 'session/session.dart';
+import 'state/settings.dart';
+
+/// Le premier onglet est la page d'accueil.
+final List<(Onglet, Widget)> _onglets = [
+  (
+    (chemin: '/compte', icone: Icons.person, texte: 'n_reglages'),
+    const CompteEcran(),
+  ),
+];
+
+/// Pages d'entrée : chacune est obligatoire avant la suivante.
+const _langue = '/langue';
+const _chargement = '/chargement';
+const _connexion = '/connexion';
+const _position = '/position';
+
+final routeurProvider = Provider<GoRouter>((ref) {
+  final rafraichir = ValueNotifier<int>(0);
+  ref.listen(
+    settingsProvider.select((s) => s.lang),
+    (_, _) => rafraichir.value++,
+  );
+  ref.listen(sessionProvider, (_, _) => rafraichir.value++);
+  ref.onDispose(rafraichir.dispose);
+
+  /// L'étape d'entrée qui manque encore, ou null.
+  String? etape() {
+    if (ref.read(settingsProvider).lang == null) return _langue;
+    final session = ref.read(sessionProvider);
+    if (session.isLoading) return _chargement;
+    final compte = session.value;
+    if (compte == null) return _connexion;
+    return compte.aUneParcelle ? null : _position;
+  }
+
+  return GoRouter(
+    initialLocation: _chargement,
+    refreshListenable: rafraichir,
+    redirect: (context, state) {
+      final manque = etape();
+      final ici = state.matchedLocation;
+      if (manque != null) return ici == manque ? null : manque;
+      final surOnglet = _onglets.any((o) => o.$1.chemin == ici);
+      return surOnglet ? null : _onglets.first.$1.chemin;
+    },
+    routes: [
+      GoRoute(path: _langue, builder: (_, _) => const LanguageScreen()),
+      GoRoute(
+        path: _chargement,
+        builder: (_, _) =>
+            const Scaffold(body: Center(child: CircularProgressIndicator())),
+      ),
+      GoRoute(path: _connexion, builder: (_, _) => const ConnexionEcran()),
+      GoRoute(path: _position, builder: (_, _) => const PositionEcran()),
+      ShellRoute(
+        builder: (_, state, child) => Cadre(
+          onglets: [for (final o in _onglets) o.$1],
+          chemin: state.uri.path,
+          child: child,
+        ),
+        routes: [
+          for (final (o, ecran) in _onglets)
+            GoRoute(path: o.chemin, builder: (_, _) => ecran),
+        ],
+      ),
+    ],
+  );
+});
