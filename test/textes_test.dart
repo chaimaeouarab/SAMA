@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -19,6 +20,20 @@ void main() {
       if (v[0] != v[1]) differents++;
     }
     expect(differents, greaterThan(allStringKeys.length ~/ 2));
+  });
+
+  test('le mobile a les mêmes textes que textes/interface.json', () {
+    final source = jsonDecode(
+      File('textes/interface.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    expect(
+      {for (final k in allStringKeys) k: rawString(k)},
+      {
+        for (final e in source.entries)
+          e.key: [for (final l in AppLang.values) e.value[l.code]],
+      },
+      reason: 'lancer python scripts/generer_textes.py',
+    );
   });
 
   test('chaque clé utilisée dans lib/ existe', () {

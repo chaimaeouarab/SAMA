@@ -76,3 +76,11 @@ Son contenu est bon (bouton « Écouter » lisible, titre aligné), mais son mes
 flutter run -d chrome --web-port 8092 --dart-define=SAMA_API_URL=http://localhost:8080
 # backend : ajouter CORS_ORIGINES=http://localhost:8092 à ses variables d'environnement
 ```
+
+## 3. Web Angular (étape 4), validé le 13/12/2026
+| Décision | Raison |
+|---|---|
+| Un seul fichier de textes pour le mobile et le web : `textes/interface.json` | Une seule relecture en darija et en arabe |
+| Connexion oubliée à la fermeture de l'onglet (`sessionStorage`) | Un ordinateur est souvent partagé |
+| Latitude et longitude possibles à la main (étape 4.2) | La position d'un ordinateur est souvent peu précise |
+| Le site appelle `/api` sur sa propre adresse (proxy en local, Nginx en production) | Pas d'adresse à régler ni d'appel vers un autre site |

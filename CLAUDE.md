@@ -27,7 +27,7 @@ Ce fichier remplace l'ancien brief (application hors ligne, sans compte, « pas 
 | racine (`lib/`, `android/`, `test/`…) | Application mobile | Flutter, Android d'abord | Branchée sur l'API : compte, position, tableau de bord, assistant écrit et vocal en réponse, activités, historique. Essayée dans Chrome, jamais sur un téléphone |
 | `backend/` | API REST, comptes, données NASA | Spring Boot 3.3, Java 17+, PostgreSQL | Tests verts (NASA et IA simulées) ; essayé avec la vraie NASA et la vraie IA sur une base temporaire, jamais avec PostgreSQL |
 | `ml/` | Modèle, reconnaissance et synthèse vocales | Python, FastAPI, scikit-learn | `/predire`, `/detecter-langue` et `/synthese` fonctionnent ; `/transcrire` attend le choix d'un modèle (501) |
-| `frontend/` | Interface web | Angular | À créer |
+| `frontend/` | Interface web | Angular 22 | Base seulement : langues, appels à l'API, pannes. Pas encore de compte ni de pages |
 | CI/CD | Pipeline et déploiement | GitLab CE + Runner | À créer |
 
 ```
@@ -95,6 +95,7 @@ L'assistant, la connexion et le premier chargement NASA demandent Internet. Sans
 
 - Phrases courtes, mots de tous les jours. Darija en écriture arabe, sans tournures d'arabe classique.
 - Tout texte en darija ou en arabe reste `reviewed:false` jusqu'à la relecture par un locuteur natif (`docs/ui_strings_review.csv` pour l'application, `ml/app/textes.json` pour les réponses).
+- Les textes de l'interface (mobile et web) sont dans `textes/interface.json` seulement. Après une modification : `python scripts/generer_textes.py && dart format lib/core/textes.dart`.
 - Ne jamais promettre un résultat ni parler de prévision météo. Dire « d'après les saisons passées » et « ce n'est pas une garantie ».
 - Afficher la source (NASA POWER, période) et un badge « provisoire » sur les valeurs non vérifiées.
 
@@ -143,6 +144,7 @@ Les utilisateurs sont peu habitués au numérique : peu de mots, gros boutons, u
 ```bash
 mvn -f backend/pom.xml test     # H2 en mémoire, NASA et IA simulées
 flutter analyze && flutter test
+npm --prefix frontend test -- --watch=false && npm --prefix frontend run build
 ```
 
 Sur le PC de développement, `java` et `mvn` ne sont pas dans le PATH : JDK dans `~/.jdks/`, Maven dans `~/.m2/wrapper/dists/`.

@@ -26,36 +26,6 @@ enum AppLang {
   }
 }
 
-/// Each entry: [Darija, Arabic (MSA), English, French].
-const Map<String, List<String>> _s = {
-  'lang_sub_dar': [
-    'دارجة مغربية',
-    'اللهجة المغربية',
-    'Moroccan Darija',
-    'Darija marocaine',
-  ],
-  'lang_sub_ar': [
-    'عربية فصحى',
-    'العربية الفصحى',
-    'Modern Standard Arabic',
-    'Arabe standard',
-  ],
-  'lang_sub_en': ['إنجليزية', 'الإنجليزية', 'International', 'Anglais'],
-  'lang_sub_fr': ['فرنسية', 'الفرنسية', 'French', 'Français'],
-  'language': ['اللغة', 'اللغة', 'Language', 'Langue'],
-  'volume': ['حجم الصوت', 'مستوى الصوت', 'Volume', 'Volume'],
-  'speed': ['سرعة الصوت', 'سرعة الصوت', 'Voice speed', 'Vitesse de la voix'],
-  'change_language': [
-    'بدل اللغة',
-    'غيّر اللغة',
-    'Change language',
-    'Changer de langue',
-  ],
-  'retry': ['عاود', 'أعد المحاولة', 'Retry', 'Réessayer'],
-  'cancel': ['إلغاء', 'إلغاء', 'Cancel', 'Annuler'],
-  'mm': ['مم', 'مم', 'mm', 'mm'],
-};
-
 String tr(String key, AppLang lang) {
   final v = rawString(key);
   if (v == null) return key;
@@ -71,6 +41,6 @@ String trf(String key, AppLang lang, List<Object> args) {
   return s;
 }
 
-/// Keys, for the review CSV script and tests.
-Iterable<String> get allStringKeys => _s.keys.followedBy(textes.keys);
-List<String>? rawString(String key) => textes[key] ?? _s[key];
+/// Keys, for tests.
+Iterable<String> get allStringKeys => textes.keys;
+List<String>? rawString(String key) => textes[key];

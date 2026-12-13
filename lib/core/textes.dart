@@ -1,14 +1,38 @@
-/// Textes des écrans branchés sur le backend. Ordre : darija, arabe, anglais, français.
+/// FICHIER GÉNÉRÉ par scripts/generer_textes.py : modifier textes/interface.json.
+/// Ordre : darija, arabe, anglais, français.
 /// Darija et arabe : BROUILLONS, reviewed:false jusqu'à la relecture (docs/ui_strings_review.csv).
 const Map<String, List<String>> textes = {
-  // Navigation
+  'lang_sub_dar': [
+    'دارجة مغربية',
+    'اللهجة المغربية',
+    'Moroccan Darija',
+    'Darija marocaine',
+  ],
+  'lang_sub_ar': [
+    'عربية فصحى',
+    'العربية الفصحى',
+    'Modern Standard Arabic',
+    'Arabe standard',
+  ],
+  'lang_sub_en': ['إنجليزية', 'الإنجليزية', 'International', 'Anglais'],
+  'lang_sub_fr': ['فرنسية', 'الفرنسية', 'French', 'Français'],
+  'language': ['اللغة', 'اللغة', 'Language', 'Langue'],
+  'volume': ['حجم الصوت', 'مستوى الصوت', 'Volume', 'Volume'],
+  'speed': ['سرعة الصوت', 'سرعة الصوت', 'Voice speed', 'Vitesse de la voix'],
+  'change_language': [
+    'بدل اللغة',
+    'غيّر اللغة',
+    'Change language',
+    'Changer de langue',
+  ],
+  'retry': ['عاود', 'أعد المحاولة', 'Retry', 'Réessayer'],
+  'cancel': ['إلغاء', 'إلغاء', 'Cancel', 'Annuler'],
+  'mm': ['مم', 'مم', 'mm', 'mm'],
   'n_accueil': ['الرئيسية', 'الرئيسية', 'Home', 'Accueil'],
   'n_assistant': ['سول سما', 'اسأل سما', 'Ask SAMA', 'Demander'],
   'n_activites': ['الخدمة ديالي', 'أنشطتي', 'My work', 'Activités'],
   'n_historique': ['اللي فات', 'السجل', 'History', 'Historique'],
   'n_reglages': ['حسابي', 'حسابي', 'Account', 'Compte'],
-
-  // Compte
   'creer_compte': [
     'دير حساب جديد',
     'إنشاء حساب',
@@ -91,8 +115,6 @@ const Map<String, List<String>> textes = {
     'Reconnectez-vous, s’il vous plaît.',
   ],
   'attente': ['تسنى شوية…', 'انتظر قليلا…', 'Please wait…', 'Un instant…'],
-
-  // Pannes
   'err_reseau': [
     'ما كاينش الاتصال بالسيرفر. شوف الأنترنيت وعاود.',
     'لا يمكن الاتصال بالخادم. تحقق من الإنترنت وأعد المحاولة.',
@@ -141,8 +163,6 @@ const Map<String, List<String>> textes = {
     'No Internet. SAMA needs the Internet.',
     'Pas d’Internet. SAMA a besoin d’Internet.',
   ],
-
-  // Position
   'pos_titre': [
     'فين جات أرضك؟',
     'أين تقع أرضك؟',
@@ -215,8 +235,6 @@ const Map<String, List<String>> textes = {
     'Open settings',
     'Ouvrir les réglages',
   ],
-
-  // Assistant
   'q_champ': [
     'كتب السؤال ديالك',
     'اكتب سؤالك',
@@ -280,8 +298,6 @@ const Map<String, List<String>> textes = {
     'Written answer, no sound.',
     'Réponse écrite, sans voix.',
   ],
-
-  // Conseil
   'co_titre': ['النصيحة', 'النصيحة', 'Advice', 'Conseil'],
   'co_saison_suivante': [
     'الوقت المعتاد ديال الزريعة ف هاد الموسم فات. هادشي للموسم الجاي.',
@@ -316,8 +332,6 @@ const Map<String, List<String>> textes = {
     'Provisional: a simulation, not a guarantee',
     'Provisoire : une simulation, pas une garantie',
   ],
-
-  // Tableau de bord
   'tb_bonjour': ['السلام %s', 'مرحبا %s', 'Hello %s', 'Bonjour %s'],
   'tb_parcelle': ['الأرض ديالي', 'أرضي', 'My field', 'Ma parcelle'],
   'tb_jusquau': [
@@ -410,8 +424,6 @@ const Map<String, List<String>> textes = {
     'Source: NASA POWER. Data for an area of about 50 km, not measured in your field.',
     'Source : NASA POWER. Données d’une zone d’environ 50 km, pas une mesure dans votre parcelle.',
   ],
-
-  // Activités
   'ac_titre': ['الخدمة ديالي', 'أنشطتي', 'My work', 'Mes activités'],
   'ac_ajouter': ['زيد خدمة', 'إضافة نشاط', 'Add work', 'Ajouter une activité'],
   'ac_vide': [
@@ -473,8 +485,6 @@ const Map<String, List<String>> textes = {
   'u_kg': ['كيلو', 'كغ', 'kg', 'kg'],
   'u_m3': ['متر مكعب', 'متر مكعب', 'm³', 'm³'],
   'u_t': ['طن', 'طن', 'tonnes', 'tonnes'],
-
-  // Historique
   'hi_titre': ['الأسئلة ديالي', 'أسئلتي', 'My questions', 'Mes questions'],
   'hi_vide': [
     'باقي ما سولتي على والو.',
@@ -483,8 +493,6 @@ const Map<String, List<String>> textes = {
     'Vous n’avez pas encore posé de question.',
   ],
   'voir_plus': ['شوف كثر', 'عرض المزيد', 'Show more', 'Voir plus'],
-
-  // Compte (réglages)
   're_langue_note': [
     'هادي لغة التطبيق. إلا كتبتي بالحروف العربية، سما كتجاوب باللغة اللي ختاريتي فاش درتي الحساب.',
     'هذه لغة التطبيق. إذا كتبت بالحروف العربية، تجيب سما باللغة المختارة عند إنشاء الحساب.',
