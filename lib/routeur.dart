@@ -2,16 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'ecrans/assistant.dart';
 import 'ecrans/cadre.dart';
 import 'ecrans/compte.dart';
 import 'ecrans/connexion.dart';
 import 'ecrans/position.dart';
 import 'features/onboarding/language_screen.dart';
+import 'session/lecteur.dart';
 import 'session/session.dart';
 import 'state/settings.dart';
 
 /// Le premier onglet est la page d'accueil.
 final List<(Onglet, Widget)> _onglets = [
+  (
+    (chemin: '/assistant', icone: Icons.forum, texte: 'n_assistant'),
+    const AssistantEcran(),
+  ),
   (
     (chemin: '/compte', icone: Icons.person, texte: 'n_reglages'),
     const CompteEcran(),
@@ -66,6 +72,8 @@ final routeurProvider = Provider<GoRouter>((ref) {
         builder: (_, state, child) => Cadre(
           onglets: [for (final o in _onglets) o.$1],
           chemin: state.uri.path,
+          // La voix d'une page ne continue pas sur la suivante.
+          auDepart: () => ref.read(lecteurProvider.notifier).arreter(),
           child: child,
         ),
         routes: [

@@ -22,6 +22,7 @@ class FauxServeur implements HttpClientAdapter {
   final appels = <String>[];
   bool coupe = false;
   RequestOptions? derniere;
+  Map<dynamic, dynamic>? derniereQuestion;
 
   @override
   Future<ResponseBody> fetch(
@@ -32,6 +33,7 @@ class FauxServeur implements HttpClientAdapter {
     derniere = o;
     final cle = '${o.method} ${o.path.replaceFirst('/api/v1', '')}';
     appels.add(cle);
+    if (cle == 'POST /questions') derniereQuestion = o.data as Map;
     if (coupe) {
       throw DioException.connectionError(requestOptions: o, reason: 'coupé');
     }

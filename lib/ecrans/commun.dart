@@ -74,8 +74,8 @@ class BandeauHorsLigne extends ConsumerWidget {
 
 /// Une panne expliquée, avec « réessayer ».
 class PanneVue extends ConsumerWidget {
-  const PanneVue(this.erreur, {super.key, required this.reessayer});
-  final Object erreur;
+  const PanneVue(this.panne, {super.key, required this.reessayer});
+  final Panne panne;
   final VoidCallback reessayer;
 
   @override
@@ -86,7 +86,7 @@ class PanneVue extends ConsumerWidget {
       child: Column(
         children: [
           Avis(
-            t('err_${panneDe(erreur).name}'),
+            t('err_${panne.name}'),
             icone: Icons.error_outline,
             alerte: true,
           ),
@@ -118,7 +118,7 @@ class VueAsync<T> extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => valeur.when(
     skipLoadingOnReload: true,
     data: contenu,
-    error: (e, _) => PanneVue(e, reessayer: reessayer),
+    error: (e, _) => PanneVue(panneDe(e), reessayer: reessayer),
     loading: () => Semantics(
       label: trOf(ref)('attente'),
       child: const Column(
@@ -136,13 +136,13 @@ class TitrePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
-    child: Row(
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(texte, style: Theme.of(context).textTheme.titleLarge),
-          ),
+        Semantics(
+          header: true,
+          child: Text(texte, style: Theme.of(context).textTheme.titleLarge),
         ),
         ?action,
       ],

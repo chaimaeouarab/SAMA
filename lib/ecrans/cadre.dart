@@ -15,10 +15,12 @@ class Cadre extends ConsumerWidget {
     super.key,
     required this.onglets,
     required this.chemin,
+    required this.auDepart,
     required this.child,
   });
   final List<Onglet> onglets;
   final String chemin;
+  final VoidCallback auDepart;
   final Widget child;
 
   @override
@@ -49,7 +51,16 @@ class Cadre extends ConsumerWidget {
           child: Row(
             children: [
               for (final o in onglets)
-                Expanded(child: _Bouton(o, actif: chemin == o.chemin)),
+                Expanded(
+                  child: _Bouton(
+                    o,
+                    actif: chemin == o.chemin,
+                    ouvrir: () {
+                      if (chemin != o.chemin) auDepart();
+                      context.go(o.chemin);
+                    },
+                  ),
+                ),
             ],
           ),
         ),
@@ -59,9 +70,10 @@ class Cadre extends ConsumerWidget {
 }
 
 class _Bouton extends ConsumerWidget {
-  const _Bouton(this.onglet, {required this.actif});
+  const _Bouton(this.onglet, {required this.actif, required this.ouvrir});
   final Onglet onglet;
   final bool actif;
+  final VoidCallback ouvrir;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Semantics(
@@ -69,7 +81,7 @@ class _Bouton extends ConsumerWidget {
     selected: actif,
     child: InkWell(
       key: Key('onglet${onglet.chemin}'),
-      onTap: () => context.go(onglet.chemin),
+      onTap: ouvrir,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
