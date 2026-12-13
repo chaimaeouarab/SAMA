@@ -86,6 +86,60 @@ h1:focus {
   cursor: default;
 }
 
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-weight: 700;
+}
+
+.champ input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--secondaire);
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.champ input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.champ small {
+  font-size: 1rem;
+}
+
+/* Le texte est accompagné d'une icône : jamais la couleur seule. */
+.erreur {
+  color: #8f3d0e;
+  font-weight: 600;
+}
+
+.etroit {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.pile {
+  display: grid;
+  gap: 1rem;
+}
+
+.pile > h1,
+.pile > p {
+  margin: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

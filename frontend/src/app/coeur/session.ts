@@ -33,6 +33,11 @@ export class Session {
     this.etat.set(c);
   }
 
+  marquerParcelle(): void {
+    const c = this.etat();
+    if (c) this.ouvrir({ ...c, aUneParcelle: true });
+  }
+
   fermer(): void {
     sessionStorage.removeItem(CLE);
     this.etat.set(null);

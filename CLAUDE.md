@@ -27,7 +27,7 @@ Ce fichier remplace l'ancien brief (application hors ligne, sans compte, « pas 
 | racine (`lib/`, `android/`, `test/`…) | Application mobile | Flutter, Android d'abord | Branchée sur l'API : compte, position, tableau de bord, assistant écrit et vocal en réponse, activités, historique. Essayée dans Chrome, jamais sur un téléphone |
 | `backend/` | API REST, comptes, données NASA | Spring Boot 3.3, Java 17+, PostgreSQL | Tests verts (NASA et IA simulées) ; essayé avec la vraie NASA et la vraie IA sur une base temporaire, jamais avec PostgreSQL |
 | `ml/` | Modèle, reconnaissance et synthèse vocales | Python, FastAPI, scikit-learn | `/predire`, `/detecter-langue` et `/synthese` fonctionnent ; `/transcrire` attend le choix d'un modèle (501) |
-| `frontend/` | Interface web | Angular 22 | Base seulement : langues, appels à l'API, pannes. Pas encore de compte ni de pages |
+| `frontend/` | Interface web | Angular 22 | Langues, compte et position, essayés dans Chrome avec le vrai backend (base temporaire) et la vraie NASA. Pas encore d'assistant, de tableau de bord, d'activités ni d'historique |
 | CI/CD | Pipeline et déploiement | GitLab CE + Runner | À créer |
 
 ```

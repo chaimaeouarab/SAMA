@@ -29,3 +29,4 @@
 - M8 States (skeleton, error + retry, empty, offline badge), tests (unit + widget), Android/iOS permissions.
 - Étape 3 (mobile) : compte, position GPS, tableau de bord, assistant en texte et en voix, activités et historique, branchés sur l'API Spring Boot ; essai réel dans Chrome, pas encore sur un téléphone.
 - Après relecture : date de semis passée expliquée avant le conseil de la saison suivante, bouton Stop toujours visible pendant la voix, `DB_PASSWORD` obligatoire, anciens écrans supprimés.
+- Étape 4 (web Angular), en cours : base et textes partagés avec le mobile (4.1) ; inscription, connexion, position du navigateur ou saisie à la main, chargement NASA (4.2).

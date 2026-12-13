@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import textes from '../../../../textes/interface.json';
+import { chiffresLatins, dateLongue, nombre } from './formats';
 import { jetonInterceptor } from './jeton.interceptor';
 import { LANGUES, Langues } from './langues';
 import { Panne, panneDe, textePanne } from './pannes';
@@ -27,6 +28,21 @@ describe('Textes', () => {
     l.choisir(LANGUES[3]);
     expect(l.t('tb_seche', '1994-1995', 120)).toBe('La plus sèche : 1994-1995 (120 mm)');
     expect(l.t('tb_bonjour', '$& A')).toBe('Bonjour $& A');
+  });
+});
+
+describe('Formats', () => {
+  it('lit les nombres écrits à la main, sans deviner', () => {
+    expect(nombre('33,90')).toBe(33.9);
+    expect(nombre(' −5.55 ')).toBe(-5.55);
+    expect(nombre('٣٣٫٩')).toBe(33.9);
+    for (const faux of ['', 'abc', '33.9 N', '1.2.3', '-']) expect(nombre(faux)).toBeNull();
+    expect(chiffresLatins('٠٦١٢')).toBe('0612');
+  });
+
+  it('écrit la date dans la langue, avec les mois marocains', () => {
+    expect(dateLongue('2026-12-08', LANGUES[3])).toBe('8 décembre 2026');
+    expect(dateLongue('2026-12-08', LANGUES[0])).toBe('8 دجنبر 2026');
   });
 });
 

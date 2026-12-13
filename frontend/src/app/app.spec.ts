@@ -47,9 +47,9 @@ describe('Application', () => {
     expect(page.querySelector('[role=alert]')).toBeNull();
   });
 
-  it('une adresse inconnue ramène à l’accueil', async () => {
+  it('une adresse inconnue ramène à la première étape qui manque', async () => {
     localStorage.setItem('sama.langue', 'en');
     await ouvrir('/nimporte-quoi');
-    expect(TestBed.inject(Router).url).toBe('/');
+    expect(TestBed.inject(Router).url).toBe('/connexion');
   });
 });

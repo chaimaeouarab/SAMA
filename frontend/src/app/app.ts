@@ -1,7 +1,8 @@
-import { Component, ElementRef, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, ElementRef, effect, inject } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Langues } from './coeur/langues';
 import { Reseau } from './coeur/reseau';
+import { Session } from './coeur/session';
 import { Avis } from './pages/avis';
 
 /** Cadre commun : logo, langue, bandeau hors ligne, puis la page. */
@@ -54,6 +55,15 @@ export class App {
   protected readonly reseau = inject(Reseau);
   private readonly racine: HTMLElement = inject(ElementRef).nativeElement;
   private premiere = true;
+
+  constructor() {
+    const session = inject(Session);
+    const routeur = inject(Router);
+    // Jeton refusé pendant une visite : la page de connexion l'explique.
+    effect(() => {
+      if (session.expiree()) void routeur.navigateByUrl('/connexion');
+    });
+  }
 
   protected titreLangue(): string {
     return `${this.i18n.t('change_language')} : ${this.i18n.langue().nom}`;

@@ -84,3 +84,6 @@ flutter run -d chrome --web-port 8092 --dart-define=SAMA_API_URL=http://localhos
 | Connexion oubliée à la fermeture de l'onglet (`sessionStorage`) | Un ordinateur est souvent partagé |
 | Latitude et longitude possibles à la main (étape 4.2) | La position d'un ordinateur est souvent peu précise |
 | Le site appelle `/api` sur sa propre adresse (proxy en local, Nginx en production) | Pas d'adresse à régler ni d'appel vers un autre site |
+| Position du navigateur refusée si l'écart annoncé dépasse 25 km | La maille NASA fait environ 50 km : au-delà de la moitié, ce serait une autre région |
+| Position hors du Maroc : avertissement, un deuxième appui confirme | Un signe moins oublié place la parcelle en Algérie |
+| Statistiques d'usage d'Angular désactivées (`analytics: false`) | L'outil les avait activées seul ; rien ne doit partir vers un tiers sans accord |

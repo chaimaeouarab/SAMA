@@ -15,7 +15,10 @@ export function panneHttp(e: unknown, avecJeton: boolean): Panne {
   if (!(e instanceof HttpErrorResponse)) return 'autre';
   switch (e.status) {
     case 0:
-      return 'reseau';
+      // Le serveur a été trop long : Internet marche peut-être très bien.
+      return (e.error as { name?: string } | null)?.name === 'TimeoutError'
+        ? 'indisponible'
+        : 'reseau';
     case 401:
     case 403:
       return avecJeton ? 'session' : 'identifiants';

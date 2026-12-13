@@ -14,7 +14,9 @@ textes = json.loads((RACINE / "textes/interface.json").read_text(encoding="utf-8
 
 
 def dart(s):
-    return "'" + s.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$").replace("\n", "\\n") + "'"
+    s = s.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$").replace("\n", "\\n")
+    # Marques invisibles de direction (elles gardent « -5.55 » lisible en arabe) : écrites en clair.
+    return "'" + s.replace("\u2066", "\\u2066").replace("\u2069", "\\u2069") + "'"
 
 
 lignes = [
