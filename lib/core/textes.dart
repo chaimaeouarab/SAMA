@@ -267,7 +267,7 @@ const Map<String, List<String>> textes = {
     'Nouvelle conversation',
   ],
   'ecouter': ['سمع الجواب', 'استمع إلى الجواب', 'Listen', 'Écouter'],
-  'arreter': ['وقف الصوت', 'أوقف الصوت', 'Stop', 'Arrêter'],
+  'arreter': ['وقف الصوت', 'أوقف الصوت', 'Stop the voice', 'Arrêter la voix'],
   'audio_panne': [
     'الصوت ما خدامش. الجواب مكتوب الفوق.',
     'الصوت غير متاح. الجواب مكتوب أعلاه.',
@@ -283,6 +283,12 @@ const Map<String, List<String>> textes = {
 
   // Conseil
   'co_titre': ['النصيحة', 'النصيحة', 'Advice', 'Conseil'],
+  'co_saison_suivante': [
+    'الوقت المعتاد ديال الزريعة ف هاد الموسم فات. هادشي للموسم الجاي.',
+    'فات التاريخ المعتاد للزراعة في هذا الموسم. هذه النصيحة للموسم القادم.',
+    'The usual sowing date for this season has passed. This is for next season.',
+    'La date habituelle de semis de cette saison est passée. Ce conseil vaut pour la prochaine saison.',
+  ],
   'co_semis': ['وقت الزريعة', 'وقت الزراعة', 'Sowing', 'Semis'],
   'co_vers': ['تقريبا %s', 'حوالي %s', 'around %s', 'vers le %s'],
   'co_eau': ['الما', 'الماء', 'Water', 'Eau'],

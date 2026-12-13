@@ -76,6 +76,7 @@ class Conseil {
     this.besoinEau,
     this.risques,
     this.confiance,
+    this.saisonSuivante = false,
   });
 
   final String? culture;
@@ -88,12 +89,16 @@ class Conseil {
   /// Part des saisons passées qui auraient été bonnes (simulation), de 0 à 1.
   final double? confiance;
 
+  /// La date habituelle de cette saison est passée : le conseil vaut pour la prochaine.
+  final bool saisonSuivante;
+
   factory Conseil.depuisApi(Json j) => Conseil(
     culture: j['cultureConseillee'] as String?,
     dateSemis: _date(j['dateSemis']),
     besoinEau: _nombre(j['besoinEau']),
     risques: j['risques'] as String?,
     confiance: _nombre(j['confiance']),
+    saisonSuivante: j['saisonSuivante'] as bool? ?? false,
   );
 }
 

@@ -22,11 +22,11 @@ Ce fichier remplace l'ancien brief (application hors ligne, sans compte, « pas 
 
 ## 2. Architecture
 
-| Dossier | Rôle | Technologie | État (11/12/2026) |
+| Dossier | Rôle | Technologie | État (13/12/2026) |
 |---|---|---|---|
-| racine (`lib/`, `android/`, `test/`…) | Application mobile | Flutter, Android d'abord | Ancienne version, sans compte ni appel au backend |
-| `backend/` | API REST, comptes, données NASA | Spring Boot 3.3, Java 17+, PostgreSQL | Compile, tests verts (NASA et IA simulées) |
-| `ml/` | Modèle, reconnaissance et synthèse vocales | Python, FastAPI, scikit-learn | À créer |
+| racine (`lib/`, `android/`, `test/`…) | Application mobile | Flutter, Android d'abord | Branchée sur l'API : compte, position, tableau de bord, assistant écrit et vocal en réponse, activités, historique. Essayée dans Chrome, jamais sur un téléphone |
+| `backend/` | API REST, comptes, données NASA | Spring Boot 3.3, Java 17+, PostgreSQL | Tests verts (NASA et IA simulées) ; essayé avec la vraie NASA et la vraie IA sur une base temporaire, jamais avec PostgreSQL |
+| `ml/` | Modèle, reconnaissance et synthèse vocales | Python, FastAPI, scikit-learn | `/predire`, `/detecter-langue` et `/synthese` fonctionnent ; `/transcrire` attend le choix d'un modèle (501) |
 | `frontend/` | Interface web | Angular | À créer |
 | CI/CD | Pipeline et déploiement | GitLab CE + Runner | À créer |
 
@@ -79,7 +79,7 @@ L'assistant, la connexion et le premier chargement NASA demandent Internet. Sans
 | `POST /synthese` | `{texte, langue}` | `audio/mpeg` ou `audio/wav` |
 
 - `langue` : `DARIJA`, `ARABE`, `FRANCAIS`, `ANGLAIS`.
-- `recommandation` : `{culture, dateSemis, besoinEau (mm/saison), risques, confiance (0 à 1)}`.
+- `recommandation` : `{culture, dateSemis, besoinEau (mm/saison), risques, confiance (0 à 1), saisonSuivante}`. `saisonSuivante` est vrai quand la date habituelle de semis de la saison est passée : la réponse doit alors l'expliquer avant de parler de la saison suivante.
 - `culture` : un code de `backend/src/main/resources/cultures.json`.
 
 **Honnêteté du modèle :**
@@ -94,7 +94,7 @@ L'assistant, la connexion et le premier chargement NASA demandent Internet. Sans
 ## 6. Langue et honnêteté dans l'interface
 
 - Phrases courtes, mots de tous les jours. Darija en écriture arabe, sans tournures d'arabe classique.
-- Tout texte en darija ou en arabe reste `reviewed:false` jusqu'à la relecture par un locuteur natif (`docs/darija_review.csv`, `docs/ui_strings_review.csv`).
+- Tout texte en darija ou en arabe reste `reviewed:false` jusqu'à la relecture par un locuteur natif (`docs/ui_strings_review.csv` pour l'application, `ml/app/textes.json` pour les réponses).
 - Ne jamais promettre un résultat ni parler de prévision météo. Dire « d'après les saisons passées » et « ce n'est pas une garantie ».
 - Afficher la source (NASA POWER, période) et un badge « provisoire » sur les valeurs non vérifiées.
 
@@ -115,7 +115,7 @@ Les utilisateurs sont peu habitués au numérique : peu de mots, gros boutons, u
 
 ## 8. Sécurité et données personnelles
 
-- `JWT_SECRET` obligatoire (≥ 32 caractères). La seule clé écrite dans le dépôt est celle de `application-test.yml`.
+- `JWT_SECRET` (≥ 32 caractères) et `DB_PASSWORD` obligatoires : sans eux, le backend ne démarre pas. Les seules valeurs écrites dans le dépôt sont celles de `application-test.yml`, pour les tests.
 - Un agriculteur n'accède qu'à ses parcelles, messages, audios et activités : tester chaque nouvel endpoint avec un deuxième compte.
 - Position, téléphone et voix sont des données personnelles : pas dans les logs, pas envoyés à un service tiers sans accord explicite. Seule la position, arrondie à 2 décimales, part vers NASA POWER.
 - Permissions mobiles : Internet, micro et localisation uniquement, demandées au moment utile avec une explication.
@@ -124,9 +124,9 @@ Les utilisateurs sont peu habitués au numérique : peu de mots, gros boutons, u
 
 ## 9. Étapes (s'arrêter après chacune)
 
-1. **Backend** : compiler, tests verts, `JWT_SECRET` obligatoire. *Fait ; reste à vérifier avec PostgreSQL et la vraie API NASA.*
-2. **Service IA** (`ml/`) : plan validé d'abord, puis modèle, évaluation, les 4 endpoints.
-3. **Mobile** : inscription/connexion, GPS, assistant, tableau de bord, historique, branchés sur l'API.
+1. **Backend** : compiler, tests verts, `JWT_SECRET` obligatoire. *Fait ; reste à vérifier avec PostgreSQL.*
+2. **Service IA** (`ml/`) : plan validé d'abord, puis modèle, évaluation, les 4 endpoints. *Fait, sauf `/transcrire`.*
+3. **Mobile** : inscription/connexion, GPS, assistant, tableau de bord, historique, branchés sur l'API. *Fait ; reste l'essai sur un téléphone.*
 4. **Web Angular** (`frontend/`).
 5. **CI/CD et déploiement** sur les 3 VM.
 6. **Finition** : tests de bout en bout, accessibilité, relecture des langues, rapport et démonstration.

@@ -1,5 +1,7 @@
 # SAMA (سما): The sky still tells us when to plant
 
+> **This page describes the first version (NASA Space Apps). Its screens were removed on 13/12/2026 and stay in the Git history.** The current project (accounts, API, trained model, voice) is described in `CLAUDE.md`, `backend/README.md` and `ml/README.md`.
+
 **NASA Space Apps Challenge 2026, Meknès · Challenge: Field Shift: Adapting Farms with NASA Data**
 
 **Team: The Astravia**, Euromed University of Fes, Morocco

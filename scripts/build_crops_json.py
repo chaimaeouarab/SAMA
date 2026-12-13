@@ -1,4 +1,4 @@
-"""Generate assets/data/crops.json (v2) and assets/data/rotation_rules.json.
+"""Generate assets/data/crops.json (v2).
 
 EVERY agronomic number below is a DRAFT taken from memory of FAO-56 (Tables 11, 12, 22) and FAO-33 (Ky),
 marked verified:false. They must be checked against the books by a person (docs/SOURCES.md) before the
@@ -68,14 +68,4 @@ for (id_, cat, fam, leg, sow, st, kc, zr, p, ky, kind, c1, c2, dar, ar, en, fr) 
 root = Path(__file__).resolve().parent.parent / "assets" / "data"
 (root / "crops.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
-rules = {
-    "_note": "Rotation rules live in data, not code. Sources are TODO(source) (docs/SOURCES.md). "
-             "Rules only raise a visible flag; no yield number is changed by an unsourced rule.",
-    "sameFamilyFlag": {"severity": "caution", "source": "TODO(source)",
-                       "reason": "Same botanical family two seasons in a row can build up pests and diseases."},
-    "strongAvoid": [{"family": "Solanaceae", "after": "Solanaceae", "severity": "caution", "source": "TODO(source)"}],
-    "legumeCredit": {"affectsWater": False, "source": "TODO(source)",
-                     "note": "A legume can leave nitrogen for the next crop. This changes fertiliser need, not water need, so SAMA does not change water or yield for it."},
-}
-(root / "rotation_rules.json").write_text(json.dumps(rules, ensure_ascii=False, indent=1), encoding="utf-8")
 print("wrote", len(out), "crops; excluded (ky null):", [r[0] for r in R if r[1] != "tree" and r[9] is None])

@@ -28,3 +28,4 @@
 - M7 Voice in: `speech_to_text`, closed-vocabulary `IntentMatcher`, listening sheet, low-confidence fallback to buttons.
 - M8 States (skeleton, error + retry, empty, offline badge), tests (unit + widget), Android/iOS permissions.
 - Étape 3 (mobile) : compte, position GPS, tableau de bord, assistant en texte et en voix, activités et historique, branchés sur l'API Spring Boot ; essai réel dans Chrome, pas encore sur un téléphone.
+- Après relecture : date de semis passée expliquée avant le conseil de la saison suivante, bouton Stop toujours visible pendant la voix, `DB_PASSWORD` obligatoire, anciens écrans supprimés.

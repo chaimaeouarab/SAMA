@@ -92,14 +92,14 @@ Sowing dates are SAMA assumptions for Morocco (not in the FAO tables). Stage len
 Crops with Ky = none (oats, chickpea, lentil, garlic, carrot, courgette, rapeseed) have no value I can cite: they stay in the
 catalogue, show "More information needed" and are never recommended. Trees are not part of the 3-season model.
 
-## E. Rotation rules (`assets/data/rotation_rules.json`)
+## E. Rotation rules (old version, removed on 13/12/2026)
 | rule | effect | source |
 |---|---|---|
 | same botanical family two seasons in a row | visible "Use caution" flag, **no yield change** | TODO(source) |
 | Solanaceae after Solanaceae | visible flag, **no yield change** | TODO(source) |
 | legume before another crop | note only (nitrogen, not water): **no water or yield change** | TODO(source) |
 
-## F. Satellite layers (`lib/features/satellite/gibs.dart`)
+## F. Satellite layers (old version, removed on 13/12/2026)
 Identifiers, tile matrix sets, formats and date ranges were read from the GIBS WMTS capabilities document on 2026-11-14.
 | layer | tile matrix set | format | resolution shown | verified |
 |---|---|---|---|---|

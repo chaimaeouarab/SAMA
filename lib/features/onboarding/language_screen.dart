@@ -4,13 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/colors.dart';
 import '../../core/strings.dart';
 import '../../state/settings.dart';
-import '../../voice/phrase_builder.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/sama_logo.dart';
-import '../../widgets/speaker.dart';
 
 /// First launch. A hero with a real crop photo and the logo, then four language cards
-/// (each in its own script, with a speaker). Everything is shown in all four languages at once.
+/// (each in its own script). Everything is shown in all four languages at once.
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
 
@@ -245,8 +243,6 @@ class _LangCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                SpeakerButton(PhraseBuilder.languageName(lang), lang: lang),
-                const SizedBox(width: 2),
               ],
             ),
           ),

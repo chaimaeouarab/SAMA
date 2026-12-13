@@ -60,23 +60,3 @@ class _FadeSlideInState extends State<FadeSlideIn>
     );
   }
 }
-
-/// Route transition: soft fade with a small slide.
-Widget samaTransition(
-  BuildContext context,
-  Animation<double> a,
-  Animation<double> _,
-  Widget child,
-) {
-  final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-  return FadeTransition(
-    opacity: curved,
-    child: SlideTransition(
-      position: Tween(
-        begin: const Offset(0, 0.02),
-        end: Offset.zero,
-      ).animate(curved),
-      child: child,
-    ),
-  );
-}

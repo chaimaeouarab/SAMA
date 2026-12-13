@@ -9,31 +9,19 @@ final prefsProvider = Provider<SharedPreferences>(
 );
 
 class SettingsState {
-  const SettingsState({
-    this.lang,
-    this.advisor = false,
-    this.volume = 0.8,
-    this.speed = 1.0,
-  });
+  const SettingsState({this.lang, this.volume = 0.8, this.speed = 1.0});
 
   /// Null until the first-launch language screen has been answered.
   final AppLang? lang;
-  final bool advisor;
   final double volume;
   final double speed;
 
-  SettingsState copyWith({
-    AppLang? lang,
-    bool clearLang = false,
-    bool? advisor,
-    double? volume,
-    double? speed,
-  }) => SettingsState(
-    lang: clearLang ? null : (lang ?? this.lang),
-    advisor: advisor ?? this.advisor,
-    volume: volume ?? this.volume,
-    speed: speed ?? this.speed,
-  );
+  SettingsState copyWith({AppLang? lang, double? volume, double? speed}) =>
+      SettingsState(
+        lang: lang ?? this.lang,
+        volume: volume ?? this.volume,
+        speed: speed ?? this.speed,
+      );
 }
 
 class SettingsNotifier extends Notifier<SettingsState> {
@@ -45,7 +33,6 @@ class SettingsNotifier extends Notifier<SettingsState> {
     _migrateLanguage();
     return SettingsState(
       lang: AppLang.fromCode(_p.getString('lang')),
-      advisor: _p.getBool('advisor') ?? false,
       volume: _p.getDouble('volume') ?? 0.8,
       speed: _p.getDouble('speed') ?? 1.0,
     );
@@ -61,16 +48,6 @@ class SettingsNotifier extends Notifier<SettingsState> {
   void setLang(AppLang l) {
     _p.setString('lang', l.code);
     state = state.copyWith(lang: l);
-  }
-
-  void resetFirstLaunch() {
-    _p.remove('lang');
-    state = state.copyWith(clearLang: true);
-  }
-
-  void setAdvisor(bool v) {
-    _p.setBool('advisor', v);
-    state = state.copyWith(advisor: v);
   }
 
   void setVolume(double v) {

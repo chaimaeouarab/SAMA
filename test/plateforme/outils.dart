@@ -12,7 +12,7 @@ import 'package:sama/data/crops_catalog.dart';
 import 'package:sama/ecrans/reponse.dart';
 import 'package:sama/main.dart';
 import 'package:sama/session/session.dart';
-import 'package:sama/state/results_provider.dart';
+import 'package:sama/state/reseau.dart';
 import 'package:sama/state/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

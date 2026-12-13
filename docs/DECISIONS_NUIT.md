@@ -22,17 +22,20 @@ Travail fait sans validation, à votre demande. Chaque ligne est à confirmer ou
 - Question vocale : absente de l'application, car `/transcrire` n'a pas encore de modèle choisi.
 - Textes en darija et en arabe : brouillons, à relire dans `docs/ui_strings_review.csv`.
 
-**À valider**
-1. **Conseil en décembre.** Le 13/12/2026, à « Que planter cette année ? », SAMA répond : petits pois, à semer vers le
-   15 novembre **2027**. C'est la règle de la date de référence : novembre 2026 est passé, donc il propose l'an prochain.
-   Un agriculteur peut trouver cela étrange. Faut-il des périodes de semis (avec une source) ?
-2. **Anciens écrans** (Explorer, Laboratoire, Détective, Conseiller…) : ils ne sont plus accessibles, mais le code et
-   ses tests sont encore là. Les supprimer ?
-3. La voix démarre toute seule après une question. La garder, ou attendre l'appui sur « Écouter » ?
-4. Unités des activités : semis en kg, irrigation en m³, récolte en tonnes, rien pour un traitement.
-5. `application.yml` a un mot de passe par défaut pour la base (`DB_PASSWORD:sama`), ce qui contredit la règle
-   « pas de valeur par défaut pour un secret ». Je ne l'ai pas changé.
-6. Le tableau d'état dans `CLAUDE.md` (section 2) dit encore que le mobile est l'ancienne version et que `ml/` est à créer.
+**Validé le 13/12/2026**
+1. Date de semis passée : la réponse dit que la date habituelle est passée, que SAMA n'a pas de source fiable sur les
+   semis tardifs, conseille de demander à un conseiller agricole, puis donne le conseil de la prochaine saison.
+   La carte du conseil le dit aussi (champ `saisonSuivante`). Aucune période de semis n'est inventée.
+2. Anciens écrans supprimés, avec leur code, leurs tests, leurs données et 8 dépendances. Ils restent dans l'historique Git.
+3. La voix démarre seule après une question ; un bouton « Arrêter la voix » reste visible tant qu'elle parle.
+4. Unités des activités gardées : kg, m³, tonnes, rien pour un traitement.
+5. `DB_PASSWORD` n'a plus de valeur par défaut : sans lui, le backend refuse de démarrer.
+6. Tableau d'état de `CLAUDE.md` mis à jour.
+
+**Choix faits en appliquant ces décisions**
+- Permission du micro retirée d'Android : plus rien ne l'utilise. À remettre avec la question vocale.
+- Haut-parleurs de la page des langues retirés : aucun son n'a jamais été enregistré pour eux.
+- Les photos des cultures restent dans le dépôt (licence à vérifier), mais seule celle de la page des langues est dans l'application.
 
 ## 1. Voix (`/synthese`)
 | Décision | Raison |
@@ -49,7 +52,6 @@ Travail fait sans validation, à votre demande. Chaque ligne est à confirmer ou
 | Choix de la langue avant l'inscription | Sans langue, la page d'inscription serait illisible pour certains |
 | Page d'inscription d'abord, avec un bouton « J'ai déjà un compte » | CLAUDE.md : c'est la première page |
 | Cinq onglets : Accueil, Demander, Activités, Historique, Compte | Une page par fonction demandée |
-| Anciens écrans gardés dans le code, mais plus accessibles | Rien d'irréversible ; leurs tests restent verts |
 | Jeton gardé avec `flutter_secure_storage` (nouvelle dépendance) | Stockage chiffré ; les préférences simples sont en clair |
 | Adresse du backend par `--dart-define=SAMA_API_URL`, par défaut `http://10.0.2.2:8080` | C'est le PC vu depuis l'émulateur ; ce n'est pas un secret. En production : HTTPS |
 | Messages d'erreur écrits dans l'application | Ceux du backend sont seulement en français |

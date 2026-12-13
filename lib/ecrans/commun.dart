@@ -6,7 +6,7 @@ import '../api/api.dart';
 import '../core/colors.dart';
 import '../core/strings.dart';
 import '../session/donnees.dart';
-import '../state/results_provider.dart';
+import '../state/reseau.dart';
 import '../widgets/common.dart';
 
 /// Le paquet intl n'a pas les mois utilisés au Maroc (il donne ceux du Moyen-Orient).

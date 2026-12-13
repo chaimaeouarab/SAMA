@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/colors.dart';
 import '../session/conversation.dart';
+import '../session/lecteur.dart';
 import '../widgets/common.dart';
 import 'commun.dart';
 import 'reponse.dart';
@@ -111,6 +112,7 @@ class _AssistantEcranState extends ConsumerState<AssistantEcran> {
             ),
           ),
         ),
+        const _StopVoix(),
         _barre(t, conv.enCours),
       ],
     );
@@ -153,6 +155,35 @@ class _AssistantEcranState extends ConsumerState<AssistantEcran> {
       ],
     ),
   );
+}
+
+/// La voix démarre seule : ce bouton reste visible même quand la réponse défile.
+class _StopVoix extends ConsumerWidget {
+  const _StopVoix();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = ref.watch(lecteurProvider);
+    if (l.chemin == null || l.panne) return const SizedBox.shrink();
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+      child: FilledButton.icon(
+        key: const Key('stop'),
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(60),
+          backgroundColor: SamaColors.ink,
+          foregroundColor: Colors.white,
+        ),
+        onPressed: ref.read(lecteurProvider.notifier).arreter,
+        icon: const Icon(Icons.stop_circle, size: 30),
+        label: Text(
+          trOf(ref)('arreter'),
+          style: const TextStyle(fontSize: 18, color: Colors.white),
+        ),
+      ),
+    );
+  }
 }
 
 class _EchangeVue extends ConsumerWidget {

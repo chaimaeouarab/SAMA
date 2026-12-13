@@ -88,6 +88,22 @@ class ConseilCarte extends ConsumerWidget {
               ),
             ],
           ),
+          if (c.saisonSuivante) ...[
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.event_busy, color: SamaColors.ink),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    t('co_saison_suivante'),
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                ),
+              ],
+            ),
+          ],
           if (c.dateSemis != null)
             ligne(
               Icons.calendar_month,

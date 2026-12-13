@@ -100,7 +100,7 @@ void main() {
     expect(find.text('Que planter ?'), findsOneWidget);
     expect(find.text('Le blé tendre va bien.'), findsOneWidget);
     expect(h.joues, 1);
-    expect(find.text('Arrêter'), findsOneWidget);
+    expect(find.byKey(const Key('stop')), findsOneWidget);
     expect(find.text('Blé tendre'), findsOneWidget);
     expect(find.textContaining('455 mm'), findsOneWidget);
     expect(find.textContaining('vers le 15 novembre 2026'), findsOneWidget);
@@ -110,13 +110,38 @@ void main() {
     final texte = t.renderObject<RenderParagraph>(
       find.descendant(
         of: find.byKey(const Key('voix/api/v1/messages/2/audio')),
-        matching: find.text('Arrêter'),
+        matching: find.text('Arrêter la voix'),
       ),
     );
     expect(texte.text.style!.color!.computeLuminance(), greaterThan(0.8));
-    await appuyer(t, find.text('Arrêter'));
+    await appuyer(t, find.byKey(const Key('stop')));
+    expect(find.byKey(const Key('stop')), findsNothing);
     expect(h.arrets, 1);
     expect(find.text('Écouter'), findsOneWidget);
+  });
+
+  testWidgets('Stop reste visible sous une longue réponse, et le lecteur '
+      'd’écran le lit', (t) async {
+    s.reponses['POST /questions'] = (200, reponseApi(texte: 'Long. ' * 400));
+    await ouvrir(t);
+    await _demander(t, 'Que planter ?');
+    final stop = find.byKey(const Key('stop'));
+    expect(stop.hitTestable(), findsOneWidget);
+    expect(t.getSize(stop).height, greaterThanOrEqualTo(56));
+    expect(find.bySemanticsLabel('Arrêter la voix'), findsWidgets);
+    await t.tap(stop);
+    await t.pumpAndSettle();
+    expect(h.arrets, 1);
+    expect(stop, findsNothing);
+  });
+
+  testWidgets('date de semis passée : la carte le dit', (t) async {
+    final r = reponseApi();
+    ((r['reponse'] as Map)['recommandation'] as Map)['saisonSuivante'] = true;
+    s.reponses['POST /questions'] = (200, r);
+    await ouvrir(t);
+    await _demander(t, 'Que planter ?');
+    expect(find.textContaining('est passée'), findsOneWidget);
   });
 
   testWidgets('la deuxième question garde la conversation', (t) async {
