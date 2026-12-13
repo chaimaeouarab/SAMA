@@ -7,6 +7,7 @@ import 'ecrans/cadre.dart';
 import 'ecrans/compte.dart';
 import 'ecrans/connexion.dart';
 import 'ecrans/position.dart';
+import 'ecrans/tableau.dart';
 import 'features/onboarding/language_screen.dart';
 import 'session/lecteur.dart';
 import 'session/session.dart';
@@ -14,6 +15,10 @@ import 'state/settings.dart';
 
 /// Le premier onglet est la page d'accueil.
 final List<(Onglet, Widget)> _onglets = [
+  (
+    (chemin: '/accueil', icone: Icons.home, texte: 'n_accueil'),
+    const TableauEcran(),
+  ),
   (
     (chemin: '/assistant', icone: Icons.forum, texte: 'n_assistant'),
     const AssistantEcran(),

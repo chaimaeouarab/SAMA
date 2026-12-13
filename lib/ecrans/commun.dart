@@ -8,9 +8,15 @@ import '../core/strings.dart';
 import '../state/results_provider.dart';
 import '../widgets/common.dart';
 
-/// Mois marocains et chiffres 0-9, pas les mois ni les chiffres du Moyen-Orient.
-String dateLongue(DateTime d, AppLang l) =>
-    DateFormat('d MMMM y', l.rtl ? 'ar_MA' : l.code).format(d);
+/// Le paquet intl n'a pas les mois utilisés au Maroc (il donne ceux du Moyen-Orient).
+const _moisMaroc = [
+  'يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', //
+  'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر',
+];
+
+String dateLongue(DateTime d, AppLang l) => l.rtl
+    ? '${d.day} ${_moisMaroc[d.month - 1]} ${d.year}'
+    : DateFormat('d MMMM y', l.code).format(d);
 
 /// Certains claviers arabes écrivent ٠١٢ : le serveur attend 012.
 String chiffresLatins(String s) => s.replaceAllMapped(

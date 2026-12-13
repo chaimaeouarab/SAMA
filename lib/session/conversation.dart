@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/api.dart';
 import '../api/modeles.dart';
+import 'donnees.dart';
 import 'lecteur.dart';
 import 'session.dart';
 
@@ -64,6 +65,9 @@ class ConversationNotifier extends Notifier<Conversation> {
           Echange(q, reponse: r.reponse),
         ],
       );
+      ref
+        ..invalidate(tableauProvider)
+        ..invalidate(historiqueProvider);
       final audio = r.reponse.audioUrl;
       if (audio != null) {
         unawaited(ref.read(lecteurProvider.notifier).lire(audio));
