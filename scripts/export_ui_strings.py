@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 src = (ROOT / "lib/core/strings.dart").read_text(encoding="utf-8")
 body = src[src.index("const Map<String, List<String>> _s"):src.index("String tr(")]
+body += (ROOT / "lib/core/textes.dart").read_text(encoding="utf-8")
 QUOTED = re.compile(r"'((?:[^'\\]|\\.)*)'")
 rows = []
 for m in re.finditer(r"'([A-Za-z0-9_]+)':\s*\[(.*?)\],", body, flags=re.S):

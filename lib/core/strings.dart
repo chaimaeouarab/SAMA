@@ -1,3 +1,5 @@
+import 'textes.dart';
+
 /// Four UI languages, each shown in its own script. All Darija and Arabic text is a DRAFT:
 /// reviewed:false until a native speaker approves it (docs/darija_review.csv). Nothing is shown as "approved".
 enum AppLang {
@@ -1405,7 +1407,7 @@ const Map<String, List<String>> _s = {
 };
 
 String tr(String key, AppLang lang) {
-  final v = _s[key];
+  final v = rawString(key);
   if (v == null) return key;
   return v[lang.index];
 }
@@ -1420,5 +1422,5 @@ String trf(String key, AppLang lang, List<Object> args) {
 }
 
 /// Keys, for the review CSV script and tests.
-Iterable<String> get allStringKeys => _s.keys;
-List<String>? rawString(String key) => _s[key];
+Iterable<String> get allStringKeys => _s.keys.followedBy(textes.keys);
+List<String>? rawString(String key) => textes[key] ?? _s[key];
