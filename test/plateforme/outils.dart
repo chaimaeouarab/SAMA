@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -7,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:sama/api/api.dart';
+import 'package:sama/data/crops_catalog.dart';
+import 'package:sama/ecrans/reponse.dart';
 import 'package:sama/main.dart';
 import 'package:sama/session/session.dart';
 import 'package:sama/state/results_provider.dart';
@@ -23,6 +26,7 @@ class FauxServeur implements HttpClientAdapter {
   bool coupe = false;
   RequestOptions? derniere;
   Map<dynamic, dynamic>? derniereQuestion;
+  Map<dynamic, dynamic>? derniereActivite;
 
   @override
   Future<ResponseBody> fetch(
@@ -33,6 +37,7 @@ class FauxServeur implements HttpClientAdapter {
     derniere = o;
     final cle = '${o.method} ${o.path.replaceFirst('/api/v1', '')}';
     appels.add(cle);
+    if (cle == 'POST /activites') derniereActivite = o.data as Map;
     if (cle == 'POST /questions') derniereQuestion = o.data as Map;
     if (coupe) {
       throw DioException.connectionError(requestOptions: o, reason: 'coupé');
@@ -82,6 +87,13 @@ CoffreMemoire coffreOuvert({bool parcelle = true}) => CoffreMemoire()
     'aUneParcelle': parcelle,
   });
 
+/// Le vrai catalogue, lu directement : l'horloge des tests ne sait pas attendre un fichier.
+final _cultures = {
+  for (final c
+      in jsonDecode(File('assets/data/crops.json').readAsStringSync()) as List)
+    c['id'] as String: Crop.fromJson(c as Map<String, dynamic>),
+};
+
 /// Lance la vraie application avec un serveur simulé, sur un petit téléphone.
 Future<ProviderContainer> lancer(
   WidgetTester tester,
@@ -110,6 +122,7 @@ Future<ProviderContainer> lancer(
         Dio(BaseOptions(baseUrl: 'http://test'))..httpClientAdapter = serveur,
       ),
       onlineProvider.overrideWith((ref) => Stream.value(enLigne)),
+      culturesProvider.overrideWith((ref) async => _cultures),
       ...autres.cast(),
     ],
   );

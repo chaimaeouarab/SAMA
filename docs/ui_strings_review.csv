@@ -423,7 +423,7 @@ ac_quantite_faux,كتب رقم، مثلا 120,اكتب رقما، مثلا 120,"
 ac_note,ملاحظة,ملاحظة,Note,Note,false,,
 ac_enregistrer,سجل,حفظ,Save,Enregistrer,false,,
 ac_ok,تسجلات,تم الحفظ,Saved,Enregistré,false,,
-ac_saison,الموسم %s,الموسم %s,Season %s,Saison %s,false,,
+ac_saison,الموسم %s (من أكتوبر حتى ل شتنبر),الموسم %s (من أكتوبر إلى شتنبر),Season %s (October to September),Saison %s (octobre à septembre),false,,
 ac_manque_culture,ختار الزراعة هي الأولى,اختر الزراعة أولا,Choose a crop first,Choisissez d’abord une culture,false,,
 u_kg,كيلو,كغ,kg,kg,false,,
 u_m3,متر مكعب,متر مكعب,m³,m³,false,,

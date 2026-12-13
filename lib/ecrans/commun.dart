@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../api/api.dart';
 import '../core/colors.dart';
 import '../core/strings.dart';
+import '../session/donnees.dart';
 import '../state/results_provider.dart';
 import '../widgets/common.dart';
 
@@ -151,6 +152,72 @@ class TitrePage extends StatelessWidget {
           child: Text(texte, style: Theme.of(context).textTheme.titleLarge),
         ),
         ?action,
+      ],
+    ),
+  );
+}
+
+/// Page d'une liste reçue par morceaux : vide, « voir plus », panne sur la suite.
+class ListeVue<T> extends ConsumerWidget {
+  const ListeVue({
+    super.key,
+    required this.titre,
+    required this.valeur,
+    required this.reessayer,
+    required this.suite,
+    required this.vide,
+    required this.lignes,
+    this.entete,
+  });
+  final String titre;
+  final AsyncValue<Liste<T>> valeur;
+  final VoidCallback reessayer;
+  final VoidCallback suite;
+  final String vide;
+  final List<Widget> Function(List<T>) lignes;
+  final Widget? entete;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SingleChildScrollView(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TitrePage(titre),
+        if (entete != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+            child: entete,
+          ),
+        VueAsync(
+          valeur: valeur,
+          reessayer: reessayer,
+          contenu: (liste) => Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (liste.elements.isEmpty) Avis(vide),
+                ...lignes(liste.elements),
+                if (liste.panne != null)
+                  PanneVue(liste.panne!, reessayer: suite)
+                else if (!liste.complete)
+                  OutlinedButton.icon(
+                    key: const Key('suite'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                      shape: const StadiumBorder(),
+                    ),
+                    onPressed: suite,
+                    icon: const Icon(Icons.expand_more),
+                    label: Text(
+                      trOf(ref)('voir_plus'),
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ],
     ),
   );

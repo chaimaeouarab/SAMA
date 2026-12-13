@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'ecrans/activites.dart';
 import 'ecrans/assistant.dart';
 import 'ecrans/cadre.dart';
 import 'ecrans/compte.dart';
 import 'ecrans/connexion.dart';
+import 'ecrans/historique.dart';
 import 'ecrans/position.dart';
 import 'ecrans/tableau.dart';
 import 'features/onboarding/language_screen.dart';
@@ -22,6 +24,14 @@ final List<(Onglet, Widget)> _onglets = [
   (
     (chemin: '/assistant', icone: Icons.forum, texte: 'n_assistant'),
     const AssistantEcran(),
+  ),
+  (
+    (chemin: '/activites', icone: Icons.grass, texte: 'n_activites'),
+    const ActivitesEcran(),
+  ),
+  (
+    (chemin: '/historique', icone: Icons.history, texte: 'n_historique'),
+    const HistoriqueEcran(),
   ),
   (
     (chemin: '/compte', icone: Icons.person, texte: 'n_reglages'),

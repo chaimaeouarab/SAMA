@@ -452,7 +452,12 @@ const Map<String, List<String>> textes = {
   'ac_note': ['ملاحظة', 'ملاحظة', 'Note', 'Note'],
   'ac_enregistrer': ['سجل', 'حفظ', 'Save', 'Enregistrer'],
   'ac_ok': ['تسجلات', 'تم الحفظ', 'Saved', 'Enregistré'],
-  'ac_saison': ['الموسم %s', 'الموسم %s', 'Season %s', 'Saison %s'],
+  'ac_saison': [
+    'الموسم %s (من أكتوبر حتى ل شتنبر)',
+    'الموسم %s (من أكتوبر إلى شتنبر)',
+    'Season %s (October to September)',
+    'Saison %s (octobre à septembre)',
+  ],
   'ac_manque_culture': [
     'ختار الزراعة هي الأولى',
     'اختر الزراعة أولا',
