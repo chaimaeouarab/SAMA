@@ -36,17 +36,22 @@ public class Recommandation {
     /** Confiance du modèle entre 0 et 1. */
     private Double confiance;
 
+    /** Vrai si la date habituelle de la saison était passée. Vide pour les conseils enregistrés avant ce champ. */
+    @Column(name = "saison_suivante")
+    private Boolean saisonSuivante;
+
     protected Recommandation() {
     }
 
     public Recommandation(Parcelle parcelle, String cultureConseillee, LocalDate dateSemis,
-                          Double besoinEau, String risques, Double confiance) {
+                          Double besoinEau, String risques, Double confiance, boolean saisonSuivante) {
         this.parcelle = parcelle;
         this.cultureConseillee = cultureConseillee;
         this.dateSemis = dateSemis;
         this.besoinEau = besoinEau;
         this.risques = risques;
         this.confiance = confiance;
+        this.saisonSuivante = saisonSuivante;
     }
 
     public Long getId() { return id; }
@@ -58,4 +63,5 @@ public class Recommandation {
     public Double getBesoinEau() { return besoinEau; }
     public String getRisques() { return risques; }
     public Double getConfiance() { return confiance; }
+    public boolean isSaisonSuivante() { return Boolean.TRUE.equals(saisonSuivante); }
 }

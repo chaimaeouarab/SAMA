@@ -66,7 +66,7 @@ class ApiIntegrationTest {
         when(ia.predire(any())).thenAnswer(inv -> {
             IaClient.DemandePrediction d = inv.getArgument(0);
             return new IaClient.Prediction("Réponse en " + d.langue() + " : semez du blé avant le 15 novembre.",
-                    new IaClient.RecommandationIa("softwheat", LocalDate.of(2026, 11, 15), 450.0, "Sécheresse en mars", 0.8));
+                    new IaClient.RecommandationIa("softwheat", LocalDate.of(2026, 11, 15), 450.0, "Sécheresse en mars", 0.8, true));
         });
         when(ia.synthese(anyString(), any())).thenReturn(new IaClient.Audio(new byte[]{1, 2, 3}, "audio/mpeg"));
     }
@@ -153,6 +153,7 @@ class ApiIntegrationTest {
                 .andExpect(jsonPath("$.langue").value("FRANCAIS"))
                 .andExpect(jsonPath("$.reponse.auteur").value("IA"))
                 .andExpect(jsonPath("$.reponse.recommandation.cultureConseillee").value("softwheat"))
+                .andExpect(jsonPath("$.reponse.recommandation.saisonSuivante").value(true))
                 .andExpect(jsonPath("$.reponse.audioUrl").isNotEmpty())
                 .andReturn().getResponse().getContentAsString();
         JsonNode rep = json.readTree(r);

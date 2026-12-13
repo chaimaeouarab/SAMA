@@ -20,7 +20,7 @@ public final class Vues {
                 m.getAudioFichier() == null || m.getId() == null ? null : "/api/v1/messages/" + m.getId() + "/audio",
                 m.getDate(),
                 r == null ? null : new QuestionDto.RecommandationVue(r.getCultureConseillee(), r.getDateSemis(),
-                        r.getBesoinEau(), r.getRisques(), r.getConfiance()));
+                        r.getBesoinEau(), r.getRisques(), r.getConfiance(), r.isSaisonSuivante()));
     }
 
     public static ActiviteDto.Vue activite(Activite a) {

@@ -99,7 +99,7 @@ public class QuestionService {
         if (p.recommandation() != null) {
             IaClient.RecommandationIa r = p.recommandation();
             reponse.setRecommandation(new Recommandation(parcelle, r.culture(), r.dateSemis(),
-                    r.besoinEau(), r.risques(), r.confiance()));
+                    r.besoinEau(), r.risques(), r.confiance(), r.saisonSuivante()));
         }
         reponse.setAudioFichier(syntheseOuRien(p.reponse(), langue));
         conv.ajouterMessage(reponse);

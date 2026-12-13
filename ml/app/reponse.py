@@ -37,6 +37,9 @@ class Redacteur:
         valeurs = {"culture": self.nom(a.culture.code), "x": round(a.proba * 10), "date": self.date(a.date_semis)}
         return self.dire(cle, **valeurs)
 
+    def passee(self, a: Avis):
+        return self.dire("passee", culture=self.nom(a.culture.code), date=self.date(a.date_passee))
+
     def risque(self, a: Avis):
         if a.mois_critique is None:
             return self.t["risque_faible"]
@@ -129,8 +132,13 @@ def repondre(demande: DemandePrediction) -> dict:
         phrases = [r.avis("bilan", a), r.risque(a),
                    r.avis("conseil_oui" if a.proba >= SEUIL_CONSEIL else "conseil_non", a)]
 
+    conseille = a is not None and (a.suivi or a.proba >= SEUIL_CONSEIL)
+    if a and a.date_passee and (conseille or q.sujet == "date"):
+        # Jamais l'année suivante sans explication. Aucune période de semis n'est inventée (docs/OPEN_ITEMS.md).
+        phrases = [r.passee(a), *phrases]
     recommandation = None
-    if a and (a.suivi or a.proba >= SEUIL_CONSEIL):
+    if conseille:
         recommandation = {"culture": a.culture.code, "dateSemis": a.date_semis.isoformat(),
-                          "besoinEau": round(a.besoin_mm, 1), "risques": r.risque(a), "confiance": round(a.proba, 2)}
+                          "besoinEau": round(a.besoin_mm, 1), "risques": r.risque(a), "confiance": round(a.proba, 2),
+                          "saisonSuivante": a.date_passee is not None}
     return {"reponse": " ".join([*phrases, r.t["note"]]), "recommandation": recommandation}

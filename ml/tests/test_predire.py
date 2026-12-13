@@ -76,6 +76,23 @@ def test_avant_le_semis_on_conseille_une_culture_a_semer(series):
     assert "garantie" in r["reponse"]
 
 
+@pytest.mark.parametrize("question", ["Quoi planter cette année ?", "Quand semer les petits pois ?",
+                                      "Combien d'eau pour les petits pois ?"])
+def test_apres_la_date_de_semis_on_explique_avant_de_parler_de_la_saison_suivante(series, question):
+    r = demander(series, question, jusqu_au=date(2025, 12, 10))
+    texte, reco = r["reponse"], r["recommandation"]
+    assert reco["dateSemis"] == "2026-11-15" and reco["saisonSuivante"] is True
+    assert "15 novembre 2025, est passée" in texte and "conseiller agricole" in texte
+    assert texte.index("est passée") < texte.index("prochaine saison")
+    if "2026" in texte:
+        assert texte.index("prochaine saison") < texte.index("2026")
+
+
+def test_avant_la_date_de_semis_aucune_explication(series):
+    r = demander(series, "Quand semer les petits pois ?")
+    assert r["recommandation"]["saisonSuivante"] is False and "est passée" not in r["reponse"]
+
+
 def test_une_culture_trop_risquee_n_est_pas_recommandee(series):
     r = demander(series, "Je peux planter des tomates ?")
     assert r["recommandation"] is None and "ne le conseille pas" in r["reponse"]

@@ -16,7 +16,7 @@ createdb sama            # ou : psql -c "CREATE DATABASE sama;"
 # Variables (exemple)
 export DB_URL=jdbc:postgresql://localhost:5432/sama
 export DB_USER=sama
-export DB_PASSWORD=sama
+export DB_PASSWORD=...   # celui de votre utilisateur PostgreSQL
 export JWT_SECRET="$(openssl rand -base64 48)"   # à garder : une nouvelle clé déconnecte tout le monde
 export IA_URL=http://localhost:8000
 
@@ -33,7 +33,8 @@ Les tests utilisent une base H2 en mémoire et simulent NASA POWER et le service
 ## Variables d'environnement
 | Variable | Rôle | Défaut |
 |---|---|---|
-| `DB_URL`, `DB_USER`, `DB_PASSWORD` | Connexion PostgreSQL | `localhost:5432/sama` |
+| `DB_URL`, `DB_USER` | Connexion PostgreSQL | `localhost:5432/sama`, `sama` |
+| `DB_PASSWORD` | Mot de passe PostgreSQL | **aucun : obligatoire**, sinon l'application ne démarre pas |
 | `JWT_SECRET` | Clé de signature des jetons (≥ 32 caractères) | **aucun : obligatoire**, sinon l'application ne démarre pas |
 | `JWT_DUREE_HEURES` | Durée de validité d'un jeton | 72 |
 | `IA_URL` | Adresse du service IA Python | `http://localhost:8000` |

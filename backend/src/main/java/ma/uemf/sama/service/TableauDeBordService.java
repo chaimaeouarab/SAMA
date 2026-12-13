@@ -68,7 +68,7 @@ public class TableauDeBordService {
                 .stream().map(Vues::activite).toList();
         List<QuestionDto.RecommandationVue> recos = recommandations.findTop5ByParcelleAgriculteurIdOrderByIdDesc(agriculteurId)
                 .stream().map(r -> new QuestionDto.RecommandationVue(r.getCultureConseillee(), r.getDateSemis(),
-                        r.getBesoinEau(), r.getRisques(), r.getConfiance())).toList();
+                        r.getBesoinEau(), r.getRisques(), r.getConfiance(), r.isSaisonSuivante())).toList();
 
         ParcelleDto.Vue vueParcelle = new ParcelleDto.Vue(p.getId(), p.getNom(), p.getLatitude(), p.getLongitude(),
                 p.getSuperficie(), p.getDonneesJusquAu(), jours.size());

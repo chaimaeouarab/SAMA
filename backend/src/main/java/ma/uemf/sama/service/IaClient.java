@@ -30,8 +30,9 @@ public class IaClient {
     public record LangueDetectee(Langue langue) {
     }
 
+    /** saisonSuivante : la date habituelle de cette saison est passée, le conseil vaut pour la prochaine. */
     public record RecommandationIa(String culture, LocalDate dateSemis, Double besoinEau,
-                                   String risques, Double confiance) {
+                                   String risques, Double confiance, boolean saisonSuivante) {
     }
 
     public record Prediction(String reponse, RecommandationIa recommandation) {

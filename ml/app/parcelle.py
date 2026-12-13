@@ -30,6 +30,7 @@ class Avis:
     besoin_mm: float  # besoin total de la culture (ETc), moyenne
     manque_mm: float  # eau qui manque sans irrigation, moyenne (à partir d'aujourd'hui pour un suivi)
     mois_critique: int | None  # mois où il manque le plus d'eau
+    date_passee: date | None = None  # date de référence de cette saison, si elle est passée (date_semis = la suivante)
 
 
 def annee_saison(d: date) -> int:
@@ -95,11 +96,12 @@ class Parcelle:
         etc, _, ry = rendement_relatif(c, self.pluie, self.et0, rangs, self.nb_jours, manque=manque)
         bonnes, n = int((ry >= SEUIL_BONNE_SAISON).sum()), len(ry)
         semis = date(self.annee, 10, 1) + timedelta(c.rang_semis(self.annee))
+        passee = None
         if semis <= self.jusqu_au:
-            semis = date(self.annee + 1, 10, 1) + timedelta(c.rang_semis(self.annee + 1))
+            passee, semis = semis, date(self.annee + 1, 10, 1) + timedelta(c.rang_semis(self.annee + 1))
         # (k+1)/(n+2) : ne jamais annoncer 0 % ni 100 % à partir d'une quarantaine de saisons.
         return Avis(c, semis, False, (bonnes + 1) / (n + 2), float(etc.mean()), float(manque.sum(axis=1).mean()),
-                    _mois_critique(manque))
+                    _mois_critique(manque), passee)
 
     def apres_semis(self, c: Culture, semis: date) -> Avis | None:
         """Suivi d'une culture semée cette saison. None si ce n'est pas possible (cycle terminé, données absentes)."""

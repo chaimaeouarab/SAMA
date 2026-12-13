@@ -9,7 +9,8 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/sama}
     username: ${DB_USER:sama}
-    password: ${DB_PASSWORD:sama}
+    # Obligatoire, aucune valeur par défaut : sans DB_PASSWORD, l'application ne démarre pas.
+    password: ${DB_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update

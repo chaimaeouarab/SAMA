@@ -20,7 +20,7 @@ public final class QuestionDto {
     }
 
     public record RecommandationVue(String cultureConseillee, LocalDate dateSemis, Double besoinEau,
-                                    String risques, Double confiance) {
+                                    String risques, Double confiance, boolean saisonSuivante) {
     }
 
     public record MessageVue(Long id, Long conversationId, Auteur auteur, String texte, Langue langue,
