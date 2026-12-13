@@ -143,16 +143,19 @@ class TitrePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(texte, style: Theme.of(context).textTheme.titleLarge),
-        ),
-        ?action,
-      ],
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(texte, style: Theme.of(context).textTheme.titleLarge),
+          ),
+          ?action,
+        ],
+      ),
     ),
   );
 }

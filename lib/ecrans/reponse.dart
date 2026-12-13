@@ -185,13 +185,16 @@ class BoutonVoix extends ConsumerWidget {
           Avis(t('audio_panne'), icone: Icons.volume_off, alerte: true),
           const SizedBox(height: 10),
         ],
-        FilledButton.tonalIcon(
+        FilledButton.icon(
           key: Key('voix$c'),
           onPressed: () => ici ? n.arreter() : n.lire(c),
           icon: ici && l.charge
               ? const SizedBox.square(
                   dimension: 22,
-                  child: CircularProgressIndicator(strokeWidth: 3),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 3,
+                    color: Colors.white,
+                  ),
                 )
               : Icon(ici ? Icons.stop : Icons.volume_up),
           label: Text(t(ici ? 'arreter' : 'ecouter')),

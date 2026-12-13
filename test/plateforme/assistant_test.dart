@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sama/session/lecteur.dart';
 
@@ -105,6 +106,14 @@ void main() {
     expect(find.textContaining('vers le 15 novembre 2026'), findsOneWidget);
     expect(find.textContaining('6 sur 10'), findsOneWidget);
     expect(find.textContaining('pas une garantie'), findsOneWidget);
+    // Texte clair sur fond vert : ce bouton a déjà été illisible.
+    final texte = t.renderObject<RenderParagraph>(
+      find.descendant(
+        of: find.byKey(const Key('voix/api/v1/messages/2/audio')),
+        matching: find.text('Arrêter'),
+      ),
+    );
+    expect(texte.text.style!.color!.computeLuminance(), greaterThan(0.8));
     await appuyer(t, find.text('Arrêter'));
     expect(h.arrets, 1);
     expect(find.text('Écouter'), findsOneWidget);
