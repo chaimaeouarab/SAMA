@@ -27,8 +27,8 @@ Ce fichier remplace l'ancien brief (application hors ligne, sans compte, « pas 
 | racine (`lib/`, `android/`, `test/`…) | Application mobile | Flutter, Android d'abord | Branchée sur l'API : compte, position, tableau de bord, assistant écrit et vocal en réponse, activités, historique. Essayée dans Chrome, jamais sur un téléphone |
 | `backend/` | API REST, comptes, données NASA | Spring Boot 3.3, Java 17+, PostgreSQL | Tests verts (NASA et IA simulées) ; essayé avec la vraie NASA et la vraie IA sur une base temporaire, jamais avec PostgreSQL |
 | `ml/` | Modèle, reconnaissance et synthèse vocales | Python, FastAPI, scikit-learn | `/predire`, `/detecter-langue` et `/synthese` fonctionnent ; `/transcrire` attend le choix d'un modèle (501) |
-| `frontend/` | Interface web | Angular 22 | Langues, compte, position et assistant (question écrite, réponse en texte et en voix), essayés dans Chrome avec le vrai backend (base temporaire), la vraie NASA et la vraie IA. Pas encore de tableau de bord, d'activités ni d'historique |
-| CI/CD | Pipeline et déploiement | GitLab CE + Runner | À créer |
+| `frontend/` | Interface web | Angular 22 | Même parcours que le mobile : compte, position, tableau de bord, assistant écrit et vocal en réponse, activités, historique. Essayé dans Chrome avec le vrai backend (base temporaire), la vraie NASA et la vraie IA |
+| `.gitlab-ci.yml`, `deploiement/` | Pipeline et déploiement | GitLab CE + Runner, Nginx, systemd | Fichiers écrits, jamais lancés sur de vraies VM. Mode d'emploi : `docs/DEPLOIEMENT.md` |
 
 ```
 Flutter / Angular ──HTTPS/JSON──> Nginx ──> API Spring Boot :8080 ──HTTP──> Service IA :8000
@@ -128,8 +128,8 @@ Les utilisateurs sont peu habitués au numérique : peu de mots, gros boutons, u
 1. **Backend** : compiler, tests verts, `JWT_SECRET` obligatoire. *Fait ; reste à vérifier avec PostgreSQL.*
 2. **Service IA** (`ml/`) : plan validé d'abord, puis modèle, évaluation, les 4 endpoints. *Fait, sauf `/transcrire`.*
 3. **Mobile** : inscription/connexion, GPS, assistant, tableau de bord, historique, branchés sur l'API. *Fait ; reste l'essai sur un téléphone.*
-4. **Web Angular** (`frontend/`).
-5. **CI/CD et déploiement** sur les 3 VM.
+4. **Web Angular** (`frontend/`). *Fait ; voix à écouter, relecture des langues à faire.*
+5. **CI/CD et déploiement** sur les 3 VM. *Fichiers écrits ; reste à créer les VM et à essayer.*
 6. **Finition** : tests de bout en bout, accessibilité, relecture des langues, rapport et démonstration.
 
 ### Les 3 VM

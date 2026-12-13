@@ -93,16 +93,6 @@ import { Reponse } from './reponse';
       margin-bottom: 1rem;
       scroll-margin-top: 1rem;
     }
-    .question {
-      justify-self: end;
-      max-width: 90%;
-      padding: 0.75rem 1rem;
-      border-radius: 16px;
-      background: var(--vert);
-      color: #fff;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
     .barre {
       position: sticky;
       bottom: 0;

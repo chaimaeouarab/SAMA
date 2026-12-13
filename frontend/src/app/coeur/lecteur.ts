@@ -1,6 +1,7 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { Api } from './api';
 import { HautParleur } from './haut-parleur';
+import { Reglages } from './reglages';
 import { Session } from './session';
 
 /** [chemin] : la réponse concernée. Une seule voix à la fois. */
@@ -13,6 +14,7 @@ export interface Lecture {
 export class Lecteur {
   private readonly api = inject(Api);
   private readonly hautParleur = inject(HautParleur);
+  private readonly reglages = inject(Reglages);
   private readonly etat = signal<Lecture | null>(null);
   readonly lecture = this.etat.asReadonly();
 
@@ -43,7 +45,8 @@ export class Lecteur {
         this.son = { chemin, adresse: URL.createObjectURL(blob) };
       }
       this.etat.set({ chemin, etat: 'joue' });
-      await this.hautParleur.jouer(this.son.adresse);
+      const { volume, vitesse } = this.reglages.voix();
+      await this.hautParleur.jouer(this.son.adresse, volume, vitesse);
       if (tour === this.tour) this.etat.set(null);
     } catch (e) {
       if (tour !== this.tour) return;

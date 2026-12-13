@@ -1,0 +1,4 @@
+# Ces fichiers sont lus par Linux : une fin de ligne Windows les casserait.
+*.sh text eol=lf
+.gitlab-ci.yml text eol=lf
+deploiement/** text eol=lf

@@ -1,0 +1,32 @@
+[Unit]
+Description=SAMA - API Spring Boot
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+ConditionPathExists=/opt/sama/actuelle/api/sama-backend.jar
+
+[Service]
+User=sama
+Group=sama
+WorkingDirectory=/var/lib/sama
+# Secrets : fichier lisible par root seulement, créé par installer-prod-vm.sh.
+EnvironmentFile=/etc/sama/api.env
+ExecStart=/usr/bin/java -Xmx768m -jar /opt/sama/actuelle/api/sama-backend.jar
+# Java rend 143 après un arrêt normal.
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sama
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

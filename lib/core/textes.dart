@@ -444,6 +444,20 @@ const Map<String, List<String>> textes = {
     'From 1 October to 31 May. Average: %s mm.',
     'Du 1er octobre au 31 mai. Moyenne : %s mm.',
   ],
+  'tb_trait': [
+    'الخط: المعدل',
+    'الخط: المعدل',
+    'The line: average',
+    'Le trait : la moyenne',
+  ],
+  'tb_chiffres': [
+    'شوف الأرقام كاملين',
+    'عرض كل الأرقام',
+    'See all the numbers',
+    'Voir tous les chiffres',
+  ],
+  'tb_col_saison': ['الموسم', 'الموسم', 'Season', 'Saison'],
+  'tb_col_pluie': ['الشتا (ملم)', 'المطر (ملم)', 'Rain (mm)', 'Pluie (mm)'],
   'tb_seche': [
     'أنشف موسم: %s (%s ملم)',
     'أجف موسم: %s (%s ملم)',
@@ -516,6 +530,12 @@ const Map<String, List<String>> textes = {
     'اكتب رقما، مثلا 120',
     'Write a number, for example 120',
     'Écrivez un nombre, par exemple 120',
+  ],
+  'ac_date_fausse': [
+    'ختار نهار اللي فات ولا اليوم',
+    'اختر تاريخ اليوم أو تاريخا سابقا',
+    'Choose today or a past date',
+    'Choisissez aujourd’hui ou une date passée',
   ],
   'ac_note': ['ملاحظة', 'ملاحظة', 'Note', 'Note'],
   'ac_enregistrer': ['سجل', 'حفظ', 'Save', 'Enregistrer'],

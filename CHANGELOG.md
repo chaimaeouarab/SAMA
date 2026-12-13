@@ -29,4 +29,5 @@
 - M8 States (skeleton, error + retry, empty, offline badge), tests (unit + widget), Android/iOS permissions.
 - Étape 3 (mobile) : compte, position GPS, tableau de bord, assistant en texte et en voix, activités et historique, branchés sur l'API Spring Boot ; essai réel dans Chrome, pas encore sur un téléphone.
 - Après relecture : date de semis passée expliquée avant le conseil de la saison suivante, bouton Stop toujours visible pendant la voix, `DB_PASSWORD` obligatoire, anciens écrans supprimés.
-- Étape 4 (web Angular), en cours : base et textes partagés avec le mobile (4.1) ; inscription, connexion, position du navigateur ou saisie à la main, chargement NASA (4.2) ; assistant écrit avec réponse en texte et en voix, bouton « Arrêter la voix » et carte de conseil (4.3).
+- Étape 4 (web Angular) : base et textes partagés avec le mobile (4.1) ; inscription, connexion, position du navigateur ou saisie à la main, chargement NASA (4.2) ; assistant écrit avec réponse en texte et en voix, bouton « Arrêter la voix » et carte de conseil (4.3) ; tableau de bord avec la pluie par saison depuis 1984, en graphique et en chiffres (4.4) ; activités, historique et compte (4.5).
+- Étape 5 (CI/CD), fichiers seulement : pipeline GitLab, Nginx, services systemd, scripts des 3 VM, mode d'emploi. Pas encore essayé sur de vraies VM.

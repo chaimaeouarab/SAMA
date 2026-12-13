@@ -25,6 +25,27 @@ export function dateLongue(iso: string, l: Langue): string {
   );
 }
 
+/** AAAA-MM-JJ dans le fuseau horaire de l'appareil. */
+export function jourLocal(d: Date): string {
+  const deux = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+}
+
+/**
+ * Année d'octobre de l'année agricole (1er octobre → 30 septembre) : une récolte de juin
+ * appartient à la même saison que son semis de novembre.
+ */
+export function anneeAgricole(iso: string): number {
+  const [annee, mois] = iso.split('-').map(Number);
+  return mois >= 10 ? annee : annee - 1;
+}
+
+/** « 2025-2026 » à partir de l'année d'octobre. Sans ces marques invisibles, l'arabe afficherait « 2026-2025 ». */
+export function nomSaison(annee: number, l: Langue): string {
+  const s = `${annee}-${annee + 1}`;
+  return l.rtl ? `\u2066${s}\u2069` : s;
+}
+
 /** Certains claviers arabes écrivent ٠١٢ : le serveur attend 012. */
 export const chiffresLatins = (s: string): string =>
   s.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660));

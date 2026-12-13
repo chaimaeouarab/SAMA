@@ -1,0 +1,29 @@
+[Unit]
+Description=SAMA - service IA
+After=network.target
+ConditionPathExists=/opt/sama/actuelle/ml/app/main.py
+
+[Service]
+User=sama
+Group=sama
+WorkingDirectory=/opt/sama/actuelle/ml
+Environment=SAMA_VOIX=/opt/sama/voix PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1
+# Écoute sur la machine seulement : le backend est son unique client.
+# Sans journal d'accès : le service ne garde rien sur les agriculteurs.
+ExecStart=/opt/sama/actuelle/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -25,7 +25,7 @@ import { Avis } from './pages/avis';
             [routerLink]="p.url"
             routerLinkActive="ici"
             ariaCurrentWhenActive="page"
-            [routerLinkActiveOptions]="{ exact: true }"
+            [routerLinkActiveOptions]="{ exact: p.url === '/' }"
           >
             <span aria-hidden="true">{{ p.icone }}</span> {{ i18n.t(p.cle) }}
           </a>
@@ -72,6 +72,23 @@ import { Avis } from './pages/avis';
       font-weight: 700;
       text-decoration: none;
     }
+    /* Téléphone : l'icône au-dessus du mot, pour que les cinq pages tiennent. */
+    @media (max-width: 40rem) {
+      nav {
+        flex-wrap: wrap;
+        gap: 0;
+        padding: 0;
+      }
+      nav a {
+        flex: 1 1 auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 0.3rem 0.1rem;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+    }
     nav a.ici {
       border-bottom-color: var(--vert);
     }
@@ -92,6 +109,9 @@ export class App {
   protected readonly pages = [
     { url: '/', icone: '🏠', cle: 'n_accueil' },
     { url: '/assistant', icone: '💬', cle: 'n_assistant' },
+    { url: '/activites', icone: '🚜', cle: 'n_activites' },
+    { url: '/historique', icone: '🕘', cle: 'n_historique' },
+    { url: '/compte', icone: '👤', cle: 'n_reglages' },
   ] as const;
   private readonly racine: HTMLElement = inject(ElementRef).nativeElement;
   private premiere = true;

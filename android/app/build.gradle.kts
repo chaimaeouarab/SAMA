@@ -30,11 +30,22 @@ android {
         versionName = flutter.versionName
     }
 
+    // Clé de signature donnée par le pipeline (variables GitLab masquées), jamais écrite ici.
+    signingConfigs {
+        System.getenv("SAMA_KEYSTORE")?.let { magasin ->
+            create("sama") {
+                storeFile = file(magasin)
+                storePassword = System.getenv("SAMA_KEYSTORE_MDP")
+                keyAlias = System.getenv("SAMA_CLE_ALIAS")
+                keyPassword = System.getenv("SAMA_CLE_MDP")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sans cette clé : clé de test, suffisante pour essayer l'APK, pas pour le distribuer.
+            signingConfig = signingConfigs.findByName("sama") ?: signingConfigs.getByName("debug")
         }
     }
 }

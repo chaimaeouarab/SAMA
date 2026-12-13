@@ -22,6 +22,14 @@ const PARCELLE = {
   donneesJusquAu: '2026-12-08',
   joursDeDonnees: 15000,
 };
+const TABLEAU = {
+  parcelle: PARCELLE,
+  climat: { pluieMoyenneSaison: null, saisons: [] },
+  saisonEnCours: null,
+  activitesRecentes: [],
+  dernieresRecommandations: [],
+  donneesJusquAu: PARCELLE.donneesJusquAu,
+};
 
 /** Backend et position SIMULÉS : ces tests ne prouvent pas que le vrai serveur répond ainsi. */
 describe('Compte et position', () => {
@@ -118,7 +126,7 @@ describe('Compte et position', () => {
     const creation = await repondre('POST', '/parcelles', PARCELLE, 201);
     expect(creation.body).toEqual({ latitude: 33.9, longitude: -5.55 });
     expect(adresse()).toBe('/');
-    await repondre('GET', '/parcelles', [PARCELLE]);
+    await repondre('GET', '/tableau-de-bord', TABLEAU);
     expect(page.textContent).toContain('Bonjour Test');
     expect(page.textContent).toContain('Données jusqu’au 8 décembre 2026');
   });
@@ -150,7 +158,7 @@ describe('Compte et position', () => {
     await cliquer('#valider');
     await repondre('POST', '/auth/connexion', jeton(true));
     expect(adresse()).toBe('/');
-    await repondre('GET', '/parcelles', [PARCELLE]);
+    await repondre('GET', '/tableau-de-bord', TABLEAU);
   });
 
   it('position refusée ou trop imprécise : expliqué, rien n’est enregistré', async () => {
@@ -183,7 +191,7 @@ describe('Compte et position', () => {
     await cliquer('#ecrire');
     await repondre('GET', '/parcelles', [PARCELLE]);
     expect(adresse()).toBe('/');
-    await repondre('GET', '/parcelles', [PARCELLE]);
+    await repondre('GET', '/tableau-de-bord', TABLEAU);
   });
 
   it('hors du Maroc : un deuxième appui confirme', async () => {
@@ -193,24 +201,28 @@ describe('Compte et position', () => {
     await cliquer('#ecrire');
     await cliquer('#ecrire');
     await repondre('GET', '/parcelles', [PARCELLE]);
-    await repondre('GET', '/parcelles', [PARCELLE]);
+    await repondre('GET', '/tableau-de-bord', TABLEAU);
     expect(adresse()).toBe('/');
   });
 
   it('jeton refusé : retour à la connexion avec une explication', async () => {
     await ouvrir({ aUneParcelle: true });
-    await repondre('GET', '/parcelles', {}, 401);
+    await repondre('GET', '/tableau-de-bord', {}, 401);
     expect(adresse()).toBe('/connexion');
     expect(page.textContent).toContain('Reconnectez-vous');
   });
 
   it('panne puis réessayer ; la déconnexion oublie le compte', async () => {
     await ouvrir({ aUneParcelle: true });
-    await repondre('GET', '/parcelles', {}, 503);
+    await repondre('GET', '/tableau-de-bord', {}, 503);
     await cliquer('#reessayer');
-    await repondre('GET', '/parcelles', [PARCELLE]);
-    expect(page.textContent).toContain('33.90, -5.55');
-    await cliquer('app-deconnexion button');
+    await repondre('GET', '/tableau-de-bord', TABLEAU);
+    expect(page.textContent).toContain('Ma parcelle');
+    await TestBed.inject(Router).navigateByUrl('/compte');
+    await calme();
+    await cliquer('#deconnexion');
+    expect(adresse()).toBe('/compte');
+    await cliquer('#sortir');
     expect(adresse()).toBe('/connexion');
     expect(sessionStorage.length).toBe(0);
   });

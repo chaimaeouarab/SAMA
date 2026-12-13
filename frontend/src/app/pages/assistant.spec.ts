@@ -124,7 +124,7 @@ describe('Assistant', () => {
     }
     expect(page.querySelector('#stop')).not.toBeNull();
     await donnerSon();
-    expect(parleur.jouer).toHaveBeenCalledWith('blob:x');
+    expect(parleur.jouer).toHaveBeenCalledWith('blob:x', 0.8, 1);
     parleur.arreter.mockClear();
     await cliquer('#stop');
     expect(parleur.arreter).toHaveBeenCalled();
@@ -213,7 +213,7 @@ describe('Assistant', () => {
   it('page quittée pendant l’attente : la réponse est gardée mais ne parle pas', async () => {
     await demander('Un');
     await aller('/');
-    serveur.expectOne('/api/v1/parcelles').flush([]);
+    serveur.expectOne('/api/v1/tableau-de-bord').flush({}, { status: 503, statusText: 'x' });
     await repondre(reponse());
     serveur.expectNone('/api/v1/messages/2/audio');
     await aller('/assistant');

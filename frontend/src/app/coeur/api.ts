@@ -40,6 +40,50 @@ export interface Message {
   recommandation: Recommandation | null;
 }
 
+export type TypeActivite = 'SEMIS' | 'IRRIGATION' | 'TRAITEMENT' | 'RECOLTE';
+
+export interface Activite {
+  id: number;
+  type: TypeActivite;
+  cultureCode: string;
+  date: string;
+  quantite: number | null;
+  note: string | null;
+}
+
+/** Saison des pluies : du 1er octobre de [anneeDebut] au 31 mai. Pluie en mm. */
+export interface SaisonPluie {
+  anneeDebut: number;
+  pluie: number;
+}
+
+export interface Tableau {
+  parcelle: Parcelle;
+  /** Saisons complètes seulement. */
+  climat: { pluieMoyenneSaison: number | null; saisons: SaisonPluie[] };
+  saisonEnCours: {
+    pluieCumulee: number;
+    normale: number | null;
+    ecartPourcent: number | null;
+  } | null;
+  activitesRecentes: Activite[];
+  dernieresRecommandations: Recommandation[];
+  donneesJusquAu: string | null;
+}
+
+/** Un message de l'historique. [date] : instant complet, avec l'heure. */
+export interface MessageAncien extends Message {
+  conversationId: number | null;
+  auteur: 'AGRICULTEUR' | 'IA';
+  date: string;
+}
+
+/** Une page de Spring Data. */
+export interface PageDe<T> {
+  content: T[];
+  last: boolean;
+}
+
 const V1 = '/api/v1';
 
 /** Le contrat est celui du backend (backend/…/dto). */
@@ -67,6 +111,10 @@ export class Api {
     return firstValueFrom(this.http.post<Parcelle>(`${V1}/parcelles`, corps, { timeout: 190_000 }));
   }
 
+  tableau(): Promise<Tableau> {
+    return firstValueFrom(this.http.get<Tableau>(`${V1}/tableau-de-bord`, { timeout: 60_000 }));
+  }
+
   demander(
     texte: string,
     conversationId: number | null,
@@ -84,6 +132,23 @@ export class Api {
   /** [chemin] : l'adresse « audioUrl » donnée par le serveur. Elle demande le jeton. */
   audio(chemin: string): Promise<Blob> {
     return firstValueFrom(this.http.get(chemin, { responseType: 'blob', timeout: 60_000 }));
+  }
+
+  activites(page: number): Promise<PageDe<Activite>> {
+    return this.page('activites', page, 50);
+  }
+
+  ajouterActivite(a: Omit<Activite, 'id'>): Promise<Activite> {
+    return firstValueFrom(this.http.post<Activite>(`${V1}/activites`, a, { timeout: 60_000 }));
+  }
+
+  historique(page: number): Promise<PageDe<MessageAncien>> {
+    return this.page('historique', page, 20);
+  }
+
+  private page<T>(chemin: string, page: number, taille: number): Promise<PageDe<T>> {
+    const options = { params: { page, taille }, timeout: 60_000 };
+    return firstValueFrom(this.http.get<PageDe<T>>(`${V1}/${chemin}`, options));
   }
 
   private async compte(chemin: string, corps: object): Promise<Compte> {
