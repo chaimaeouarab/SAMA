@@ -120,6 +120,8 @@ void main() {
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     await lancer(t, s, coffre: coffreOuvert(), langue: 'ar');
     expect(find.textContaining('دجنبر 2026'), findsOneWidget);
+    // Années isolées : sinon l'arabe les inverse.
+    expect(find.textContaining('\u20661985-1986\u2069'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

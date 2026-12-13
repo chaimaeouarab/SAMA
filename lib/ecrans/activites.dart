@@ -67,7 +67,9 @@ class _Saison extends ConsumerWidget {
         child: Semantics(
           header: true,
           child: Text(
-            trf('ac_saison', ref.watch(langProvider), [nomSaison(annee)]),
+            trf('ac_saison', ref.watch(langProvider), [
+              nomSaison(annee, ref.watch(langProvider)),
+            ]),
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),

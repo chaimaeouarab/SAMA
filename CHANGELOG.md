@@ -27,3 +27,4 @@
 - M6 Voice out: phrase catalogue, `PhraseBuilder`, backend chain (bundled → disk cache → own Space → HF → text), speaker buttons, volume and speed.
 - M7 Voice in: `speech_to_text`, closed-vocabulary `IntentMatcher`, listening sheet, low-confidence fallback to buttons.
 - M8 States (skeleton, error + retry, empty, offline badge), tests (unit + widget), Android/iOS permissions.
+- Étape 3 (mobile) : compte, position GPS, tableau de bord, assistant en texte et en voix, activités et historique, branchés sur l'API Spring Boot ; essai réel dans Chrome, pas encore sur un téléphone.

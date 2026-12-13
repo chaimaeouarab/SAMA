@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "ma.sama.sama"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android demande Android 37 ; Flutter propose encore 36.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

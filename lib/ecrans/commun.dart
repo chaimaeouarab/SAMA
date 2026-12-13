@@ -26,7 +26,11 @@ String chiffresLatins(String s) => s.replaceAllMapped(
 );
 
 /// Saison écrite « 2025-2026 » à partir de l'année d'octobre.
-String nomSaison(int annee) => '$annee-${annee + 1}';
+/// En arabe, sans ces marques invisibles, elle s'afficherait « 2026-2025 ».
+String nomSaison(int annee, AppLang l) {
+  final s = '$annee-${annee + 1}';
+  return l.rtl ? '\u2066$s\u2069' : s;
+}
 
 /// Icône + texte : jamais la couleur seule.
 class Avis extends StatelessWidget {

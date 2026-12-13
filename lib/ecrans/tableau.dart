@@ -239,8 +239,8 @@ class _Climat extends ConsumerWidget {
                     child: Wrap(
                       alignment: WrapAlignment.spaceBetween,
                       children: [
-                        Text(nomSaison(s.first.annee), style: petit),
-                        Text(nomSaison(s.last.annee), style: petit),
+                        Text(nomSaison(s.first.annee, l), style: petit),
+                        Text(nomSaison(s.last.annee, l), style: petit),
                       ],
                     ),
                   ),
@@ -250,11 +250,14 @@ class _Climat extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            trf('tb_seche', l, [nomSaison(seche.annee), seche.pluie.round()]),
+            trf('tb_seche', l, [
+              nomSaison(seche.annee, l),
+              seche.pluie.round(),
+            ]),
           ),
           Text(
             trf('tb_humide', l, [
-              nomSaison(humide.annee),
+              nomSaison(humide.annee, l),
               humide.pluie.round(),
             ]),
           ),
