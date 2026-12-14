@@ -3,9 +3,9 @@
 Ce guide est écrit pour une première fois. Suivez les étapes **dans l'ordre**, sans en sauter. Chaque étape dit quoi taper et
 **ce que vous devez voir**. Si vous voyez autre chose, arrêtez-vous et regardez l'étape 13 (pannes).
 
-> **État au 13/12/2026 : ces scripts n'ont jamais tourné sur de vraies VM.** Les limites de mémoire ont été essayées sur le PC Windows,
-> pas sous Ubuntu. Un détail peut donc être à corriger en route. Les noms de boutons de VMware et de GitLab peuvent aussi changer un peu
-> d'une version à l'autre.
+> **État au 14/12/2026 : les étapes 0 à 7 ont été faites pour de vrai** sur le PC (VMware Workstation en français, GitLab 18).
+> Les corrections trouvées en route sont intégrées dans ce guide (repères **Corrigé**). Les étapes 6.3 et 8 à 10 restent à vérifier.
+> Les noms de menus sont donnés en français (VMware) et en anglais (GitLab), comme à l'écran.
 
 | Étape | Quoi |
 |---|---|
@@ -72,13 +72,20 @@ Si c'est autre chose, par exemple `192.168.80.1`, remplacez partout dans ce guid
    ```
    Si votre navigateur enregistre ailleurs, changez le chemin de la deuxième ligne.
 
+   **Corrigé** : si la fenêtre PowerShell était ouverte « en administrateur » (elle démarre dans `C:\WINDOWS\system32`), VMware refusera ensuite
+   de créer une VM dans `D:\VM` (*Aucune autorisation pour effectuer cette opération*). Donnez les droits à votre compte :
+   ```powershell
+   icacls D:\VM /grant "${env:USERNAME}:(OI)(CI)F"
+   ```
+
    Vous devez voir exactement :
    `97f3d7ffb032c3eb3b23d2c8be9cc76e60c2c1f2c0146ba5ba9fe01cafae0fd8`
    Sinon, le téléchargement est abîmé : recommencez-le. Si Ubuntu a sorti une version plus récente, comparez avec le fichier `SHA256SUMS`
    de la même page.
 
 ### Autoriser VMware à dépasser un peu la mémoire
-Dans VMware Workstation : **Edit > Preferences > Memory**, choisissez **Allow most virtual machine memory to be swapped**, puis **OK**. Sans cela,
+Dans VMware Workstation : **Modifier > Préférences > Mémoire**, choisissez **Autoriser l'échange de l'essentiel de la mémoire de machine virtuelle**
+(en anglais : *Allow most virtual machine memory to be swapped*), puis **OK**. Ne changez pas le chiffre de la mémoire réservée. Sans cela,
 VMware peut refuser d'allumer la troisième VM. Si le choix est grisé, fermez VMware et rouvrez-le par clic droit > *Exécuter en tant
 qu'administrateur*.
 
@@ -86,29 +93,32 @@ qu'administrateur*.
 
 ## Étape 1. Créer gitlab-vm dans VMware
 
-1. **File > New Virtual Machine** (ou `Ctrl+N`).
-2. **Typical (recommended)** > Next.
-3. **I will install the operating system later** > Next.
-   Important : si vous donnez le fichier Ubuntu ici, VMware peut installer à votre place avec d'autres réglages.
-4. Système : **Linux**, version : **Ubuntu 64-bit** > Next.
-5. Nom : `gitlab-vm`. Location : **`D:\VM\gitlab-vm`** (VMware propose C: : changez-le) > Next.
-6. Taille du disque : `35`. Choisissez **Split virtual disk into multiple files** > Next.
-7. **Customize Hardware…** :
-   - **Memory** : `3072` MB.
-   - **Processors** : 1 processeur, `2` cœurs (*cores per processor*).
-   - **New CD/DVD** : **Use ISO image file**, Browse, `D:\VM\ubuntu-24.04.5-live-server-amd64.iso`. La case **Connect at power on** est cochée.
-   - **Network Adapter** : **NAT**.
-   - **Sound Card** et **Printer**, s'ils existent : Remove.
-   - Close.
-8. **Finish**.
+Cliquez d'abord sur **Mon ordinateur** dans la liste de gauche : la VM se crée sur votre PC, pas dans une autre VM (Serveur-ESXi, NAS…).
+Laissez éteintes les VM des anciens TP : elles prendraient toute la mémoire.
 
-**Ce que vous devez voir** : `gitlab-vm` dans la liste à gauche, avec 3 GB, 2 processeurs, 35 GB, NAT.
+1. **Fichier > Nouvelle machine virtuelle** (ou `Ctrl+N`).
+2. **Standard (recommandé)** > Suivant.
+3. **J'installerai le système d'exploitation plus tard** > Suivant.
+   Important : si vous donnez le fichier Ubuntu ici, VMware peut installer à votre place avec d'autres réglages.
+4. Système : **Linux**, version : **Ubuntu 64 bits** > Suivant.
+5. Nom : `gitlab-vm`. Emplacement : **`D:\VM\gitlab-vm`** (VMware propose C: : changez-le) > Suivant.
+6. Taille du disque : `35`. Choisissez **Fractionner le disque virtuel en plusieurs fichiers** > Suivant.
+7. **Personnaliser le matériel…** :
+   - **Mémoire** : `3072` Mo.
+   - **Processeurs** : 1 processeur, `2` cœurs par processeur.
+   - **Nouveau CD/DVD** : **Utiliser un fichier image ISO**, Parcourir, `D:\VM\ubuntu-24.04.5-live-server-amd64.iso`. La case **Connecter à la mise sous tension** est cochée.
+   - **Carte réseau** : **NAT**.
+   - **Carte son** et **Imprimante**, s'ils existent : Supprimer. **Gardez Affichage et Contrôleur USB.**
+   - Fermer.
+8. **Terminer**.
+
+**Ce que vous devez voir** : `gitlab-vm` dans la liste à gauche, avec 3 Go, 2 processeurs, 35 Go, NAT.
 
 ---
 
 ## Étape 2. Installer Ubuntu dans gitlab-vm
 
-Cliquez sur **Power on this virtual machine**, puis dans la fenêtre noire. La souris ne sert à rien ici :
+Cliquez sur **Mettre sous tension cette machine virtuelle**, puis dans la fenêtre noire. Fermez la petite fenêtre *Périphériques amovibles* (OK). La souris ne sert à rien ici :
 
 | Touche | Effet |
 |---|---|
@@ -145,7 +155,8 @@ Choisissez la carte (souvent `ens33` ou `ens160`) > `Entrée` > **Edit IPv4** > 
 | Name servers | `172.16.249.2` |
 | Search domains | vide |
 
-**Save**, puis **Done**. **Vous devez voir** `static 172.16.249.10/24` sous la carte.
+Remplissez **les quatre champs** : sans *Subnet*, un message rouge *should be in CIDR form* empêche d'enregistrer.
+**Save**, puis **Done**. **Vous devez voir** `static 172.16.249.10/24` sous la carte (et plus `DHCPv4`).
 
 ### Écran Storage : décocher LVM
 Laissez **Use an entire disk**. Descendez sur **Set up this disk as an LVM group** et **décochez** avec `Espace`. Sinon Ubuntu n'utilise que la
@@ -161,7 +172,10 @@ Done, Done. Un message demande de confirmer une action destructrice : **Continue
 | Pick a username | `moi` (surtout pas `sama` ni `deploiement` : ces noms servent plus tard) |
 | Password | un mot de passe que vous retiendrez. Testez-le sur un bout de papier : les touches dépendent du clavier choisi |
 
-L'installation dure de 5 à 20 minutes. Attendez **Reboot Now** en bas, puis `Entrée`. Si Ubuntu demande *Please remove the installation medium, then
+Mot de passe : seulement des lettres et des chiffres, sans accent ni symbole (ils changent de place entre AZERTY et QWERTY), et pas votre prénom.
+Ne l'écrivez dans aucun fichier du projet.
+
+L'installation dure de 5 à 20 minutes, dont le téléchargement des mises à jour de sécurité. Attendez **Reboot Now** en bas, puis `Entrée`. Si Ubuntu demande *Please remove the installation medium, then
 press ENTER*, appuyez sur `Entrée`.
 
 **Ce que vous devez voir** :
@@ -182,6 +196,11 @@ Dans la fenêtre de VMware, on ne peut pas copier-coller facilement. On travaill
 ssh moi@172.16.249.10
 ```
 La première fois, SSH demande `Are you sure you want to continue connecting` : tapez `yes`. Puis votre mot de passe.
+Avant de répondre, comparez l'empreinte `ED25519 key fingerprint is SHA256:…` avec la ligne `(ED25519)` affichée par la VM au démarrage : elles
+doivent être identiques. C'est la preuve que vous parlez à votre VM.
+
+Coller dans PowerShell : clic droit (ou `Ctrl+V`). Collez **une commande `sudo` à la fois** quand le mot de passe va être demandé : sinon les lignes
+suivantes sont avalées par la question du mot de passe.
 
 **gitlab-vm**, une ligne à la fois :
 ```bash
@@ -189,16 +208,71 @@ df -h /
 ping -c 3 ubuntu.com
 ```
 **Ce que vous devez voir** :
-- `df` : environ `34G` dans *Size*. Si vous lisez 15 ou 17G, LVM n'a pas été décoché : supprimez la VM et refaites l'étape 2.
+- `df` : environ `34G` dans *Size*. Si vous lisez 14, 15 ou 17G, LVM n'a pas été décoché. **Corrigé** : pas besoin de tout refaire, agrandissez :
+  ```bash
+  sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+  sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
+  df -h /
+  ```
 - `ping` : `3 packets transmitted, 3 received`. Sinon, coupez votre VPN (Proton VPN peut bloquer les VM) et réessayez.
+
+### Corrigé : si un écran de l'installation a été raté
+
+**`ssh` répond *Connection refused*** (OpenSSH non coché) : dans la fenêtre VMware, tapez
+```bash
+sudo apt update
+sudo apt install -y openssh-server
+sudo systemctl enable --now ssh
+```
+
+**Le nom d'utilisateur n'est pas `moi`** (par exemple `sama`) : connecté avec ce nom, créez `moi`, reconnectez-vous avec `moi`, puis supprimez l'ancien.
+```bash
+sudo adduser --gecos "" moi
+sudo usermod -aG sudo moi
+exit
+```
+```bash
+sudo pkill -KILL -u sama
+sudo deluser --remove-home sama
+ls /home
+```
+`ls /home` doit afficher seulement `moi`. Le `pkill` ferme la session encore ouverte dans la fenêtre VMware.
+
+**L'adresse n'est pas fixe** (vous lisez `DHCPv4` ou une adresse comme `172.16.249.135`) : connecté avec `moi`, collez ce bloc (adresse de **cette** VM
+à la 7ᵉ ligne : `.10`, `.11` ou `.12`) :
+```bash
+sudo tee /etc/netplan/01-sama.yaml >/dev/null <<'EOF'
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses: [172.16.249.10/24]
+      routes:
+        - to: default
+          via: 172.16.249.2
+      nameservers:
+        addresses: [172.16.249.2]
+EOF
+```
+Vérifiez avec `sudo cat /etc/netplan/01-sama.yaml`, puis **une ligne à la fois** :
+```bash
+echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+sudo rm -f /etc/netplan/50-cloud-init.yaml
+sudo chmod 600 /etc/netplan/01-sama.yaml
+sudo netplan apply
+```
+La connexion se coupe (`Connection reset`) : c'est normal. Reconnectez-vous à la nouvelle adresse : `ssh moi@172.16.249.10`.
+
+**Ubuntu propose `New release '26.04.1 LTS' available`** : ne lancez pas `do-release-upgrade`. Les scripts sont faits pour 24.04.
 
 ### Prendre une photo de la VM (conseillé)
 Si l'étape suivante se passe mal, vous reviendrez ici en une minute.
 1. **gitlab-vm** : `sudo poweroff`
-2. VMware : clic droit sur gitlab-vm > **Snapshot > Take Snapshot**, nom : `Ubuntu propre`.
+2. VMware : clic droit sur gitlab-vm > **Instantané > Prendre un instantané…**, nom : `Ubuntu propre`.
 3. Rallumez la VM, attendez `gitlab-vm login:`, reconnectez-vous avec `ssh`.
 
-Quand tout marchera, supprimez cette photo (*Snapshot > Snapshot Manager > Delete*) : elle prend de la place.
+Quand tout marchera, supprimez cette photo (*Instantané > Gestionnaire d'instantanés > Supprimer*) : elle prend de la place.
 
 ---
 
@@ -219,7 +293,7 @@ Quand tout marchera, supprimez cette photo (*Snapshot > Snapshot Manager > Delet
    [réglages officiels pour peu de mémoire](https://docs.gitlab.com/omnibus/settings/memory_constrained_envs/) : un seul processus Puma, moins de tâches
    Sidekiq, surveillance coupée. Ils sont dans `deploiement/gitlab.rb`.
 
-   Comptez de 20 minutes à une heure, avec des milliers de lignes. **Ne fermez pas la fenêtre**, même si rien ne bouge pendant plusieurs minutes.
+   Comptez de 20 minutes à une heure (environ une heure le 14/12/2026), avec des milliers de lignes. **Ne fermez pas la fenêtre**, même si rien ne bouge pendant plusieurs minutes.
 
 **Ce que vous devez voir** au début :
 ```
@@ -239,7 +313,8 @@ GitLab est installé : http://172.16.249.10
    sudo gitlab-ctl status
    free -h
    ```
-   **Vous devez voir** des lignes qui commencent toutes par `run:`. Une ligne `down:` est un problème. Un peu de swap utilisé est normal.
+   **Vous devez voir** 8 lignes qui commencent toutes par `run:` (gitaly, gitlab-workhorse, logrotate, nginx, postgresql, puma, redis, sidekiq).
+   Une ligne `down:` est un problème. Environ 2,5 Go utilisés et un peu de swap, c'est normal.
 
 ---
 
@@ -250,17 +325,27 @@ GitLab est installé : http://172.16.249.10
    sudo grep Password: /etc/gitlab/initial_root_password
    ```
 2. **PC**, dans le navigateur : `http://172.16.249.10`. Une erreur **502** pendant les 5 à 10 premières minutes est normale : GitLab démarre encore.
-3. Connectez-vous : utilisateur `root`, et ce mot de passe.
-4. Photo de profil > **Edit profile > Password** (ou *Access > Password*) : mettez votre propre mot de passe. GitLab vous déconnecte, reconnectez-vous.
-5. **Admin > Settings > General > Sign-up restrictions** : décochez **Sign-up enabled**, Save changes.
-6. **Admin > Settings > Metrics and profiling > Metrics - Prometheus** : décochez **Enable Prometheus Metrics**, Save changes.
-7. Créez le projet : **+ > New project > Create blank project**.
+3. Connectez-vous : utilisateur `root`, et ce mot de passe. **Corrigé** : GitLab affiche des écrans d'accueil (*Create your first project* avec un
+   groupe, *Set up your profile*…) : cliquez **Skip** à chacun. Le projet doit être sous `root`, pas dans un groupe.
+4. Mot de passe : ouvrez `http://172.16.249.10/-/user_settings/password/edit` (ou *Edit profile > Password*) et mettez votre propre mot de passe.
+   GitLab vous déconnecte, reconnectez-vous.
+5. Inscriptions : ouvrez `http://172.16.249.10/admin/application_settings/general`. **Corrigé** : dans GitLab 18 la section s'appelle
+   **New user account restrictions** et la case **Allow new user accounts** (pas *Sign-up enabled*). Décochez-la, **Save changes** de cette section.
+   L'avertissement *Check the restrictions for new users* en haut de la page disparaît.
+   Attention : dans la section voisine **Sign-in restrictions**, ne décochez pas *Allow password authentication for Git over HTTP(S)* : l'étape 8 en a besoin.
+6. Ouvrez `http://172.16.249.10/admin/application_settings/metrics_and_profiling`. **Corrigé** : la case s'appelle
+   **Enable GitLab Prometheus metrics endpoint**. Décochez-la, Save changes.
+   Facultatif, dans **Usage statistics** de la même page : décochez *Enable version check*, *Enable Service Ping* et *Enable Service Ping Generation*,
+   Save changes. GitLab n'envoie alors plus de statistiques à l'extérieur. L'avertissement *Service Ping payload not found* peut être ignoré.
+7. Créez le projet : **+ > New project/repository > Create blank project**.
    - Nom : `sama`. Dans *Project URL*, choisissez `root`.
    - Visibilité : **Private**.
    - **Décochez** *Initialize repository with a README*.
    - Create project.
 
 **Ce que vous devez voir** : la page du projet vide, à l'adresse `http://172.16.249.10/root/sama`.
+N'exécutez **pas** les commandes que GitLab propose sur cette page (`git remote rename origin…`) : elles couperaient le lien avec GitHub. L'étape 8
+ajoute GitLab à côté de GitHub.
 
 Vous utilisez ici le compte `root` pour rester simple : cette machine n'est visible que de votre PC. N'ouvrez jamais ce GitLab sur Internet tel quel.
 
@@ -297,7 +382,12 @@ Vous utilisez ici le compte `root` pour rester simple : cette machine n'est visi
    Plusieurs Go sont téléchargés : prévoyez une bonne connexion et une heure ou plus.
 
 **Ce que vous devez voir** : plusieurs lignes `OK` après les téléchargements (les fichiers sont bien les originaux), puis les versions de Flutter (`3.47.9`),
-Node (`v24.20.0`), Maven, Python (`3.12`), et à la fin `Outils installés.`
+Node (`v24.20.0`), Maven, Python (`3.12`), et à la fin `Outils installés.` Environ 40 minutes le 14/12/2026 avec une bonne connexion.
+Les messages `gitlab-ci-multi-runner: the service is not installed` et `docker not found … skipping clear-docker-cache` sont normaux : le runner
+fonctionne en mode `shell`, sans Docker.
+
+**Gagner du temps** : pendant ce téléchargement, gitlab-vm étant éteinte, vous pouvez déjà faire l'étape 7.1 et 7.2 (créer et installer prod-vm,
+créer la clé). build-vm et prod-vm ensemble prennent 3,5 Go : le PC suit. N'allumez pas gitlab-vm en même temps.
 
 ### 6.3 Relier build-vm à GitLab
 1. Rallumez gitlab-vm et attendez que le site réponde.
@@ -325,7 +415,7 @@ Les limites de mémoire sont déjà en place : Gradle 1,3 Go, Maven 0,4 Go, Node
 ## Étape 7. prod-vm
 
 ### 7.1 Créer la VM et installer Ubuntu
-Éteignez les deux autres VM. Refaites **les étapes 1, 2 et 3** avec :
+Éteignez gitlab-vm (build-vm peut rester allumée, voir « Gagner du temps » à l'étape 6.2). Refaites **les étapes 1, 2 et 3** avec :
 
 | | prod-vm |
 |---|---|
@@ -357,9 +447,11 @@ Quand il demande une *passphrase*, appuyez deux fois sur `Entrée` sans rien tap
 2. **prod-vm** :
    ```bash
    cd deploiement
-   sudo ADRESSE=172.16.249.12 IP_BUILD=172.16.249.11 IP_ADMIN=172.16.249.1 \
-        CLE_PUBLIQUE=$HOME/sama-deploiement.pub bash installer-prod-vm.sh
    ```
+   ```bash
+   sudo ADRESSE=172.16.249.12 IP_BUILD=172.16.249.11 IP_ADMIN=172.16.249.1 CLE_PUBLIQUE=$HOME/sama-deploiement.pub bash installer-prod-vm.sh
+   ```
+   (Sur une seule ligne : le `\` de fin de ligne se colle mal dans PowerShell.)
 
 **Ce que vous devez voir** : les titres `== Base de données`, `== Nginx`, `== Pare-feu`…, puis :
 ```
@@ -367,7 +459,9 @@ prod-vm est prête : https://172.16.249.12
 Empreinte SSH à mettre dans la variable GitLab SSH_HOTES_CONNUS ...
 <PROD_HOTE> ssh-ed25519 AAAA...
 ```
-**Copiez cette dernière ligne** dans le Bloc-notes : elle sert à l'étape 8.
+**Copiez cette dernière ligne** dans le Bloc-notes en la sélectionnant à la souris (ne la retapez pas : un seul caractère faux et le déploiement
+échoue), et remplacez `<PROD_HOTE>` par `172.16.249.12`. Ce n'est pas un secret : c'est l'empreinte publique de prod-vm.
+Le script dit aussi *erreur 404 ou 500 normale avant le premier déploiement* : c'est attendu.
 
 Le script a créé lui-même le mot de passe de la base et le secret des connexions dans `/etc/sama/api.env`. Vous n'avez pas à les connaître. Ne les copiez
 nulle part. Seul votre PC et build-vm peuvent se connecter en SSH à prod-vm.
