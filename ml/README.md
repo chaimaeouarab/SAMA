@@ -71,5 +71,5 @@ Téléchargés par `python -m entrainement.corpus_langue` dans `corpus/`, **hors
 python -m entrainement.corpus_langue      # une fois : mêmes corpus que la langue
 python -m entrainement.intention          # entraîne, compare aux mots-clés, écrit le candidat
 ```
-- Résultats, origine des phrases et limites : `rapport/intention_validation.md`. **Candidat, pas encore figé ; test final non lancé.**
+- Résultats, origine des phrases et limites : `rapport/intention_validation.md`. **Modèle figé le 14/12/2026** : relancer `entrainement.intention` remplacerait le fichier figé (un test vérifie son empreinte).
 - Entraîné en partie sur DODa (CC BY-NC) et MASSIVE (CC BY 4.0) : usage non commercial, avec citation.

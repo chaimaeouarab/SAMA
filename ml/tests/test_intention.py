@@ -1,14 +1,20 @@
+import hashlib
 import random
 
 import numpy as np
 import pytest
 
 from app.donnees import _json
-from app.intention import classer, plier, preparer
+from app.intention import FICHIER, classer, plier, preparer
 from app.question import DARIJA_LATINE, trouver_culture
 from entrainement.corpus_intention import Phrase, developper, lire
 from entrainement.intention import choisir_seuil, compter
 from entrainement.tester_intention import SUJETS, evaluer
+
+
+def test_le_modele_est_celui_qui_a_ete_fige():
+    """Figé le 14/12/2026, avant le test final. Un autre modèle demande une nouvelle évaluation."""
+    assert hashlib.sha256(FICHIER.read_bytes()).hexdigest() == "ab7692fc8879331b1276d6a0504ec3f1b328e15a32fb774d4efa7e137c63e360"
 
 
 def test_les_ecritures_de_la_darija_se_rapprochent():

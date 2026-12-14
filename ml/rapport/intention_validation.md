@@ -1,5 +1,7 @@
 # Sujet de la question : validation (14/12/2026)
-**Candidat, pas encore figé.** Ce n'est pas le test final. Détails : `intention_validation.json`.
+**Modèle figé le 14/12/2026**, avant d'ouvrir le test final : `app/intention.joblib`, sha256 `ab7692fc8879331b1276d6a0504ec3f1b328e15a32fb774d4efa7e137c63e360`.
+
+**L'objectif de 85 % de bons sujets n'a pas été atteint en validation (78 %). La validation a servi à régler le modèle : ce n'est pas une mesure indépendante.** Détails : `intention_validation.json`.
 
 Modèle : SVM linéaire, lettres (un par alphabet), 30725 phrases d'entraînement. Il ne prédit que le sujet ; la réponse reste calculée à partir des données NASA.
 
