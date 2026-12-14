@@ -1,4 +1,5 @@
 """Réponses de /predire sur les vraies données NASA de Boufakrane (octobre 1984 -> septembre 2026)."""
+import csv
 import json
 import string
 from datetime import date
@@ -6,13 +7,17 @@ from datetime import date
 import pytest
 from fastapi.testclient import TestClient
 
-from app.contrat import Climat, Contexte
+from app.contrat import Climat, Contexte, Langue
 from app.donnees import DOSSIER
 from app.main import app
 from app.parcelle import Parcelle
 from app.question import comprendre, trouver_culture
-from app.reponse import TEXTES
+from app.langue import detecter
+from app.reponse import CULTURES, TEXTES, Redacteur
+from entrainement.corpus_intention import DOSSIER as PHRASES
 from entrainement.tester_recent import FICHIER
+
+FICHIER_PHRASES = PHRASES / "non_regression.csv"
 
 client = TestClient(app)
 NOMS = {"rain": "pluie", "tmin": "tMin", "tmax": "tMax", "rh": "humidite", "ws": "vent", "rad": "rayonnement"}
@@ -55,7 +60,7 @@ def demander(series, question, langue="FRANCAIS", jusqu_au=date(2025, 10, 20), a
     ("شحال ديال الما خاص البطاطا؟", "eau", "potato"),
     ("متى أزرع الشعير؟", "date", "barley"),
     ("ما هي المخاطر على القمح الصلب؟", "risque", "durumwheat"),
-    ("Bonjour", None, None),
+    ("Bonjour", "aide", None),
 ])
 def test_comprendre(texte, sujet, culture):
     q = comprendre(texte)
@@ -132,11 +137,81 @@ def test_la_superficie_donne_un_volume_total(series):
 
 
 @pytest.mark.parametrize("question, extrait", [
-    ("Bonjour", "pas compris"), ("Je plante des oliviers ?", "arbre"),
+    ("Bonjour", "Je vous aide"), ("zzz kkk www", "pas compris"), ("Quel est le prix du blé ?", "ne sais pas répondre"), ("Je plante des oliviers ?", "arbre"),
     ("Je plante des lentilles ?", "pas encore de donnée fiable"), ("Il va pleuvoir ?", "pas prévoir")])
 def test_les_refus_sont_clairs(series, question, extrait):
     r = demander(series, question)
     assert extrait in r["reponse"] and r["recommandation"] is None
+
+
+def test_non_regression():
+    """Phrases réelles ou générées qui doivent toujours marcher. Plusieurs ressemblent à l'entraînement : pas une évaluation."""
+    with open(FICHIER_PHRASES, encoding="utf-8", newline="") as f:
+        lignes = list(csv.DictReader(f))
+    assert {x["origine"] for x in lignes} == {"réelle", "générée"}
+    rates = [(x["texte"], q) for x in lignes
+             if ((q := comprendre(x["texte"])).sujet, q.culture) != (x["sujet"], x["culture"] or None)]
+    assert not rates
+
+
+def test_la_question_reelle_recoit_un_conseil(series):
+    r = demander(series, "guliya shnu nqdr nzr3 had leam?", "DARIJA")
+    assert r["recommandation"]["culture"] in CULTURES and r["suggestions"] == []
+
+
+@pytest.mark.parametrize("question", ["Bonjour", "zzz kkk www", "Quel est le prix du blé ?"])
+def test_sans_reponse_on_propose_des_questions(series, question):
+    r = demander(series, question)
+    assert 3 <= len(r["suggestions"]) <= 4 and r["recommandation"] is None
+    for s in r["suggestions"]:
+        suite = demander(series, s)
+        assert suite["suggestions"] == [], s
+
+
+def test_les_suggestions_gardent_la_culture_citee(series):
+    assert all("Blé tendre" in s for s in demander(series, "Quel est le prix du blé ?")["suggestions"])
+    # Pas de bouton sur une culture pour laquelle on n'a pas de donnée fiable.
+    assert not any("Lentilles" in s for s in demander(series, "Quel est le prix des lentilles ?")["suggestions"])
+
+
+@pytest.mark.parametrize("langue", list(Langue))
+def test_sama_comprend_ses_propres_suggestions(langue):
+    r = Redacteur(langue)
+    rates = []
+    for sujet in ("choix", "date", "eau", "risque", "pluie", "historique"):
+        textes = [(r.t["q_" + sujet], None)]
+        if "qc_" + sujet in r.t:
+            textes += [(r.dire("qc_" + sujet, culture=r.nom(c)), c) for c in CULTURES]
+        for t, c in textes:
+            q = comprendre(t)
+            # Une question en lettres latines doit rester dans la même langue (ou celle du compte en cas de doute).
+            if (q.sujet, q.culture) != (sujet, c) or detecter(t) not in (None, langue.value):
+                rates.append((t, q.sujet, q.culture, detecter(t)))
+    assert not rates
+
+
+def test_l_historique_vient_des_donnees(series):
+    debut = (date(2015, 10, 1) - DEBUT).days
+    mm = round(sum(series["pluie"][debut:debut + (date(2016, 6, 1) - date(2015, 10, 1)).days]))
+    r = demander(series, "Combien de pluie en 2015-2016 ?")
+    assert f"Saison 2015-2016 : {mm} mm" in r["reponse"] and "2014-2015" not in r["reponse"]
+    assert "NASA" in r["reponse"] and r["recommandation"] is None
+    # Une année seule touche deux saisons : on donne les deux.
+    deux = demander(series, "Combien de pluie en 2015 ?")["reponse"]
+    assert "2014-2015" in deux and "2015-2016" in deux
+    assert "Saison 2024-2025" in demander(series, "Comment était la pluie l'année dernière ?")["reponse"]
+
+
+def test_l_historique_donne_les_extremes_et_le_dit_quand_il_ne_sait_pas(series):
+    r = demander(series, "Quelles sont les saisons les plus sèches depuis 1984 ?")["reponse"]
+    assert "1984-1985" in demander(series, "Combien de pluie en 1984-1985 ?")["reponse"]
+    assert "Les saisons les plus sèches" in r and r.count(" mm)") == 6
+    assert "pas de données complètes pour 1970" in demander(series, "Combien de pluie en 1970 ?")["reponse"]
+
+
+def test_une_saison_finie_compte_des_juin(series):
+    assert "Saison 2025-2026" in demander(series, "Combien de pluie en 2025-2026 ?", jusqu_au=date(2026, 7, 15))["reponse"]
+    assert "Saison 2025-2026" not in demander(series, "Combien de pluie en 2025-2026 ?", jusqu_au=date(2026, 3, 1))["reponse"]
 
 
 def test_sans_donnees_climatiques():

@@ -90,6 +90,15 @@ class Parcelle:
             return None
         return float(self.pluie_cours.sum()), float(self.pluie[:, :self.ecoules].sum(axis=1).mean())
 
+    def pluies_passees(self) -> dict[int, float]:
+        """{année de début: mm du 1er octobre au 31 mai}, saisons finies et sans jour manquant seulement."""
+        def duree(a):
+            return (date(a + 1, 6, 1) - date(a, 10, 1)).days
+        res = {int(a): float(p[:duree(int(a))].sum()) for a, p in zip(self.annees, self.pluie)}
+        if self.suivi_possible and self.ecoules >= duree(self.annee):  # entre juin et septembre, la saison est déjà finie
+            res[self.annee] = float(self.pluie_cours[:duree(self.annee)].sum())
+        return res
+
     def avant_semis(self, c: Culture) -> Avis:
         rangs = np.array([c.rang_semis(int(a)) for a in self.annees])
         manque = np.zeros(self.pluie.shape)

@@ -1,0 +1,20 @@
+texte,sujet,culture,origine
+"guliya shnu nqdr nzr3 had leam?",choix,,réelle
+"وقتاش نزرع القمح؟",date,softwheat,réelle
+"wqtach nzr3 lgmh",date,softwheat,générée
+"ch7al dyal lma khas lbtata",eau,potato,générée
+"kifach nzra3 matisha",hors_sujet,tomato,générée
+"est ce que 2023 etait une annee seche",historique,,générée
+"wach n9der nzra3 ch3ir had l3am",choix,barley,générée
+"chno lkhatar 3la lful",risque,fava,générée
+"wach ghadi tti7 chta ghda",pluie,,générée
+"kidayr l3am li fat f chta",historique,,générée
+"شحال ديال الما خاص البطاطا؟",eau,potato,générée
+"ما هي المخاطر على القمح الصلب؟",risque,durumwheat,générée
+"koi planter cette annee",choix,,générée
+"kan semer l'orge",date,barley,générée
+"How much water do tomatoes need?",eau,tomato,générée
+"which year was the driest",historique,,générée
+"salam",aide,,générée
+"Bonjour",aide,,générée
+"prix du blé",hors_sujet,softwheat,générée

@@ -483,11 +483,14 @@ reference*.
 | `SSH_HOTES_CONNUS` | **File** | la ligne de l'étape 7, avec `172.16.249.12` à la place de `<PROD_HOTE>` |
 | `SSH_CLE_DEPLOIEMENT` | **File** | la clé privée (voir dessous) |
 
+**Vérifiez la colonne Type avant d'enregistrer.** Avec `File`, GitLab écrit la valeur dans un fichier et donne au pipeline le *chemin* de ce
+fichier : c'est voulu pour les deux variables SSH, mais faux pour `SAMA_API_URL` et `PROD_HOTE` (voir les pannes, étape 13).
+
 Pour copier la clé privée sans l'afficher, **PC** :
 ```powershell
 Get-Content $HOME\.ssh\sama-deploiement -Raw | Set-Clipboard
 ```
-Collez-la dans *Value*, puis videz le presse-papiers : `Set-Clipboard " "`.
+Dans GitLab 18, il n'y a pas de fichier à choisir, même avec le type **File** : collez la clé dans le champ *Value*, puis videz le presse-papiers : `Set-Clipboard " "`.
 
 GitLab ne sait pas masquer une clé de plusieurs lignes : choisissez la visibilité **Visible**. Le pipeline ne l'affiche jamais.
 
@@ -503,6 +506,10 @@ git remote add gitlab http://172.16.249.10/root/sama.git
 git push gitlab plateforme-sama
 ```
 Une fenêtre demande un compte : `root` et votre mot de passe GitLab.
+
+Si le mot de passe est refusé, créez un jeton dans GitLab : **votre photo > Edit profile > Access tokens** (ou *Personal access tokens*), avec une date
+de fin et seulement la case `write_repository`. Refaites le `git push` avec `root` et ce jeton **à la place du mot de passe**. GitLab ne le montre
+qu'une fois ; ne le mettez ni dans le projet ni dans l'adresse du dépôt.
 
 **Ce que vous devez voir** : `* [new branch] plateforme-sama -> plateforme-sama`. Puis, dans GitLab, **Build > Pipelines** :
 
@@ -657,6 +664,9 @@ et du mot de passe : perdus, plus aucune mise à jour n'est possible.
 | Tâche arrêtée avec `Killed`, `exit code 137` ou *Gradle daemon disappeared* | mémoire pleine. Vérifiez `free -h` (swap de 4 Go), redémarrez build-vm et relancez la tâche avec ↻ |
 | `Java heap space` ou `Metaspace` dans `apk` | sur build-vm, montez `-Xmx1280m` à `-Xmx1536m` dans `/home/gitlab-runner/.gradle/gradle.properties` |
 | `Host key verification failed` | `SSH_HOTES_CONNUS` : il faut `172.16.249.12 ssh-ed25519 AAAA…` sur une seule ligne |
+| Tâche `production` : `cp: cannot create regular file 'deploiement@/home/gitlab-runner/builds/.../PROD_HOTE:/opt/sama/arrivees/'` | `PROD_HOTE` est de type **File** : remettez **Variable** (8.1), puis relancez `production` avec ↻ |
+| L'application mobile n'a pas la bonne adresse, alors que `apk` est vert | `SAMA_API_URL` était de type **File** pendant `apk` : remettez **Variable**, puis relancez `apk`, `livraison` et `production`, dans cet ordre |
+| `git push` vers GitLab : mot de passe refusé (*HTTP Basic: Access denied*) | utilisez un jeton d'accès personnel `write_repository` à la place du mot de passe (8.3) |
 | `Permission denied (publickey)` | `SSH_CLE_DEPLOIEMENT` : recollez la clé **privée** entière, type **File** |
 | Plus de SSH vers prod-vm | l'adresse `IP_ADMIN` était fausse. Dans la fenêtre VMware : `sudo ufw allow from 172.16.249.1 to any port 22 proto tcp` |
 | Inscription refusée, code 403 | ouvrez exactement `https://172.16.249.12` |

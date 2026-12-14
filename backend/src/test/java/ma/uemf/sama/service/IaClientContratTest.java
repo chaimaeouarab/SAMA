@@ -35,7 +35,8 @@ class IaClientContratTest {
             recu.set(new String(e.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
             byte[] r = """
                     {"reponse":"ok","recommandation":{"culture":"softwheat","dateSemis":"2026-11-15",
-                     "besoinEau":400.1,"risques":null,"confiance":0.6,"saisonSuivante":true}}""".getBytes(StandardCharsets.UTF_8);
+                     "besoinEau":400.1,"risques":null,"confiance":0.6,"saisonSuivante":true},
+                     "suggestions":["Quand semer ?"]}""".getBytes(StandardCharsets.UTF_8);
             e.getResponseHeaders().add("Content-Type", "application/json");
             e.sendResponseHeaders(200, r.length);
             e.getResponseBody().write(r);
@@ -62,6 +63,7 @@ class IaClientContratTest {
                                 Langue.DARIJA, Map.of("donneesJusquAu", LocalDate.of(2026, 12, 8), "climat", climat)));
                         assertThat(p.recommandation().dateSemis()).isEqualTo(LocalDate.of(2026, 11, 15));
                         assertThat(p.recommandation().saisonSuivante()).isTrue();
+                        assertThat(p.suggestions()).containsExactly("Quand semer ?");
                     });
         } finally {
             serveur.stop(0);

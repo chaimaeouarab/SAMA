@@ -64,3 +64,12 @@ Téléchargés par `python -m entrainement.corpus_langue` dans `corpus/`, **hors
 - **Solution figée le 12/12/2026** : `app/langue.joblib` (version 2, lettres latines seulement). En lettres arabes, pas de devinette : langue du compte, ou darija si le compte est en français ou en anglais.
 - `app/langue.joblib` est entraîné sur des corpus CC BY-NC (DODa) et CC BY-SA (OLDI) : usage non commercial, avec citation.
 - Test final sur 120 questions synthétiques (générées par une IA) : 75/75 en lettres latines, probablement optimiste. `rapport/langue_test_final.md`. Un test avec de vraies questions reste à faire.
+
+## Classifieur de sujet
+`app/intention.joblib` prédit le sujet de la question (quoi planter, date, eau, risque, pluie, historique, aide, hors sujet), jamais la réponse. S'il doute, l'assistant propose des questions en boutons.
+```bash
+python -m entrainement.corpus_langue      # une fois : mêmes corpus que la langue
+python -m entrainement.intention          # entraîne, compare aux mots-clés, écrit le candidat
+```
+- Résultats, origine des phrases et limites : `rapport/intention_validation.md`. **Candidat, pas encore figé ; test final non lancé.**
+- Entraîné en partie sur DODa (CC BY-NC) et MASSIVE (CC BY 4.0) : usage non commercial, avec citation.

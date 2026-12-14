@@ -10,10 +10,18 @@ import 'session.dart';
 
 /// Une question, puis sa réponse ou la panne qui l'a empêchée.
 class Echange {
-  const Echange(this.question, {this.reponse, this.panne});
+  const Echange(
+    this.question, {
+    this.reponse,
+    this.panne,
+    this.suggestions = const [],
+  });
   final String question;
   final MessageVue? reponse;
   final Panne? panne;
+
+  /// Questions proposées en boutons quand SAMA n'a pas compris ou ne sait pas répondre.
+  final List<String> suggestions;
 
   bool get enCours => reponse == null && panne == null;
 }
@@ -62,7 +70,7 @@ class ConversationNotifier extends Notifier<Conversation> {
         id: r.conversation,
         echanges: [
           ...avant,
-          Echange(q, reponse: r.reponse),
+          Echange(q, reponse: r.reponse, suggestions: r.suggestions),
         ],
       );
       ref

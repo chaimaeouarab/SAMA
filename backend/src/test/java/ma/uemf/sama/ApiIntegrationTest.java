@@ -66,7 +66,7 @@ class ApiIntegrationTest {
         when(ia.predire(any())).thenAnswer(inv -> {
             IaClient.DemandePrediction d = inv.getArgument(0);
             return new IaClient.Prediction("Réponse en " + d.langue() + " : semez du blé avant le 15 novembre.",
-                    new IaClient.RecommandationIa("softwheat", LocalDate.of(2026, 11, 15), 450.0, "Sécheresse en mars", 0.8, true));
+                    new IaClient.RecommandationIa("softwheat", LocalDate.of(2026, 11, 15), 450.0, "Sécheresse en mars", 0.8, true), null);
         });
         when(ia.synthese(anyString(), any())).thenReturn(new IaClient.Audio(new byte[]{1, 2, 3}, "audio/mpeg"));
     }
@@ -194,6 +194,23 @@ class ApiIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{\"texte\":\"ok ?\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.reponse.texte").value(org.hamcrest.Matchers.startsWith("Réponse en DARIJA")));
+    }
+
+    @Test
+    void lesSuggestionsArriventAvecLaReponseMaisPasDansLHistorique() throws Exception {
+        String jeton = inscrire();
+        creerParcelle(jeton);
+        org.mockito.Mockito.doReturn(new IaClient.Prediction("Je n'ai pas compris.", null, List.of("Quand semer ?", "Quoi planter ?")))
+                .when(ia).predire(any());
+        mvc.perform(post("/api/v1/questions").header("Authorization", "Bearer " + jeton)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"texte\":\"euh\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.suggestions[0]").value("Quand semer ?"))
+                .andExpect(jsonPath("$.suggestions.length()").value(2))
+                .andExpect(jsonPath("$.reponse.recommandation").doesNotExist());
+        String h = mvc.perform(get("/api/v1/historique").header("Authorization", "Bearer " + jeton))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        org.assertj.core.api.Assertions.assertThat(h).contains("pas compris").doesNotContain("Quand semer ?");
     }
 
     @Test

@@ -8,6 +8,8 @@ export interface Echange {
   question: string;
   reponse?: Message;
   panne?: Panne;
+  /** Questions proposées en boutons quand SAMA n’a pas compris ou ne sait pas répondre. */
+  suggestions?: string[];
 }
 
 interface Etat {
@@ -51,9 +53,12 @@ export class Conversation {
     // « Nouvelle conversation » ou un autre compte pendant l'attente : la réponse est ignorée.
     const abandonne = () => this.etat() !== attendu;
     try {
-      const { conversationId, reponse } = await this.api.demander(question, id);
+      const { conversationId, reponse, suggestions } = await this.api.demander(question, id);
       if (abandonne()) return null;
-      this.etat.set({ id: conversationId, echanges: [...avant, { question, reponse }] });
+      this.etat.set({
+        id: conversationId,
+        echanges: [...avant, { question, reponse, suggestions }],
+      });
       return reponse;
     } catch (e) {
       if (abandonne()) return null;

@@ -5,8 +5,10 @@ from pathlib import Path
 
 from app.contrat import DemandePrediction, Langue
 from app.donnees import _json, cultures
+from app.historique import annees_citees, extremes, saisons_demandees
+from app.intention import REPONDUS
 from app.parcelle import Avis, DonneesInsuffisantes, Parcelle
-from app.question import comprendre
+from app.question import Question, comprendre
 
 TEXTES = json.loads((Path(__file__).parent / "textes.json").read_text(encoding="utf-8"))
 CLE_NOM = {Langue.DARIJA: "dar", Langue.ARABE: "ar", Langue.FRANCAIS: "fr", Langue.ANGLAIS: "en"}
@@ -14,6 +16,9 @@ CATALOGUE = {c["id"]: c for c in _json("crops.json")}
 CULTURES = {c.code: c for c in cultures()}
 # En dessous d'une saison sur deux, on ne conseille pas la culture : on le dit. Seuil produit, confirmé le 11/12/2026.
 SEUIL_CONSEIL = 0.5
+# En dessous de 5 % d'écart, dire « plus » ou « moins » que la normale n'apprend rien.
+ECART_PROCHE = 5
+SUGGESTIONS = ("choix", "date", "eau", "risque")
 
 
 def _dizaine(x):
@@ -60,6 +65,38 @@ class Redacteur:
         s = p.pluie_saison()
         return [] if s is None else [self.dire("saison", mm=round(s[0]), normale=round(s[1]), date=self.date(p.jusqu_au))]
 
+    def nom_saison(self, a: int):
+        return self.dire("nom_saison", a=a, b=a + 1)
+
+    def historique(self, p: Parcelle, question: str):
+        """Pluie des saisons demandées comparée à la normale ; sinon les plus sèches et les plus humides."""
+        pluies = p.pluies_passees()
+        normale = sum(pluies.values()) / len(pluies)
+        demandees = saisons_demandees(question, max(pluies))
+        phrases = [self.dire("hist_normale", normale=round(normale))]
+        for a in demandees:
+            if a in pluies:
+                x = round(100 * (pluies[a] - normale) / normale) if normale else 0
+                cle = "hist_saison" if abs(x) < ECART_PROCHE else "hist_saison_plus" if x > 0 else "hist_saison_moins"
+                phrases.append(self.dire(cle, saison=self.nom_saison(a), mm=round(pluies[a]), x=abs(x)))
+            elif a == p.annee:
+                phrases += self.pluie(p)
+        if len(phrases) == 1:
+            if demandees:
+                phrases.append(self.dire("hist_inconnue", annee=annees_citees(question)))
+            for cle, annees in zip(("hist_seches", "hist_humides"), extremes(pluies)):
+                liste = self.t["separateur"].join(
+                    self.dire("saison_mm", saison=self.nom_saison(a), mm=round(pluies[a])) for a in annees)
+                phrases.append(self.dire(cle, debut=min(pluies), liste=liste))
+        return [*phrases, self.t["hist_source"]]
+
+    def suggestions(self, q: Question) -> list[str]:
+        """3 ou 4 questions auxquelles on sait répondre ; en cas de doute, les sujets les plus probables d'abord."""
+        sujets = [s for s in q.proches if s in REPONDUS][:4] if q.sujet is None else []
+        culture = q.culture if q.culture in CULTURES else None
+        return [self.dire("qc_" + s, culture=self.nom(culture)) if culture and s in SUGGESTIONS else self.t["q_" + s]
+                for s in sujets or SUGGESTIONS]
+
 
 def _semis_en_cours(activites, p: Parcelle) -> list[Avis]:
     """Cultures semées cette saison et pas encore récoltées, la plus récente d'abord."""
@@ -95,15 +132,16 @@ def repondre(demande: DemandePrediction) -> dict:
     r = Redacteur(demande.langue)
     ctx = demande.contexte
 
-    def sans_conseil(texte):
-        return {"reponse": texte, "recommandation": None}
+    def sans_conseil(texte, suggestions=()):
+        return {"reponse": texte, "recommandation": None, "suggestions": list(suggestions)}
 
     q = comprendre(demande.question, ctx.historique)
-    if q.sujet is None:
-        return sans_conseil(r.t["pas_compris"])
-    if q.culture and not CATALOGUE[q.culture]["annual"]:
+    if q.sujet in (None, "aide", "hors_sujet"):
+        return sans_conseil(r.t[q.sujet or "pas_compris"], r.suggestions(q))
+    culture = None if q.sujet in ("pluie", "historique") else q.culture  # la culture citée ne change pas la pluie
+    if culture and not CATALOGUE[culture]["annual"]:
         return sans_conseil(r.dire("arbre", culture=r.nom(q.culture)))
-    if q.culture and q.culture not in CULTURES:
+    if culture and culture not in CULTURES:
         return sans_conseil(r.dire("sans_parametre", culture=r.nom(q.culture)))
     try:
         p = Parcelle(ctx)
@@ -111,6 +149,8 @@ def repondre(demande: DemandePrediction) -> dict:
         return sans_conseil(r.t["donnees_insuffisantes"])
     if q.sujet == "pluie":
         return sans_conseil(" ".join([r.t["pas_de_meteo"], *r.pluie(p)]))
+    if q.sujet == "historique":
+        return sans_conseil(" ".join(r.historique(p, demande.question)))
 
     a = None
     if q.culture or q.sujet != "choix":  # « quoi planter ? » ne parle pas de la culture déjà en place
@@ -141,4 +181,4 @@ def repondre(demande: DemandePrediction) -> dict:
         recommandation = {"culture": a.culture.code, "dateSemis": a.date_semis.isoformat(),
                           "besoinEau": round(a.besoin_mm, 1), "risques": r.risque(a), "confiance": round(a.proba, 2),
                           "saisonSuivante": a.date_passee is not None}
-    return {"reponse": " ".join([*phrases, r.t["note"]]), "recommandation": recommandation}
+    return {"reponse": " ".join([*phrases, r.t["note"]]), "recommandation": recommandation, "suggestions": []}

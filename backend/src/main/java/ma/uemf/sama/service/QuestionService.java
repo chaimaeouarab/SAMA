@@ -105,7 +105,8 @@ public class QuestionService {
         conv.ajouterMessage(reponse);
         messages.save(reponse);
 
-        return new QuestionDto.Reponse(conv.getId(), langue, Vues.message(question), Vues.message(reponse));
+        return new QuestionDto.Reponse(conv.getId(), langue, Vues.message(question), Vues.message(reponse),
+                p.suggestions());
     }
 
     /**

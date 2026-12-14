@@ -7,6 +7,7 @@ import ma.uemf.sama.domain.Langue;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 
 public final class QuestionDto {
 
@@ -27,7 +28,11 @@ public final class QuestionDto {
                              String audioUrl, Instant date, RecommandationVue recommandation) {
     }
 
-    /** Réponse complète : la question (transcrite si vocale) et la réponse de l'IA. */
-    public record Reponse(Long conversationId, Langue langue, MessageVue question, MessageVue reponse) {
+    /**
+     * Réponse complète : la question (transcrite si vocale) et la réponse de l'IA.
+     * suggestions : questions à proposer en boutons, jamais enregistrées (absentes de l'historique).
+     */
+    public record Reponse(Long conversationId, Langue langue, MessageVue question, MessageVue reponse,
+                          List<String> suggestions) {
     }
 }

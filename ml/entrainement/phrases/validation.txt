@@ -1,0 +1,298 @@
+# Phrases de validation du classifieur de sujet. GÉNÉRÉES PAR UNE IA (Claude), pas par des agriculteurs.
+# Écrites avant tout résultat, avec d'autres tournures que entrainement.txt. Même auteur : score probablement optimiste.
+
+== choix DARIJA latin
+3ndi hektar khawi, bach n3emro
+lard dyali nachfa, ach mn ghella t9der tnje7 fiha
+wakha ndir lbtata had l3am?
+tswa nzid jelbana f lfeddan?
+ach ghadi tzr3 ila knti f blasti
+sma, khtari liya ma7soul
+
+== date DARIJA latin
+9bel wla mn b3d chta khas lgm7 yt7et f lard
+lch3ir, ina nhar nbda fih
+wach t3ttlt 3la lfoul
+nouvember mzyan l zra3 dyal lgmh wla bkri 3lih
+mn imta l imta ymken nzr3o btata
+semana jaya nzra3 lgamh wla nsbr
+
+== eau DARIJA latin
+matisha kat3tech bzaf?
+lbir dyali sghir, ikfi dellah?
+ch7al mn saki f chher l had lbsla
+bla robinet wach yjiw lgmh ghir b chta
+kmiyt lma li n3tiha l dra
+goutte a goutte ch7al nkheliha tkhdem l matisha
+
+== risque DARIJA latin
+ila ma ta7tch chta wach ndii3 f lgm7
+wach ghadi nkhsser flousi f btata
+ach ghadi idor bya ila zr3t lfoul
+had l3am katban lik l9hta?
+ch3ir dyali bghit nt2kked 3lih men l9e7t
+chno li y9der ykhrb lia ssaba
+
+== pluie DARIJA latin
+sma mghyma, ghatsob?
+fin hiya had chta hh
+chwia d chta ghda inchallah?
+bch7al wslna f chta mn bdaya d lmossim
+ghadi ykon brd w chta had lyamat?
+wach chta d had l3am n9sa 3la l3adi
+
+== historique DARIJA latin
+3tini l3am lli kan qlil fih lma mn sma
+f t-tmaninat kant chta ktar mn daba?
+bghit n3ref 2007 kif dazt
+wach l3am lli 9bel hada kan mzyan f chta
+a9wa 3am tahet fih chta
+3chr snin lkhra, chhal f kol wa7ed d chta
+
+== aide DARIJA latin
+sma wach katsm3ni
+bsslama
+ach men faida f had lbernamaj
+awal merra ndkhol hna, mnin nbda
+tbarkllah 3lik
+hi khoya
+
+== hors_sujet DARIJA latin
+lgazoil ghla 3lina
+kifach n9ti3 zitoun
+tracteur dyali khsser
+chmen nou3 dyal zri3a certifie nchri
+lgm7 3ndi sfar f lwre9
+bghit nkri lard dyali
+
+== choix DARIJA arabe
+عندي هكتار خاوي، باش نعمرو
+الارض ديالي ناشفة، اشمن غلة تقدر تنجح فيها
+واخا ندير البطاطا هاد العام؟
+اش غادي تزرع الا كنتي ف بلاصتي
+نزيد الجلبانة ف الفدان ولا نخليها
+
+== date DARIJA arabe
+قبل ولا من بعد الشتا خاص القمح يتحط ف الارض
+الشعير، اينا نهار نبدا فيه
+واش تعطلت على الفول
+نونبر مزيان ل القمح ولا بكري عليه
+السيمانة الجاية نزرع ولا نصبر
+
+== eau DARIJA arabe
+الماطيشة كتعطش بزاف؟
+البير ديالي صغير، يكفي الدلاح؟
+بلا روبيني واش يجي القمح غير بالشتا
+كمية الما اللي نعطيها ل الذرة
+السقي بالكوت اكوت شحال نخليه خدام ل البصلة
+
+== risque DARIJA arabe
+الا ما طاحتش الشتا واش نضيع ف القمح
+واش غادي نخسر فلوسي ف البطاطا
+هاد العام كتبان ليك القحطة؟
+شنو اللي يقدر يخرب ليا الصابة
+اش غادي يطرا ليا الا زرعت الفول
+
+== pluie DARIJA arabe
+السما مغيمة، غاتصب؟
+فين هي هاد الشتا
+شوية ديال الشتا غدا ان شاء الله؟
+بشحال وصلنا ف الشتا من بداية الموسم
+واش الشتا ديال هاد العام ناقصة على العادي
+
+== historique DARIJA arabe
+عطيني العام اللي كان قليل فيه الما من السما
+ف التمانينات كانت الشتا كثر من دابا؟
+بغيت نعرف 2007 كيف دازت
+واش العام اللي قبل هادا كان مزيان ف الشتا
+عشر سنين الاخرة شحال ف كل وحدة ديال الشتا
+
+== aide DARIJA arabe
+سما واش كتسمعني
+بسلامة
+اول مرة ندخل هنا، منين نبدا
+تبارك الله عليك
+اش من فايدة ف هاد البرنامج
+
+== hors_sujet DARIJA arabe
+الكازوال غلا علينا
+كيفاش نقطع الزيتون
+التراكتور ديالي خسر
+القمح عندي صفر ف الورق
+بغيت نكري الارض ديالي
+
+== choix ARABE arabe
+عندي هكتار فارغ فبم املؤه
+تربتي جافة، اي المزروعات تنجح فيها
+لو كنت مكاني ماذا كنت ستزرع
+هل تستحق البطاطس التجربة هذه السنة
+رشح لي نباتا مربحا لقطعتي
+
+== date ARABE arabe
+هل تاخرت عن زراعة الفول
+الشعير، في اي يوم ابدا
+هل نونبر مبكر جدا لوضع بذور القمح
+ابذر القمح قبل نزول المطر ام بعده
+من اي شهر الى اي شهر تصح زراعة البطاطس
+
+== eau ARABE arabe
+هل الطماطم شديدة العطش
+بئري صغيرة فهل تكفي البطيخ الاحمر
+هل ينمو القمح بعلا دون ري
+كم ساعة اشغل التنقيط للبصل
+الاستهلاك المائي للذرة
+
+== risque ARABE arabe
+ان لم ينزل المطر هل اخسر القمح
+هل ساضيع مالي في البطاطس
+ما الذي قد يفسد محصولي
+هل تتوقع سنة قحط
+ما احتمال فشل الفول
+
+== pluie ARABE arabe
+السماء غائمة فهل تمطر
+اين المطر هذه الايام
+كم بلغت التساقطات منذ بداية الموسم
+هل سيكون الاسبوع باردا وممطرا
+هل امطار هذا الموسم اقل من المعدل
+
+== historique ARABE arabe
+هل كانت الثمانينات اكثر مطرا من الان
+اريد معرفة كيف مرت سنة 2007
+السنة التي قبل هذه هل كانت جيدة المطر
+ما اقل كمية مطر سجلت في موسم
+كم هطل في كل سنة من السنوات العشر الاخيرة
+
+== aide ARABE arabe
+هل تسمعني
+الى اللقاء
+هذه اول مرة ادخل هنا، من اين ابدا
+ما فائدة هذا البرنامج
+احسنت
+
+== hors_sujet ARABE arabe
+ارتفع ثمن الوقود كثيرا
+كيف اقلم شجر الزيتون
+تعطل جراري
+اوراق القمح عندي صفراء
+اريد ان اؤجر ارضي
+
+== choix FRANCAIS latin
+j'ai un hectare vide, je le remplis avec quoi
+ma terre est sèche, qu'est-ce qui réussirait dessus
+à ma place tu mettrais quoi
+les patates ça vaut le coup cette année ?
+une idée de semence rentable pour mon terrain
+fèves, bonne idée chez moi ?
+
+== date FRANCAIS latin
+je suis en retard pour les fèves ?
+l'orge, je commence quel jour
+novembre c'est trop tôt pour mettre le blé en terre ?
+blé avant ou après les premières pluies
+de quel mois à quel mois on peut mettre des pommes de terre
+les semailles c'est pour bientôt ?
+
+== eau FRANCAIS latin
+la tomate a souvent soif ?
+mon puits est petit, ça ira pour des pastèques ?
+le blé peut pousser en bour, juste avec la pluie ?
+goutte à goutte oignon combien d'heures
+consommation du maïs en m3
+je dois ouvrir le robinet tous les combien pour mes tomates
+
+== risque FRANCAIS latin
+si la pluie ne vient pas je perds mon blé ?
+je vais perdre mon argent avec les patates ?
+qu'est-ce qui pourrait abîmer ma récolte
+tu crois que ce sera une année de sécheresse
+les fèves, c'est sûr ou pas
+probabilité que l'orge échoue
+
+== pluie FRANCAIS latin
+le ciel est couvert, ça va tomber ?
+elle est où la pluie
+on en est à combien de millimètres depuis la rentrée
+il va faire froid et humide ces jours-ci ?
+la pluie de cette année est en dessous de la moyenne ?
+de l'orage demain ?
+
+== historique FRANCAIS latin
+dans les années 80 il pleuvait plus que maintenant ?
+raconte moi comment s'est passé 2007
+l'année d'avant elle était bonne en pluie ?
+le plus faible cumul jamais enregistré ici
+les dix derniers hivers, combien de mm chacun
+quand est-ce qu'on a eu la dernière grosse sécheresse
+
+== aide FRANCAIS latin
+tu m'entends ?
+au revoir
+c'est la première fois que je viens, je commence par où
+à quoi sert ce programme
+bravo
+allo
+
+== hors_sujet FRANCAIS latin
+le gasoil est trop cher
+comment tailler un olivier
+mon tracteur est en panne
+les feuilles de mon blé sont jaunes
+je veux louer mon terrain
+quelle variété de semence certifiée acheter
+
+== choix ANGLAIS latin
+i have one empty hectare, fill it with what
+my soil is dry, what would succeed on it
+if you were me what would you put in the ground
+are potatoes worth trying this year
+name a profitable seed for my plot
+
+== date ANGLAIS latin
+am i late for fava beans
+barley, what day do i start
+is november too soon to put wheat in the ground
+wheat before or after the first rains
+from which month to which month can potatoes go in
+
+== eau ANGLAIS latin
+are tomatoes thirsty plants
+my well is small, will it do for watermelon
+can wheat grow rainfed only
+how many hours of drip for onions
+corn consumption in cubic meters
+
+== risque ANGLAIS latin
+if the rain doesn't come do i lose my wheat
+will i lose money on potatoes
+what might ruin my harvest
+do you think it will be a drought year
+how likely is barley to fail
+
+== pluie ANGLAIS latin
+sky is cloudy, will it pour
+where is the rain these days
+how many millimeters are we at since the start of the season
+cold and wet this week?
+is this year's rain below average
+
+== historique ANGLAIS latin
+did it rain more in the 80s than now
+tell me how 2007 went
+the year before this one, was it good for rain
+lowest total ever recorded here
+the last ten winters, how many mm each
+
+== aide ANGLAIS latin
+can you hear me
+goodbye
+first time here, where do i start
+what is this program for
+well done
+
+== hors_sujet ANGLAIS latin
+diesel is too expensive
+how to prune an olive tree
+my tractor broke down
+my wheat leaves are turning yellow
+i want to rent out my land

@@ -156,6 +156,21 @@ describe('Assistant', () => {
     });
   });
 
+  it('pas compris : des questions en boutons, sous la dernière réponse seulement', async () => {
+    await demander('euh');
+    await repondre({
+      ...reponse(2, { audioUrl: null }),
+      suggestions: ['Que planter cette année ?', 'Quand semer ?'],
+    });
+    expect(page.querySelectorAll('.suggestion').length).toBe(2);
+    await cliquer('.suggestion');
+    expect(await repondre(reponse(4, { audioUrl: null }))).toEqual({
+      texte: 'Que planter cette année ?',
+      conversationId: 7,
+    });
+    expect(page.querySelectorAll('.suggestion').length).toBe(0);
+  });
+
   it('Entrée envoie et vide le champ ; pendant l’attente, le texte écrit reste', async () => {
     const champ = page.querySelector<HTMLTextAreaElement>('#question')!;
     const entree = () =>

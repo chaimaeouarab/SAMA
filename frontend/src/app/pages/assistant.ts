@@ -1,7 +1,8 @@
 import { Component, ElementRef, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { Message } from '../coeur/api';
 import { Conversation } from '../coeur/conversation';
-import { Langues } from '../coeur/langues';
+import { LANGUES, Langues } from '../coeur/langues';
 import { Lecteur } from '../coeur/lecteur';
 import { textePanne } from '../coeur/pannes';
 import { Session } from '../coeur/session';
@@ -37,6 +38,14 @@ import { Reponse } from './reponse';
           <p class="question" dir="auto">{{ e.question }}</p>
           @if (e.reponse; as r) {
             <app-reponse [message]="r" />
+            <!-- Sous la dernière réponse seulement : plus haut, ces questions n’ont plus de sens. -->
+            @if ($last) {
+              @for (s of e.suggestions; track s) {
+                <button type="button" class="bouton clair exemple suggestion" (click)="envoyer(s)">
+                  <span aria-hidden="true">💬</span> <bdi [lang]="langueDe(r)">{{ s }}</bdi>
+                </button>
+              }
+            }
           } @else if (e.panne) {
             <app-avis [alerte]="true">{{ i18n.t(textePanne(e.panne)) }}</app-avis>
             <button id="reessayer" type="button" class="bouton clair" (click)="envoyer(e.question)">
@@ -148,6 +157,11 @@ export class Assistant {
     return l !== null && l.etat !== 'panne';
   });
   private quittee = false;
+
+  /** Les suggestions suivent la langue de la réponse, pas celle du site. */
+  protected langueDe(m: Message): string {
+    return (LANGUES.find((l) => l.api === m.langue) ?? this.i18n.langue()).html;
+  }
 
   ngOnDestroy(): void {
     // Le bouton « Arrêter » est sur cette page : la voix ne continue pas ailleurs.

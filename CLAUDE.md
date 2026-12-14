@@ -28,7 +28,7 @@ Ce fichier remplace l'ancien brief (application hors ligne, sans compte, « pas 
 | `backend/` | API REST, comptes, données NASA | Spring Boot 3.3, Java 17+, PostgreSQL | Tests verts (NASA et IA simulées) ; essayé avec la vraie NASA et la vraie IA sur une base temporaire, jamais avec PostgreSQL |
 | `ml/` | Modèle, reconnaissance et synthèse vocales | Python, FastAPI, scikit-learn | `/predire`, `/detecter-langue` et `/synthese` fonctionnent ; `/transcrire` attend le choix d'un modèle (501) |
 | `frontend/` | Interface web | Angular 22 | Même parcours que le mobile : compte, position, tableau de bord, assistant écrit et vocal en réponse, activités, historique. Essayé dans Chrome avec le vrai backend (base temporaire), la vraie NASA et la vraie IA |
-| `.gitlab-ci.yml`, `deploiement/` | Pipeline et déploiement | GitLab CE + Runner, Nginx, systemd | Fichiers écrits, jamais lancés sur de vraies VM. Mode d'emploi : `docs/DEPLOIEMENT.md` |
+| `.gitlab-ci.yml`, `deploiement/` | Pipeline et déploiement | GitLab CE + Runner, Nginx, systemd | Installé sur les 3 VM, premier pipeline vert, SAMA en ligne sur le réseau local des VM. Mode d'emploi : `docs/DEPLOIEMENT.md` |
 
 ```
 Flutter / Angular ──HTTPS/JSON──> Nginx ──> API Spring Boot :8080 ──HTTP──> Service IA :8000
@@ -75,11 +75,12 @@ L'assistant, la connexion et le premier chargement NASA demandent Internet. Sans
 |---|---|---|
 | `POST /transcrire` | multipart `audio` | `{texte, langue}` |
 | `POST /detecter-langue` | `{texte}` | `{langue}` ; `null` si doute ou lettres arabes : le backend prend la langue du compte (darija si le compte est en français ou en anglais) |
-| `POST /predire` | `{question, langue, contexte}` | `{reponse, recommandation}` |
+| `POST /predire` | `{question, langue, contexte}` | `{reponse, recommandation, suggestions}` |
 | `POST /synthese` | `{texte, langue}` | `audio/mpeg` ou `audio/wav` |
 
 - `langue` : `DARIJA`, `ARABE`, `FRANCAIS`, `ANGLAIS`.
 - `recommandation` : `{culture, dateSemis, besoinEau (mm/saison), risques, confiance (0 à 1), saisonSuivante}`. `saisonSuivante` est vrai quand la date habituelle de semis de la saison est passée : la réponse doit alors l'expliquer avant de parler de la saison suivante.
+- `suggestions` : 3 ou 4 questions à proposer en boutons quand le modèle doute ou ne sait pas répondre, sinon liste vide. Transmises par le backend, jamais enregistrées.
 - `culture` : un code de `backend/src/main/resources/cultures.json`.
 
 **Honnêteté du modèle :**
@@ -129,7 +130,7 @@ Les utilisateurs sont peu habitués au numérique : peu de mots, gros boutons, u
 2. **Service IA** (`ml/`) : plan validé d'abord, puis modèle, évaluation, les 4 endpoints. *Fait, sauf `/transcrire`.*
 3. **Mobile** : inscription/connexion, GPS, assistant, tableau de bord, historique, branchés sur l'API. *Fait ; reste l'essai sur un téléphone.*
 4. **Web Angular** (`frontend/`). *Fait ; voix à écouter, relecture des langues à faire.*
-5. **CI/CD et déploiement** sur les 3 VM. *Fichiers écrits ; reste à créer les VM et à essayer.*
+5. **CI/CD et déploiement** sur les 3 VM. *Fait sur les 3 VM (réseau local seulement).*
 6. **Finition** : tests de bout en bout, accessibilité, relecture des langues, rapport et démonstration.
 
 ### Les 3 VM

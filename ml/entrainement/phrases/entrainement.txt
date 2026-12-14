@@ -1,0 +1,490 @@
+# Phrases d'entraînement du classifieur de sujet. GÉNÉRÉES PAR UNE IA (Claude), pas par des agriculteurs.
+# {a|b|} = une variante au choix (vide possible), C = un nom de culture. Darija et arabe : à relire par un locuteur natif.
+
+== choix DARIJA latin
+{guliya|goliya|9oli|gol lia|} {chno|shnu|achno|ach|chnou|shno} {n9der|nqdr|ymken lia|n9dr|} {nzra3|nzr3|nzre3|nzer3} {had l3am|had leam|had l am|f had lmossim|daba|}
+{bghit|bghina|baghi} {nzra3|nzr3|nzer3} {chi haja|chi 7aja|f l2ard dyali|had l3am} {chno|achmn|shnu} {a7san|ahsan|mzyan|lmzyan}
+{wach|wash|wax} {n9der|nqder|ymken lia|nqdr} {nzra3|nzr3|ndir} C {had l3am|hna|f had lblassa|}
+{wach|wash} C {mzyan|mzyana|khdam|tajouz} {l|3la|f} {lard dyali|had l2ard|lmnti9a dyalna}
+{chno|ach|achmen haja} {katnse7ni|tnsa7ni|katnss7ni} {nzra3|ndir|nghres} {f lard dyali|had l3am|}
+{achmn|ina|achman} {zra3a|zri3a|felaha|ghella} {mzyana|a7san|ahsn} {l had lard|had l3am|f had lblad|}
+{nzra3|nzr3|ndir} C {wla|ola|aw} C {had l3am|chno a7san|}
+{chno|shnu|ach} {yesla7|kayslah|yslah|iwati} {l|f} {lard dyali|had lblassa|lfirma}
+{3tini|gol lia|3afak} {chi fikra|chi nasi7a|ra2yek} {chno|3la ach|ach} {nghres|nzra3|nzr3} {had l3am|}
+{ma3reftch|ma3rftch|mal9itch} {chno|ach|shnu} {nzra3|nzr3|ndir f lard}
+{khtar lia|3awni nkhtar} {zri3a|chno nzra3|chi zra3a} {had l3am|mnasba|}
+{nzra3|nzr3|ndir} C {wla la|ola la|ash ban lik|had l3am}
+{bghit|baghi|brit} {nghres|nzr3|ndir|nzra3} C {wach mzyan|ach ban lik|wach n9der|}
+
+== date DARIJA latin
+{wqtach|wa9tach|waqtash|fo9ach|fuqach|imta|emta|w9tach} {nzra3|nzr3|nzre3|nzer3|n7ret} {C|}
+{wqtach|wa9tach|fo9ach|fugach|imta} {khasni|lazem|khssni|n9der|nqdr} {nzr3|nzra3|nghres|nbda nzra3} {C|had l3am}
+{f ach mn|f ina|fina|f ay} {chher|chhr|wa9t|w9t|shher} {nzra3|kanzr3o|kayzr3o|yt zra3} {C|}
+{lwe9t|lw9t|lwa9t} {dyal|d} {zri3a|zra3a|tazri3t|lghers} {dyal|d|} C
+{chno|shnu|achno} {ahsan|a7san} {wa9t|we9t|w9t} {bach nzra3|bach nzr3|l zri3a dyal} {C|}
+{wach|wash} {daba|lyouma|had chher} {we9t|wa9t|howa lwe9t} {C|zri3a|bach nzra3}
+{wach|wash} {fat|mcha|baqi|mazal} {lwe9t|lwa9t|lhal} {dyal|l|bach nzra3} {C|zri3a}
+{mazal|ba9i|wach mazal} {n9der nzra3|ymken nzr3|lhal l zri3a dyal} {C|daba}
+C {wqtach|fo9ach|imta|wa9tach} {kaytzra3|katzra3|yt zr3|nzr3o|khasso ytzra3}
+{nzra3|nzr3} C {daba|f chher 11|f nouember|f ktober|f octobre} {wla ntsna|ola mazal|wla b3d}
+{ch7al ba9i|ch7al mazal} {l|bach nbdaw|7ta l} {zri3a|lwe9t dyal zra3|nzra3o C}
+{tarikh|lmaw3id|date} {dyal|d} {zri3a|semis|zra3} {dyal|d} C
+
+== eau DARIJA latin
+{ch7al|chhal|sh7al|xhal|ch7l} {dyal|d|mn} {lma|l ma|lmae|lmaa} {khas|khass|khesso|lazem|kay7taj} {C|had lard|}
+{ch7al|chhal|sh7al} {khasni|khssni|lazmni} {ns9i|nsqi|nes9i|nss9i} {C|}
+{wqtach|wa9tach|fo9ach|imta} {ns9i|nsqi|nss9i|ns9iw} {C|lard|}
+{ch7al|chhal} mn {merra|mra|marra} {ns9i|khas ns9i|katssqa} {C|} {f simana|f chher|}
+C {ch7al|chhal|bach7al} {katchreb|kaychreb|khassha|khesso} {dyal lma|mn lma|d lma}
+{wach|wash} {khasni|lazem|daruri|khas} {ns9i|nsqi|lma l|ssqi} {C|had l3am|}
+{wach|wash} {chta|shta|lmtar} {kafya|katkfi|ghatkfi|bohdha katkfi} {l|bach nzra3} C
+{wach|wash} C {kay7taj|khassou|khassha|bghat} {bzaf d lma|lma bzaf|ssqi|lma}
+{lma|l ma|sqi|s9i|ssqi} {dyal|d|l} C {ch7al|chhal|bach7al|}
+{chhal|ch7al} {mn|d} {tonne|mitr|metre cube|litre} {d lma|dyal lma} {khas|n3ti l|l} {C|hectar|lhektar}
+{3ndi bir|3andi chwya d lma|lma 9lil} {wach ykfi|wach ikfi|ch7al khasni} {l|bach ns9i} C
+{wach nzra3|nzr3} C {bour|bla sqi|bla s9i|bla ma} {ch7al khas d lma|wla khas sqi}
+
+== risque DARIJA latin
+{chno|shnu|achno|ach} {howa|huma|hiya|} {lkhatar|lkhatr|lmakhatir|lmachakil|khatar} {3la|dyal|l} {C|had l3am}
+{wach|wash} {kayn|kayen|kaina|ka yn} {chi khatar|khatar|chi mochkil|chi khtar} {3la|f|l} {C|lghella|zra3|had lmossim}
+{wach|wash} C {f khatar|mhadda|ghadi tmout|ghadi ykhsar|ymken dii3}
+{wach|wash} {ghadi ikoun|kayn|ghatkoun|ykoun} {jafaf|ljafaf|njafaf} {had l3am|f had lmossim|}
+{chno|ach} {ymken|i9der|yqder} {yw9e3|iw9a3|ydor} {l|f} C {had l3am|}
+{khayef|khayf|kankhaf} {3la|mn} {C|ljafaf|lghella dyali} {wach kayn khatar|chno ndir|}
+{mn ach|3lach|mnach} {khasni nkhaf|nred lbal|nrd balli|n7di} {f|m3a|3la} {C|had l3am}
+{ch7al|chhal} {dyal lkhatar|nisbat lkhatar|f lmya dyal lkhatar} {f|3la|dyal} C
+{ljafaf|l3atach|qellat lma} {wach khatar|kaydrr|ghadi idrr|ghadi yder} {C|zra3}
+C {fiha|fih} {khatar|chi khatar|risque|bzaf d lkhatar} {wla la|had l3am|}
+{wach|wash} C {madmoun|madmouna|madmona} {had l3am|bla ma|wla fih khatar}
+
+== pluie DARIJA latin
+{wach|wash} {ghadi|gha|ghadya} {tti7|ti7|tih|tsb|tseb} {chta|shta|xta|lchta} {ghda|had simana|had chher|had l3am|lyouma|}
+{wqtach|wa9tach|fo9ach|imta} {ghadi|gha} {tti7|ti7|tih|tsb} {chta|shta|xta}
+{ch7al|chhal} {ta7t|tahet|nzlat|tahat} {d chta|dyal chta|dyal shta|mn chta} {had l3am|7ta l daba|had lmossim}
+{wach|wash} {kayna|kayn|kaina} {chta|shta|xta} {ghda|lyouma|had simana|}
+{kidayr|kif dayr|kifach ghadi ykoun} {ljaw|ljew|lmeteo|lhal} {ghda|had simana|lyouma}
+{lmeteo|meteo|taqs|ljaw} {dyal|d} {ghda|had simana|lyoum|l2ard dyali}
+{ta7t|tahat} {chta|shta} {mzyan|bzaf|chwya} {had l3am|} {wla la|}
+{chta|shta} {t3atlat|ma ta7tch|mabghatch tti7|mchat} {had l3am|} {wach ghadi tji|}
+{wach|wash} {had l3am|had lmossim} {fih chta|kayna fih chta|ktar mn l3ada} {mzyan|bzaf|}
+{bach7al|ch7al} {lmitr|mm} {dyal chta|d chta} {f had l3am|daba|mn ktober}
+
+== historique DARIJA latin
+{ch7al|chhal} {ta7t|tahat|kant} {chta|shta|d chta|dyal chta} {f|3am|f 3am|l3am d} 2015
+{kidayr|kif kan|kifach kan} {l3am|lmossim} {li fat|lli fat|li daz|d 2020}
+{achmen|ina|achmn} {3am|mossim} {kan|fih} {a9al chta|lktar jafaf|nachef bzaf|aktar chta}
+{wach|wash} {3am|l3am d|f} 2016 {kan|kant} {jafaf|nachef|fih chta|mzyan}
+{chta|shta} {dyal|d} {l3am li fat|snin li fato|snin li dazo|2010|3am 1995}
+{gol lia|3tini|wrini} {tarikh|snin|lhistorique} {dyal chta|dyal ljafaf|d chta}
+{snin|l3wam|sanawat} {dyal ljafaf|lli kan fihom ljafaf|nachfin} {mn|men} 1984 {l daba|}
+{l3am li fat|3am nawal|l3am li daz} {wach kan|kan|ch7al} {jafaf|fih chta|d chta ta7t}
+{qaren|9aren|fer9 bin} {had l3am|chta d had l3am} {m3a|o} {l3am li fat|2018|snin li fato}
+{f|3am} 2003 {ch7al mn mm|chta kant kafya|kant chta ktar mn l3adi}
+{kifach|kif} {kano|kant} {lmawasim|snin|chta} {li fato|9bel|qbel|bekri}
+
+== aide DARIJA latin
+{salam|slm|salam 3likom|slam|ssalamu 3alaykum} {khoya|khti|sama|}
+{labas|labas 3lik|kidayr|ki dayra|cv} {hamdullah|khoya|}
+{3awni|3awnni|3awenni|bghit lmosa3ada|sa3dni} {3afak|3afakom|}
+{chno|ach|shnu} {katdir|t9der dir|kat3ref|tqdr tgol lia} {nta|had l application|sama|}
+{kifach|kif} {nkhdem|nsta3mel|khdama|kaykhdem} {b had l app|had l application|had sama|biha}
+{chokran|choukran|shukran|lah yrhm lwalidin} {bzaf|khoya|}
+{chkoun|chkon|shkun} {nta|nti|hada}
+{sbah lkhir|msa lkhir|mrhba|ahlan}
+{3la ach|fach|f ach} {n9der|nqdr} {nsewlek|nsowlk|t3awnni}
+{mafhemtch|ma fhmtch} {kifach nsowel|chno ndir hna|had l app}
+
+== hors_sujet DARIJA latin
+{ch7al|bach7al|chhal} {taman|kayswa|katswa|ssouma d} {C|lkilo d C|traktor|lard} {daba|f souk|}
+{kifach|kifash|ki} {nzra3|nzr3|nghres|ndir} C
+{ina|achmn|chno} {dwa|doua|ssmad|lghobra|engrais} {ndir|n3ti|mzyan} {l|} C
+C {fiha|fih} {mard|doud|l7achrat|nemla} {chno ndir|kifach n9ado|}
+{wqtach|fo9ach|imta} {n7sed|nhsd|nji3|njme3} C
+{fin|mnin} {nbi3|nchri|nl9a} {C|zri3a|traktor|dwa}
+{3tini|bghit} {credit|salaf|da3m|lflous} {bach nzra3|dyal lfela7a|}
+{wach|wash} {lmghrib|rraja|lwydad} {rbe7|l3eb} {lbare7|}
+{kifach|kif} {ntiyeb|nqli|n7ett f tlaja} C
+{lbgra|l7awli|djaj|lbhaym} {mrid|ma bghach yakoul|ch7al kayswa}
+{ch7al|chhal} {kat3ti|ghadi n7sed|dyal lmantouj} C {f lhektar|}
+
+== choix DARIJA arabe
+{قوليا|قول ليا|كوليا|} {شنو|اشنو|اش|شنوا} {نقدر|يمكن ليا|} {نزرع|نزرعو|نغرس} {هاد العام|هاد لعام|ف هاد الموسم|دابا|}
+{بغيت|بغينا|باغي} {نزرع|نزرعو} {شي حاجة|ف الارض ديالي} {شنو|اشمن} {احسن|مزيان|المناسب}
+{واش|وش} {نقدر|يمكن ليا|نقدرو} {نزرع|ندير|نغرس} C {هاد العام|هنا|ف هاد البلاصة|}
+واش C {مزيان|مزيانة|تصلح|كتجي} {ل|ف|على} {الارض ديالي|هاد الارض|المنطقة ديالنا}
+{شنو|اش} {كتنصحني|تنصحني} {نزرع|ندير|نغرس} {ف الارض ديالي|هاد العام|}
+{اشمن|اينا|شمن} {زراعة|زريعة|غلة|فلاحة} {مزيانة|احسن|اللي تنفع} {هاد العام|ل هاد الارض|ف هاد البلاد}
+{نزرع|ندير} C {ولا|او} C {هاد العام|شنو احسن|}
+{شنو|اش} {يصلح|كيصلح|يواتي} {ل|ف} {الارض ديالي|هاد البلاصة|الفيرمة}
+{ما عرفتش|ما لقيتش} {شنو|اش} {نزرع|ندير ف الارض}
+{عطيني|بغيت} {شي فكرة|شي نصيحة|رايك} {شنو|اش} {نزرع|نغرس} {هاد العام|}
+{نزرع|ندير|بغيت نزرع} C {ولا لا|اش بان ليك|واش مزيان}
+
+== date DARIJA arabe
+{وقتاش|فوقاش|امتى|فوقت اش|إمتا} {نزرع|نزرعو|نحرت|نغرس} {C|}
+{وقتاش|فوقاش|امتى} {خاصني|لازم|نقدر} {نزرع|نبدا نزرع|نغرس} {C|هاد العام}
+{ف اشمن|فاشمن|ف اينا} {شهر|وقت} {نزرع|كنزرعو|كيتزرع} {C|}
+{الوقت|الوقيتة|وقت} ديال {الزريعة|الزرع|الغرس} ديال C
+{شنو|اشنو} احسن وقت {باش نزرع|ل الزريعة ديال} {C|}
+واش {دابا|هاد الشهر} {وقت|هو الوقت ديال} {C|الزريعة}
+واش {فات|مشا|مازال|باقي} {الوقت|الحال} {ديال|باش نزرع} {C|}
+C {وقتاش|فوقاش|امتى} {كيتزرع|كتزرع|نزرعوه|خاصو يتزرع}
+نزرع C {دابا|ف نونبر|ف اكتوبر} {ولا نتسنى|ولا مازال|ولا من بعد}
+{شحال باقي|شحال مازال} {ل|حتى ل} {الزريعة|وقت الزرع}
+
+== eau DARIJA arabe
+{شحال|اشحال|بشحال} {ديال|د|من} {الما|لما|الماء} {خاص|خاصو|خاصها|كيحتاج} {C|هاد الارض|}
+شحال {خاصني|لازمني} نسقي {C|}
+{وقتاش|فوقاش|امتى} {نسقي|نسقيو|خاصني نسقي} {C|الارض|}
+{شحال من مرة|شحال من خطرة} {نسقي|خاص نسقي} {C|} {ف السيمانة|ف الشهر|}
+C شحال {كتشرب|كيشرب|خاصها|خاصو} {ديال الما|من الما}
+واش {خاصني|لازم|ضروري} {نسقي|السقي ل} {C|هاد العام}
+واش {الشتا|المطر} {كتكفي|غادي تكفي|كافية} {ل|باش نزرع} C
+واش C {كيحتاج|كتحتاج|خاصها} {بزاف ديال الما|السقي|الما}
+{السقي|الما} {ديال|ل} C {شحال|}
+{عندي بير|عندي شوية ديال الما|الما قليل} {واش يكفي|شحال خاصني} {ل|باش نسقي} C
+شحال من {متر مكعب|لتر|طن} ديال الما {خاص|ل} {C|الهكتار}
+
+== risque DARIJA arabe
+{شنو|اشنو|شنا} {هو|هوما|} {الخطر|المخاطر|المشاكل} {على|ديال|ل} {C|هاد العام}
+واش {كاين|كاينة} {شي خطر|خطر|شي مشكل} {على|ف|ل} {C|الغلة|الزرع|هاد الموسم}
+واش C {ف خطر|مهددة|غادي تموت|غادي يخسر|يمكن تضيع}
+واش {غادي يكون|كاين} {الجفاف|جفاف} {هاد العام|ف هاد الموسم|}
+{شنو|اش} {يمكن|يقدر} {يوقع|يطرا} ل C {هاد العام|}
+{خايف|كنخاف} {على|من} {C|الجفاف|الغلة ديالي} {واش كاين خطر|}
+{منين|من اش|علاش} {خاصني نخاف|نرد البال} {ف|مع|على} {C|هاد العام}
+شحال {ديال الخطر|نسبة الخطر} {ف|على} C
+{الجفاف|قلة الما|العطش} {واش خطر على|واش كيضر|غادي يضر} {C|الزرع}
+C {فيها|فيه} {خطر|شي خطر|بزاف ديال الخطر} {ولا لا|هاد العام|}
+
+== pluie DARIJA arabe
+واش {غادي|غا} {تطيح|تصب|طيح} {الشتا|المطر|شتا} {غدا|هاد السيمانة|هاد الشهر|هاد العام|اليوم|}
+{وقتاش|فوقاش|امتى} {غادي|غا} {تطيح|تصب} {الشتا|المطر}
+شحال {طاحت|نزلات} {ديال الشتا|د الشتا|من الشتا} {هاد العام|حتى لدابا|هاد الموسم}
+واش {كاينة|كاين} {الشتا|شتا|المطر} {غدا|اليوم|هاد السيمانة}
+{كيداير|كيفاش غادي يكون} {الجو|الحال|الطقس} {غدا|هاد السيمانة|اليوم}
+الشتا {تعطلات|ما طاحتش|ما بغاتش تطيح} {هاد العام|} {واش غادي تجي|}
+واش {هاد العام|هاد الموسم} {فيه الشتا|كثر من العادة} {مزيان|}
+{الميتيو|الطقس|الجو} ديال {غدا|هاد السيمانة|الارض ديالي}
+طاحت الشتا {مزيان|بزاف|شوية} {هاد العام|ولا لا}
+
+== historique DARIJA arabe
+شحال {طاحت|كانت} {الشتا|ديال الشتا} {ف|عام|ف عام} 2015
+{كيداير|كيفاش كان} {العام|الموسم} {اللي فات|لي فات|اللي داز|ديال 2020}
+{اشمن|اينا} {عام|موسم} {كان|فيه} {قل شتا|كثر جفاف|ناشف بزاف|كثر شتا}
+واش {عام|العام ديال|ف} 2016 {كان|كانت} {جفاف|ناشف|فيه الشتا|مزيان}
+الشتا ديال {العام اللي فات|السنين اللي فاتو|2010|عام 1995}
+{قول ليا|عطيني|وريني} {تاريخ|السنين} {ديال الشتا|ديال الجفاف}
+{السنين|الاعوام|سنوات} {ديال الجفاف|اللي كان فيهم الجفاف|الناشفين} من 1984
+{العام اللي فات|عام نول} {واش كان|كان|شحال} {جفاف|فيه الشتا|طاحت ديال الشتا}
+{قارن|الفرق بين} {هاد العام|الشتا ديال هاد العام} {مع|و} {العام اللي فات|2018|السنين اللي فاتو}
+كيفاش {كانو|كانت} {المواسم|السنين|الشتا} {اللي فاتو|قبل|بكري}
+
+== aide DARIJA arabe
+{السلام|سلام|السلام عليكم|سلام عليكم} {خويا|ختي|سما|}
+{لاباس|لاباس عليك|كيداير|كي دايرة} {الحمد لله|خويا|}
+{عاونني|عاوني|بغيت المساعدة|ساعدني} {عافاك|عفاك|}
+{شنو|اش} {كتدير|تقدر دير|كتعرف|تقدر تقول ليا} {نتا|هاد التطبيق|سما|}
+كيفاش {نخدم|نستعمل|خدام} {ب هاد التطبيق|هاد التطبيق|سما}
+{شكرا|شكرا بزاف|الله يرحم الوالدين} {خويا|}
+شكون {نتا|نتي|هادا}
+{صباح الخير|مسا الخير|مرحبا|اهلا}
+{على اش|فاش} نقدر {نسولك|تعاونني}
+ما فهمتش {كيفاش نسول|شنو ندير هنا|هاد التطبيق}
+
+== hors_sujet DARIJA arabe
+{شحال|بشحال} {الثمن ديال|كيسوا|كتسوا|السومة ديال} {C|الكيلو ديال C|التراكتور} {دابا|ف السوق|}
+{كيفاش|كيف} {نزرع|نغرس|ندير} C
+{اينا|اشمن|شنو} {دوا|السماد|الغبرة|الملح} {ندير|نعطي|مزيان} ل C
+C {فيها|فيه} {المرض|الدود|الحشرات} {شنو ندير|كيفاش نقادو|}
+{وقتاش|فوقاش} {نحصد|نجمع|نجني} C
+{فين|منين} {نبيع|نشري|نلقى} {C|الزريعة|الدوا}
+{بغيت|كيفاش ناخد} {كريدي|السلف|الدعم|الفلوس} {ديال الفلاحة|باش نزرع|}
+واش {المغرب|الرجا|الوداد} {ربح|لعب} {البارح|}
+كيفاش {نطيب|نقلي|نحفظ} C
+{البقرة|الحولي|الدجاج} {مريض|ما بغاش ياكل|شحال كيسوا}
+شحال {كتعطي|غادي نحصد من} C {ف الهكتار|}
+
+== choix ARABE arabe
+{ماذا|ما الذي} {ازرع|يمكنني ان ازرع|يجب ان ازرع|نزرع} {هذا العام|هذه السنة|في هذا الموسم|في ارضي|}
+{ما هي|ما} {افضل|احسن|انسب} {زراعة|محصول|المحاصيل|الزراعات} {لهذا الموسم|لارضي|هذه السنة|في منطقتي}
+هل {يمكنني|استطيع} {زراعة|ان ازرع} C {هذا العام|في ارضي|هنا|}
+هل C {مناسب|مناسبة|خيار جيد} {لارضي|لمنطقتي|هذا الموسم}
+{بماذا|ماذا} {تنصحني|تنصحونني|تقترح} {ان ازرع|للزراعة|} {هذه السنة|}
+{انصحني|ساعدني في اختيار} {بمحصول|محصول|زراعة} {مناسب|جيدة|لهذا الموسم}
+{ازرع|هل ازرع} C {ام|او} C
+{اريد|ارغب} {ان ازرع|زراعة} {ارضي|C|شيئا} {ما رايك|ماذا تقترح|هل هذا جيد}
+{لا اعرف|محتار} {ماذا ازرع|اي محصول اختار}
+اي {محصول|زراعة|نبات} {ينجح|تنجح|يصلح} {هنا|في ارضي|بدون سقي}
+
+== date ARABE arabe
+متى {ازرع|نزرع|يزرع|ابدا زراعة|تتم زراعة} {C|}
+{ما هو|ما} {افضل|احسن|انسب} {وقت|موعد|تاريخ} {لزراعة|لبذر|للزراعة} {C|}
+في اي {شهر|وقت|فترة} {ازرع|يزرع|تزرع} C
+{موعد|تاريخ|وقت} {زراعة|بذر|غرس} C
+هل {فات|حان|ما زال} {وقت|موعد} {زراعة|بذر} C
+هل {يمكنني|استطيع} {زراعة|بذر} C {الان|في هذا الشهر|في نونبر|او انتظر}
+كم بقي {على|حتى} {موعد الزراعة|موسم البذر|زراعة C}
+متى {يبدا|ينتهي} موسم {الزراعة|البذر|زراعة C}
+ازرع C {الان|اليوم} {ام انتظر|ام لاحقا}
+
+== eau ARABE arabe
+كم {من الماء|كمية الماء التي|لترا من الماء} {يحتاج|تحتاج|يلزم} C
+{ما هي|ما} {كمية|حاجة} {الماء|مياه الري|السقي} {اللازمة ل|التي يحتاجها|ل} C
+{متى|كم مرة|كيف} {اسقي|يجب ان اسقي|اروي} {C|الارض}
+هل {يكفي|تكفي} {المطر|الامطار|ماء المطر} {لزراعة|ل} C
+هل {يحتاج|تحتاج} C {الى الري|الى السقي|الى ماء كثير}
+هل يجب ان {اسقي|اروي} C {هذا الموسم|}
+{احتياجات|حاجيات} C {من الماء|المائية}
+كم {متر مكعب|مليمتر} {من الماء|} {للهكتار|ل} {C|}
+لدي {بئر|قليل من الماء|ماء محدود} {هل يكفي ل|كم احتاج ل} C
+{سقي|ري} C {كم|بكم من الماء|}
+
+== risque ARABE arabe
+{ما هي|ما} {المخاطر|الاخطار|المشاكل} {على|التي تهدد|المحتملة ل} {C|المحصول|هذا الموسم}
+هل {هناك|يوجد} {خطر|خطورة|مشكلة} {على|في زراعة} {C|المحصول}
+هل C {في خطر|مهدد بالجفاف|معرض للخطر}
+هل {سيكون هناك|يوجد|هناك خطر} {جفاف|الجفاف} {هذه السنة|هذا الموسم}
+ما {نسبة|درجة} {الخطر|المخاطرة} {في زراعة|على} C
+ماذا {يهدد|يمكن ان يضر} C {هذا العام|}
+{اخاف|انا خائف} {على|من} {C|الجفاف|محصولي} {هل هناك خطر|}
+{مم|من ماذا} {يجب ان احذر|احذر} {عند زراعة|مع|هذا الموسم} {C|}
+خطر {الجفاف|نقص الماء|العطش} على {C|الزرع}
+هل زراعة C {مضمونة|امنة|فيها مخاطرة}
+
+== pluie ARABE arabe
+هل {ستمطر|سينزل المطر|سيهطل المطر} {غدا|هذا الاسبوع|اليوم|هذا الشهر|}
+متى {ستمطر|سينزل المطر|تهطل الامطار|ياتي المطر}
+كم {نزل|سقط|هطل} {من المطر|من الامطار} {هذا العام|هذا الموسم|حتى الان}
+كيف {سيكون|هو|حال} {الطقس|الجو} {غدا|هذا الاسبوع|اليوم}
+{ما هي|ما} {توقعات|حالة} {الطقس|المطر|الامطار} {لهذا الاسبوع|غدا|}
+هل {الامطار|المطر} {هذا الموسم|هذه السنة} {كافية|اكثر من المعتاد|متاخرة|جيدة}
+كمية {الامطار|المطر} {هذا الموسم|منذ اكتوبر|هذه السنة}
+تاخر المطر هذا العام {هل سياتي|}
+
+== historique ARABE arabe
+كم {نزل|كانت كمية|سقط} {من المطر|المطر|الامطار} {في|سنة|عام} 2015
+كيف {كان|كانت} {الموسم الماضي|السنة الماضية|موسم 2019|امطار العام الماضي}
+{ما هي|ما} {اكثر|اشد} {السنوات|المواسم} {جفافا|مطرا|امطارا}
+هل {كانت سنة|كان عام} 2016 {جافة|جافا|ممطرة|جيدة}
+{امطار|تساقطات} {السنة الماضية|السنوات الماضية|سنة 2010|المواسم السابقة}
+{اعطني|ارني} {تاريخ|سجل} {الامطار|الجفاف}
+{سنوات|مواسم} الجفاف {منذ|من} 1984
+قارن {هذا الموسم|امطار هذه السنة} {بالموسم الماضي|مع 2018|بالسنوات السابقة}
+{اي سنة|اي موسم} {كان|كانت} {الاكثر جفافا|الاكثر مطرا|الاسوا}
+هل {كان العام الماضي|كانت السنة الماضية} {جافا|جافة|ممطرة}
+
+== aide ARABE arabe
+{السلام عليكم|مرحبا|اهلا|اهلا وسهلا|صباح الخير|مساء الخير} {سما|}
+{كيف حالك|كيف الحال}
+{ساعدني|اريد المساعدة|احتاج مساعدة} {من فضلك|}
+{ماذا|ما الذي} {تستطيع ان تفعل|يمكنك ان تفعل|تفعل|تعرف}
+كيف {استعمل|يعمل|استخدم} {هذا التطبيق|سما|البرنامج}
+من {انت|تكون}
+{شكرا|شكرا جزيلا|بارك الله فيك}
+{عن ماذا|ماذا} {يمكنني ان اسالك|استطيع ان اسال}
+لم افهم {كيف اسال|ماذا افعل}
+
+== hors_sujet ARABE arabe
+{ما هو|ما|كم} {ثمن|سعر} {C|كيلو C|الجرار|الارض} {اليوم|في السوق|}
+كيف {ازرع|اغرس|نزرع} C
+{ما هو|اي} {السماد|الدواء|المبيد} {المناسب|الجيد} ل C
+C {مصاب بمرض|فيه حشرات|اوراقه صفراء} {ماذا افعل|ما العلاج|}
+متى {احصد|اجني|موعد حصاد} C
+اين {ابيع|اشتري|اجد} {C|البذور|المبيدات}
+كيف احصل على {قرض|دعم|اعانة} {فلاحي|للفلاحة|}
+كيف {اطبخ|احفظ|اخزن} C
+{بقرتي|خروفي|دجاجي} {مريض|لا ياكل} {ماذا افعل|}
+كم {ينتج|مردود} {هكتار|الهكتار من} C
+من {فاز|هو رئيس الحكومة|هو الملك}
+
+== choix FRANCAIS latin
+{que|quoi|koi|kwa} {planter|semer|cultiver|planté} {cette annee|cette saison|chez moi|sur mon terrain|maintenant|}
+{qu est ce que|kes ke|keske|qu es que} je {peux|doit|dois|pourrais|peu} {planter|semer|cultiver|mettre} {cette annee|dans mon champ|ici|}
+{est ce que|esk|es que|} je {peux planter|plante|seme|devrais semer|dois planter} {du|de la|des|le|} C {cette annee|ici|sur ma parcelle|}
+{quelle|quel|kel} {culture|plante|cereale|legume} {choisir|me conseillez vous|convient a mon champ|est la meilleure|marche bien ici}
+{le|la|les|} C {c est une bonne idee|c est un bon choix|ca marche ici|est ce adapte a ma parcelle}
+{conseille moi|conseillez moi|donne moi une idee de|propose moi} {une culture|quoi planter|quelque chose a semer|}
+je {veux|voudrais|veu|souhaite} {planter|semer|cultiver|mettre} {quelque chose|du C|mon champ} {tu conseilles quoi|quoi choisir|c est bien|}
+{je ne sais pas|je sais pas|jsp|j hesite} {quoi planter|quoi semer|quelle culture choisir}
+C ou C {cette annee|pour mon champ|lequel choisir|}
+{meilleure|bonne} culture {sans irrigation|pour cette saison|pour ma region|en bour}
+{on|nous} {plante|seme|met} {quoi|koi} {cette annee|cet hiver|}
+
+== date FRANCAIS latin
+{quand|kan|qd|kand} {semer|planter|seme t on|faut il semer|dois je semer|je seme|est ce qu on plante} {le|la|les|du|} {C|}
+{a|en|} {quelle|kel|quel} {date|periode|mois|moment} {semer|planter|pour semer|je dois planter|on seme} {le|la|les|} C
+{c est quand|c kan|quel est} {le bon moment|la periode|le moment} {pour|de} {semer|planter} {le|la|} C
+{date|periode|calendrier|epoque} {de|du} {semis|plantation|semi} {du|de|des|pour} C
+{est ce|c est} {trop tard|trop tot|encore possible|le moment} {pour|de} {semer|planter} {le|du|des} C
+{je peux|on peut|puis je} {semer|planter} {le|du} C {maintenant|en novembre|des aujourd hui|ou il faut attendre}
+{jusqu a quand|a partir de quand|jusqua quel mois} {semer|planter|peut on semer} {le|du|} C
+{le|les|} C {ca se seme quand|se plante quand|se seme en quel mois|quand}
+{combien de temps|combien de jours} {avant|avant de} {le semis|semer|les semailles}
+{je seme|semer} C {en novembre|en octobre|maintenant} ou {plus tard|en decembre|j attends}
+
+== eau FRANCAIS latin
+{combien|cmb|combien|cb} {d eau|deau|d o|de litres|de m3 d eau} {pour|il faut pour|faut il pour|a besoin|consomme} {le|la|les|mon|} C
+{quelle|kel} {quantite|dose|besoin} {d eau|en eau} {pour|donner a|prevoir pour} {le|la|les|} {C|}
+{quand|combien de fois|comment|faut il|est ce qu il faut} {arroser|irriguer|arrosé} {le|la|les|mes|} {C|}
+{le|la|les|} C {a besoin de beaucoup d eau|consomme beaucoup d eau|boit combien|demande combien d eau}
+{besoin|besoins} en eau {du|de|des|de la} C
+{est ce que|} {la pluie|l eau de pluie} {suffit|va suffire|est suffisante} {pour|a} {le|la|les} C
+{j ai|jai} {un puits|peu d eau|pas beaucoup d eau} {ca suffit pour|combien il faut pour|je peux arroser} {le|les|} C
+{irrigation|arrosage} {du|de|des} C {combien|quelle quantite|}
+{combien de|cb de} {m3|millimetres|mm|tonnes d eau} {par hectare|a l hectare} {pour le C|}
+{sans arroser|sans irrigation} {le|} C {manque d eau combien|il manque combien d eau}
+
+== risque FRANCAIS latin
+{quel|quels|kel} {risque|risques|danger|dangers} {pour|sur|avec} {le|la|les|mon|} {C|cette saison}
+{est ce qu il y a|y a t il|ya|il y a} {un risque|des risques|un danger|un probleme} {pour|avec} {mon|le|la|les} {C|champ}
+{est ce que|} {mon|le} C {est en danger|est menace|risque de mourir|va souffrir|risque quelque chose}
+{va t il y avoir|y aura t il|risque de|on risque} {une secheresse|secheresse|la secheresse} {cette annee|cette saison|}
+{c est|est ce} {risque|dangereux|risquer} de {semer|planter} {du|le} C
+{quoi|a quoi|que faut il} {surveiller|faire attention|craindre} {pour|avec} {le|la} C
+{j ai peur|je m inquiete|inquiet} {pour|de} {mon|la|le} {C|recolte|secheresse}
+{quelle est la chance|quelle probabilite|combien de chance} {d echec|de perdre|de rater} {le|la} {C|recolte}
+{manque d eau|secheresse} {quel danger|c est grave|risque} {pour|avec} {le|} {C|}
+{principal|plus grand} {risque|danger} {du C|pour le C|cette annee}
+
+== pluie FRANCAIS latin
+{est ce qu il va|va t il|il va|esk il va} {pleuvoir|pleuvoire|plevoir} {demain|cette semaine|bientot|ce mois ci|}
+{quand|qd} {va t il pleuvoir|la pluie arrive|il pleut|viendra la pluie}
+{combien de pluie|combien a t il plu|il est tombe combien de pluie} {cette saison|cette annee|depuis octobre|jusqu a maintenant}
+{quel temps|quelle meteo|la meteo|meteo} {fera t il|pour|} {demain|cette semaine|aujourd hui}
+{est ce que|} {la saison|cette annee} est {pluvieuse|seche par rapport a la normale|en retard de pluie|normale}
+{il a|a t il} {plu|bien plu|assez plu} {cette annee|cette saison|chez moi|}
+{la pluie|les pluies} {est en retard|ne vient pas|sont en retard} {cette annee|}
+{previsions|prevision} {meteo|de pluie|de la semaine}
+{pluie|pluviometrie} {de cette saison|actuelle|depuis le debut de saison}
+
+== historique FRANCAIS latin
+{combien de pluie|combien a t il plu|combien de mm} en 2015
+{comment etait|c etait comment|il a plu combien} {l annee derniere|la saison passee|la saison derniere|en 2020}
+{quelle|quelles|kel} {annee|annees|saison|saisons} {la plus seche|les plus seches|la plus pluvieuse|ont ete seches|etait la pire}
+{est ce que|} {2016|l annee 2016|la saison 2012} {etait|a ete|fut} {seche|pluvieuse|bonne|une secheresse}
+{pluie|pluies|pluviometrie} {de l an dernier|des annees passees|en 2010|de 1995|de la saison 2011}
+{historique|archives} {de la pluie|des pluies|du climat|des secheresses}
+{annees|saisons} {de secheresse|seches|humides} depuis 1984
+{compare|comparer|difference entre} {cette saison|cette annee} {avec|et} {l annee derniere|2018|les annees passees}
+{l an dernier|l annee passee} {il a plu combien|c etait sec|y a eu la secheresse}
+les {dernieres annees|dix dernieres annees|annees precedentes} {il a plu combien|etaient seches|la pluie}
+{record|maximum|minimum} {de pluie|de secheresse} {depuis 1984|}
+
+== aide FRANCAIS latin
+{bonjour|salut|bjr|slt|bonsoir|coucou} {sama|ca va|}
+{ca va|cv|comment ca va|comment vas tu}
+{aide moi|aidez moi|j ai besoin d aide|aide|help} {svp|stp|}
+{que|qu est ce que} {peux tu faire|tu sais faire|tu peux faire|sais tu faire}
+comment {ca marche|utiliser l application|tu fonctionnes|poser une question}
+{qui|ki} {es tu|etes vous|est sama}
+{merci|merci beaucoup|mrc|d accord merci|ok merci}
+{quelles questions|de quoi|sur quoi} {je peux poser|on peut parler|peux tu m aider}
+{je ne comprends pas|j ai pas compris} {comment faire|l application|}
+
+== hors_sujet FRANCAIS latin
+{quel est le prix|combien coute|le prix|a combien se vend} {du|de|un|le} {C|kilo de C|tracteur|engrais} {au marche|}
+comment {planter|semer|cultiver|tailler} {le|la|les|du|des} C
+quel {engrais|traitement|pesticide|produit} {pour|mettre sur|utiliser pour} {le|les|mon} C
+{mon|mes} C {a une maladie|ont des pucerons|jaunit|a des taches} {que faire|quoi faire|}
+{quand|a quelle date} {recolter|moissonner|cueillir} {le|la|les} C
+ou {vendre|acheter|trouver} {du|mon|des} {C|semences|tracteur|desherbant}
+comment {avoir|obtenir|demander} {une subvention|un credit|un pret|une aide de l etat} {agricole|}
+comment {cuisiner|conserver|stocker} {le|la|les} C
+{ma vache|mon mouton|mes poules} {est malade|ne mange pas|ne pondent plus}
+{quel rendement|combien de quintaux|combien de tonnes} {par hectare|a l hectare} {de|pour le} C
+{qui a gagne le match|qui est le president|quand joue le raja}
+
+== choix ANGLAIS latin
+{what|wat|which crop} {should|can|shud|could} {i|we} {plant|grow|sow|put in my field} {this year|this season|here|on my land|now|}
+{what|which} {crop|plant|crops} {is best|is good|do you recommend|suits|grows well} {for my field|this season|here|on my land}
+{can|should|could} i {plant|grow|sow} C {this year|here|on my field|}
+{is|are} C {a good choice|a good idea|suitable} {for my land|this year|here}
+{recommend|suggest|give me} {a crop|something to plant|a good crop} {for this season|}
+i {want|would like|wanna} to {plant|grow|farm} {something|C|my land} {what do you advise|is it good|any idea|}
+C or C {this year|which is better|for my land|}
+{dont know|not sure|no idea} what to {plant|grow|sow}
+{best|good} {crop|crops} {without irrigation|for dry land|for my area|this season}
+{advice|tips} on {what to plant|which crop to choose|choosing a crop}
+
+== date ANGLAIS latin
+{when|wen|whn} {should i|do i|to|can i|do we} {sow|plant|seed|start planting} {C|}
+{what|which} {month|date|time of year} {should i sow|to plant|do you plant|is best to sow} C
+{what is|whats} the {best|right|good} time {to plant|to sow|for sowing|for planting} {C|}
+{sowing|planting|seeding} {date|time|period|calendar} {for|of} C
+{is it|am i} {too late|too early|still time|the right time} to {sow|plant} C
+can i {sow|plant} C {now|in november|today|or should i wait}
+{how long|how many days} {until|before} {sowing|planting time|i can sow}
+C {when to sow|when do i plant it|is planted in what month}
+{plant|sow} C now or {wait|later|next month}
+{until when|how late} can i {plant|sow} C
+
+== eau ANGLAIS latin
+{how much|how many liters of|hw much} {water|watr} {does|do|for|should i give} C {need|}
+{how often|when|how} {should i|do i|to} {water|irrigate} {C|my field|}
+{water|irrigation} {needs|requirement|requirements|demand} {of|for} C
+{does|do} C {need a lot of water|need irrigation|use much water}
+{is|will} {rain|the rain|rainfall} {enough for|be enough for|sufficient for} C
+{do i|should i} {need to|have to|} {irrigate|water} C {this season|}
+{how many|how much} {m3|mm|cubic meters} {per hectare|of water} {for C|}
+i have {a well|little water|limited water} {is it enough for|how much for} C
+{irrigating|watering} C {how much|amount|}
+{amount|quantity} of water {for|needed for} C
+
+== risque ANGLAIS latin
+{what|which} {are the risks|is the risk|is the danger|dangers} {for|of growing|with} {C|this season}
+{is there|are there} {a risk|any risk|any danger|risks} {for|to|with} {C|my crop}
+{is|are} {my|the|} C {in danger|at risk|threatened|going to die}
+{will there be|is there|risk of} {a drought|drought} {this year|this season|}
+is it {risky|safe|dangerous} to {plant|grow|sow} C
+what {could go wrong|should i worry about|should i watch out for} with {C|my crop}
+{i am worried|im afraid|worried} about {C|drought|my harvest}
+{chance|probability|odds} of {failure|losing my C|crop failure|a bad season} {for C|}
+{how risky is C|how dangerous is drought for C|how risky is it this year}
+{main|biggest} {risk|threat|danger} {for C|this year|}
+
+== pluie ANGLAIS latin
+{will it|is it going to|gonna} {rain|rainn} {tomorrow|this week|soon|this month|}
+when {will it rain|is the rain coming|will the rain start}
+how much {rain|rainfall} {so far|this season|has fallen this year|did we get since october}
+{what is|whats|how is} the {weather|forecast} {tomorrow|this week|today|like}
+{weather|rain} {forecast|prediction} {for my field|this week|}
+is {this season|this year} {wetter than usual|drier than normal|rainy|normal}
+{has it rained|did it rain} {enough|a lot|much} {this year|this season}
+the rain is {late|not coming} {this year|}
+{rainfall|rain} {this season|since october|to date}
+
+== historique ANGLAIS latin
+how much {rain|rainfall} {did we have|fell|was there} {in|during} 2015
+how was {last year|last season|the 2019 season|the rain last year}
+{which|what} {year|season|years} {was|were} the {driest|wettest|worst|rainiest}
+was {2016|last year|the 2012 season} {dry|wet|a drought|a good year}
+{rain|rainfall} {last year|in past years|in 2010|in 1995|of previous seasons}
+{history|record} of {rain|rainfall|droughts}
+{drought|dry|wet} {years|seasons} since 1984
+compare {this season|this year} {with|to} {last year|2018|past seasons}
+{show me|give me} {past seasons|rain history|the previous years}
+{last year|in the past} {was it dry|how much did it rain|was there a drought}
+
+== aide ANGLAIS latin
+{hello|hi|hey|good morning|good evening} {sama|there|}
+how are you {today|}
+{help|help me|i need help|can you help me} {please|}
+what can {you do|i ask you|you help me with}
+how {does this work|do i use this app|do you work|to ask a question}
+who {are you|is sama|made you}
+{thanks|thank you|thx|ok thanks} {a lot|}
+{i dont understand|im lost} {this app|what to do|}
+
+== hors_sujet ANGLAIS latin
+{what is the price of|how much does it cost for|price of|how much is} {C|a tractor|a kilo of C|fertilizer} {at the market|}
+how {to|do i|should i} {plant|grow|prune|sow} C
+{which|what} {fertilizer|pesticide|treatment|spray} {for|should i use on|is best for} C
+my C {has a disease|has insects|leaves are yellow|is sick} {what to do|}
+when {to|should i|do i} {harvest|pick|reap} C
+where {can i|to|do i} {sell|buy|find} {C|seeds|a tractor}
+how to {get|apply for} {a loan|a subsidy|financial aid} {for farming|}
+how to {cook|store|preserve} C
+my {cow|sheep|chicken} {is sick|is not eating}
+{how many tons|what yield|how much C} {per hectare|will i harvest} of C
+who {won the match|is the president|is the king}

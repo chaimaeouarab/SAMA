@@ -144,6 +144,30 @@ void main() {
     expect(find.textContaining('est passée'), findsOneWidget);
   });
 
+  testWidgets('pas compris : des questions en boutons, une seule fois', (
+    t,
+  ) async {
+    s.reponses['POST /questions'] = (
+      200,
+      {
+        ...reponseApi(texte: 'ما فهمتش', langue: 'DARIJA', audio: null),
+        'suggestions': ['شنو نزرع هاد العام؟', 'وقتاش نزرع؟'],
+      },
+    );
+    await ouvrir(t);
+    await _demander(t, 'euh');
+    final bouton = find.byKey(const Key('suggestion1'));
+    expect(t.getSize(bouton).height, greaterThanOrEqualTo(56));
+    expect(
+      Directionality.of(t.element(find.text('وقتاش نزرع؟'))),
+      TextDirection.rtl,
+    );
+    s.reponses['POST /questions'] = (200, reponseApi(audio: null));
+    await appuyer(t, bouton);
+    expect(s.derniereQuestion, {'texte': 'وقتاش نزرع؟', 'conversationId': 7});
+    expect(find.byKey(const Key('suggestion0')), findsNothing);
+  });
+
   testWidgets('la deuxième question garde la conversation', (t) async {
     await ouvrir(t);
     await _demander(t, 'Que planter ?');

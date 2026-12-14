@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/colors.dart';
+import '../core/strings.dart';
 import '../session/conversation.dart';
 import '../session/lecteur.dart';
 import '../widgets/common.dart';
@@ -79,26 +80,7 @@ class _AssistantEcranState extends ConsumerState<AssistantEcran> {
                   ),
                   const SizedBox(height: 14),
                   for (final cle in const ['q_ex1', 'q_ex2', 'q_ex3', 'q_ex4'])
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: OutlinedButton.icon(
-                        key: Key(cle),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(56),
-                          alignment: AlignmentDirectional.centerStart,
-                          backgroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ),
-                        onPressed: () => _envoyer(t(cle)),
-                        icon: const Icon(Icons.help_outline),
-                        label: Text(
-                          t(cle),
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                      ),
-                    ),
+                    _BoutonQuestion(t(cle), key: Key(cle), poser: _envoyer),
                 ],
                 for (final (i, e) in conv.echanges.indexed)
                   _EchangeVue(
@@ -108,6 +90,15 @@ class _AssistantEcranState extends ConsumerState<AssistantEcran> {
                         : ValueKey(i),
                     reessayer: () => _envoyer(e.question),
                   ),
+                // Sous la dernière réponse seulement : plus haut, ces questions n'ont plus de sens.
+                if (conv.echanges.isNotEmpty)
+                  for (final (i, s) in conv.echanges.last.suggestions.indexed)
+                    _BoutonQuestion(
+                      s,
+                      key: Key('suggestion$i'),
+                      langue: conv.echanges.last.reponse?.langue,
+                      poser: _envoyer,
+                    ),
               ],
             ),
           ),
@@ -153,6 +144,46 @@ class _AssistantEcranState extends ConsumerState<AssistantEcran> {
           icon: const Icon(Icons.send),
         ),
       ],
+    ),
+  );
+}
+
+/// Une question toute prête : la toucher l'envoie.
+class _BoutonQuestion extends StatelessWidget {
+  const _BoutonQuestion(
+    this.texte, {
+    super.key,
+    this.langue,
+    required this.poser,
+  });
+  final String texte;
+
+  /// Langue du texte, si ce n'est pas celle de l'application.
+  final AppLang? langue;
+  final void Function(String) poser;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Directionality(
+      textDirection: langue == null
+          ? Directionality.of(context)
+          : langue!.rtl
+          ? TextDirection.rtl
+          : TextDirection.ltr,
+      child: OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          alignment: AlignmentDirectional.centerStart,
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+        onPressed: () => poser(texte),
+        icon: const Icon(Icons.help_outline),
+        label: Text(texte, style: const TextStyle(fontSize: 16)),
+      ),
     ),
   );
 }

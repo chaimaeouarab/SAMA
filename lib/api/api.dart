@@ -127,10 +127,9 @@ class Api {
   Future<Tableau> tableau() async =>
       Tableau.depuisApi(await _appel<Json>('GET', '$_v1/tableau-de-bord'));
 
-  Future<({int conversation, MessageVue reponse})> demander(
-    String texte,
-    int? conversation,
-  ) async {
+  /// [suggestions] : questions à proposer en boutons quand SAMA doute ; jamais dans l'historique.
+  Future<({int conversation, MessageVue reponse, List<String> suggestions})>
+  demander(String texte, int? conversation) async {
     final j = await _appel<Json>(
       'POST',
       '$_v1/questions',
@@ -141,6 +140,7 @@ class Api {
     return (
       conversation: j['conversationId'] as int,
       reponse: MessageVue.depuisApi(j['reponse'] as Json),
+      suggestions: [...?(j['suggestions'] as List?)?.cast<String>()],
     );
   }
 

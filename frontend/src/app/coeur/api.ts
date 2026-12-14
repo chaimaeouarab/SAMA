@@ -40,6 +40,13 @@ export interface Message {
   recommandation: Recommandation | null;
 }
 
+export interface ReponseQuestion {
+  conversationId: number;
+  reponse: Message;
+  /** Questions à proposer en boutons quand SAMA doute ; jamais dans l’historique. */
+  suggestions?: string[];
+}
+
 export type TypeActivite = 'SEMIS' | 'IRRIGATION' | 'TRAITEMENT' | 'RECOLTE';
 
 export interface Activite {
@@ -115,12 +122,9 @@ export class Api {
     return firstValueFrom(this.http.get<Tableau>(`${V1}/tableau-de-bord`, { timeout: 60_000 }));
   }
 
-  demander(
-    texte: string,
-    conversationId: number | null,
-  ): Promise<{ conversationId: number; reponse: Message }> {
+  demander(texte: string, conversationId: number | null): Promise<ReponseQuestion> {
     return firstValueFrom(
-      this.http.post<{ conversationId: number; reponse: Message }>(
+      this.http.post<ReponseQuestion>(
         `${V1}/questions`,
         { texte, conversationId },
         // Le serveur attend le service IA 120 secondes au plus.

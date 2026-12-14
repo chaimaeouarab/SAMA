@@ -1,0 +1,494 @@
+{
+ "statut": "validation, pas le test final",
+ "entrainement": 30725,
+ "validation": 726,
+ "sujets": [
+  "choix",
+  "date",
+  "eau",
+  "risque",
+  "pluie",
+  "historique",
+  "aide",
+  "hors_sujet"
+ ],
+ "essais": {
+  "Naive Bayes, lettres": 0.7955,
+  "Régression logistique, lettres": 0.8233,
+  "SVM linéaire, lettres": 0.8536,
+  "Naive Bayes, lettres + mots": 0.805,
+  "Régression logistique, lettres + mots": 0.8329,
+  "SVM linéaire, lettres + mots": 0.8481,
+  "Naive Bayes, lettres, écriture rapprochée": 0.8002,
+  "Régression logistique, lettres, écriture rapprochée": 0.8207,
+  "SVM linéaire, lettres, écriture rapprochée": 0.8497,
+  "Naive Bayes, lettres + mots, écriture rapprochée": 0.8127,
+  "Régression logistique, lettres + mots, écriture rapprochée": 0.8391,
+  "SVM linéaire, lettres + mots, écriture rapprochée": 0.8495
+ },
+ "choix": "SVM linéaire, lettres",
+ "seuils": {
+  "latin": 0.44617638480062444,
+  "arabe": 0.38224193221269787
+ },
+ "comparaison": {
+  "Ensemble": {
+   "mots-clés": {
+    "n": 726,
+    "justes": 0.30332080200501255,
+    "precisions": 0.36568713450292395,
+    "erreurs": 0.33099206349206345
+   },
+   "modèle": {
+    "n": 726,
+    "justes": 0.7778675856307435,
+    "precisions": 0.1750543024227234,
+    "erreurs": 0.047078111946533
+   }
+  },
+  "Origine : IA, tournures détournées": {
+   "mots-clés": {
+    "n": 216,
+    "justes": 0.12500000000000003,
+    "precisions": 0.4741666666666668,
+    "erreurs": 0.40083333333333343
+   },
+   "modèle": {
+    "n": 216,
+    "justes": 0.6350000000000001,
+    "precisions": 0.2825000000000001,
+    "erreurs": 0.08250000000000002
+   }
+  },
+  "DARIJA (latin)": {
+   "mots-clés": {
+    "n": 257,
+    "justes": 0.2747563352826511,
+    "precisions": 0.4970955165692007,
+    "erreurs": 0.22814814814814816
+   },
+   "modèle": {
+    "n": 257,
+    "justes": 0.7676413255360623,
+    "precisions": 0.16432748538011702,
+    "erreurs": 0.06803118908382065
+   }
+  },
+  "Sujet : choix": {
+   "mots-clés": {
+    "n": 49,
+    "justes": 0.545,
+    "precisions": 0.455,
+    "erreurs": 0.0
+   },
+   "modèle": {
+    "n": 49,
+    "justes": 0.7766666666666668,
+    "precisions": 0.12666666666666665,
+    "erreurs": 0.09666666666666668
+   }
+  },
+  "Les 5 sujets connus des mots-clés": {
+   "mots-clés": {
+    "n": 282,
+    "justes": 0.4899797570850202,
+    "precisions": 0.23085357624831312,
+    "erreurs": 0.27916666666666656
+   },
+   "modèle": {
+    "n": 282,
+    "justes": 0.804504048582996,
+    "precisions": 0.14470310391363023,
+    "erreurs": 0.0507928475033738
+   }
+  },
+  "Sujet : date": {
+   "mots-clés": {
+    "n": 49,
+    "justes": 0.185,
+    "precisions": 0.07333333333333333,
+    "erreurs": 0.7416666666666667
+   },
+   "modèle": {
+    "n": 49,
+    "justes": 0.8466666666666667,
+    "precisions": 0.15333333333333332,
+    "erreurs": 0.0
+   }
+  },
+  "Sujet : eau": {
+   "mots-clés": {
+    "n": 49,
+    "justes": 0.5366666666666667,
+    "precisions": 0.06666666666666667,
+    "erreurs": 0.3966666666666667
+   },
+   "modèle": {
+    "n": 49,
+    "justes": 0.7600000000000001,
+    "precisions": 0.18666666666666665,
+    "erreurs": 0.05333333333333333
+   }
+  },
+  "Sujet : risque": {
+   "mots-clés": {
+    "n": 48,
+    "justes": 0.5166666666666667,
+    "precisions": 0.18666666666666665,
+    "erreurs": 0.2966666666666667
+   },
+   "modèle": {
+    "n": 48,
+    "justes": 0.78,
+    "precisions": 0.14666666666666667,
+    "erreurs": 0.07333333333333333
+   }
+  },
+  "Sujet : pluie": {
+   "mots-clés": {
+    "n": 87,
+    "justes": 0.6371345029239767,
+    "precisions": 0.3489766081871345,
+    "erreurs": 0.013888888888888892
+   },
+   "modèle": {
+    "n": 87,
+    "justes": 0.8500730994152047,
+    "precisions": 0.1159356725146199,
+    "erreurs": 0.03399122807017545
+   }
+  },
+  "Sujet : historique": {
+   "mots-clés": {
+    "n": 48,
+    "justes": 0.0,
+    "precisions": 0.2833333333333333,
+    "erreurs": 0.7166666666666667
+   },
+   "modèle": {
+    "n": 48,
+    "justes": 0.8116666666666666,
+    "precisions": 0.16833333333333333,
+    "erreurs": 0.02
+   }
+  },
+  "Sujet : aide": {
+   "mots-clés": {
+    "n": 47,
+    "justes": 0.0,
+    "precisions": 0.9999999999999999,
+    "erreurs": 0.0
+   },
+   "modèle": {
+    "n": 47,
+    "justes": 0.6366666666666665,
+    "precisions": 0.2766666666666666,
+    "erreurs": 0.08666666666666664
+   }
+  },
+  "Sujet : hors_sujet": {
+   "mots-clés": {
+    "n": 349,
+    "justes": 0.0,
+    "precisions": 0.4900000000000002,
+    "erreurs": 0.5099999999999999
+   },
+   "modèle": {
+    "n": 349,
+    "justes": 0.7519444444444447,
+    "precisions": 0.2275000000000001,
+    "erreurs": 0.02055555555555556
+   }
+  },
+  "DARIJA (arabe)": {
+   "mots-clés": {
+    "n": 242,
+    "justes": 0.3583333333333333,
+    "precisions": 0.2992592592592592,
+    "erreurs": 0.3424074074074074
+   },
+   "modèle": {
+    "n": 242,
+    "justes": 0.8485185185185184,
+    "precisions": 0.11462962962962964,
+    "erreurs": 0.03685185185185185
+   }
+  },
+  "ARABE (arabe)": {
+   "mots-clés": {
+    "n": 72,
+    "justes": 0.2875,
+    "precisions": 0.34375,
+    "erreurs": 0.36875
+   },
+   "modèle": {
+    "n": 72,
+    "justes": 0.790625,
+    "precisions": 0.146875,
+    "erreurs": 0.0625
+   }
+  },
+  "FRANCAIS (latin)": {
+   "mots-clés": {
+    "n": 87,
+    "justes": 0.27708333333333346,
+    "precisions": 0.3645833333333334,
+    "erreurs": 0.3583333333333334
+   },
+   "modèle": {
+    "n": 87,
+    "justes": 0.740625,
+    "precisions": 0.2177083333333334,
+    "erreurs": 0.04166666666666668
+   }
+  },
+  "ANGLAIS (latin)": {
+   "mots-clés": {
+    "n": 68,
+    "justes": 0.31562499999999993,
+    "precisions": 0.315625,
+    "erreurs": 0.36875
+   },
+   "modèle": {
+    "n": 68,
+    "justes": 0.7343750000000002,
+    "precisions": 0.24062500000000003,
+    "erreurs": 0.025
+   }
+  },
+  "Origine : IA, tournures courantes": {
+   "mots-clés": {
+    "n": 171,
+    "justes": 0.4762500000000001,
+    "precisions": 0.23000000000000004,
+    "erreurs": 0.29375
+   },
+   "modèle": {
+    "n": 171,
+    "justes": 0.9225000000000001,
+    "precisions": 0.07250000000000002,
+    "erreurs": 0.005000000000000001
+   }
+  },
+  "Origine : vraies personnes (DODa)": {
+   "mots-clés": {
+    "n": 339,
+    "justes": 0.3572368421052633,
+    "precisions": 0.637763157894737,
+    "erreurs": 0.005000000000000002
+   },
+   "modèle": {
+    "n": 339,
+    "justes": 0.7602192982456142,
+    "precisions": 0.12614035087719302,
+    "erreurs": 0.11364035087719304
+   }
+  }
+ },
+ "erreurs_du_modele": [
+  {
+   "texte": "3ndi hektar khawi, bach n3emro",
+   "sujet": "choix",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "matisha kat3tech bzaf?",
+   "sujet": "eau",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "ch3ir dyali bghit nt2kked 3lih men l9e7t",
+   "sujet": "risque",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "awal merra ndkhol hna, mnin nbda",
+   "sujet": "aide",
+   "predit": "choix",
+   "origine": "ia"
+  },
+  {
+   "texte": "tbarkllah 3lik",
+   "sujet": "aide",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "عندي هكتار خاوي، باش نعمرو",
+   "sujet": "choix",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "اش غادي تزرع الا كنتي ف بلاصتي",
+   "sujet": "choix",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "عندي هكتار فارغ فبم املؤه",
+   "sujet": "choix",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "لو كنت مكاني ماذا كنت ستزرع",
+   "sujet": "choix",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "هل الطماطم شديدة العطش",
+   "sujet": "eau",
+   "predit": "risque",
+   "origine": "ia"
+  },
+  {
+   "texte": "هل تتوقع سنة قحط",
+   "sujet": "risque",
+   "predit": "pluie",
+   "origine": "ia"
+  },
+  {
+   "texte": "اريد ان اؤجر ارضي",
+   "sujet": "hors_sujet",
+   "predit": "choix",
+   "origine": "ia"
+  },
+  {
+   "texte": "la tomate a souvent soif ?",
+   "sujet": "eau",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "si la pluie ne vient pas je perds mon blé ?",
+   "sujet": "risque",
+   "predit": "pluie",
+   "origine": "ia"
+  },
+  {
+   "texte": "à quoi sert ce programme",
+   "sujet": "aide",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "bravo",
+   "sujet": "aide",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "what might ruin my harvest",
+   "sujet": "risque",
+   "predit": "hors_sujet",
+   "origine": "ia"
+  },
+  {
+   "texte": "did it rain more in the 80s than now",
+   "sujet": "historique",
+   "predit": "pluie",
+   "origine": "ia"
+  },
+  {
+   "texte": "kifach khedam had lprograme",
+   "sujet": "aide",
+   "predit": "hors_sujet",
+   "origine": "ia-courante"
+  },
+  {
+   "texte": "kaydrni rasi",
+   "sujet": "hors_sujet",
+   "predit": "aide",
+   "origine": "doda"
+  },
+  {
+   "texte": "ndir fiha li bghit",
+   "sujet": "hors_sujet",
+   "predit": "choix",
+   "origine": "doda"
+  },
+  {
+   "texte": "knti f ssads, tanta?",
+   "sujet": "hors_sujet",
+   "predit": "aide",
+   "origine": "doda"
+  },
+  {
+   "texte": "wach kayn chi mouchkil",
+   "sujet": "hors_sujet",
+   "predit": "risque",
+   "origine": "doda"
+  },
+  {
+   "texte": "safi abnti",
+   "sujet": "hors_sujet",
+   "predit": "aide",
+   "origine": "doda"
+  },
+  {
+   "texte": "بغيت نشوفك",
+   "sujet": "hors_sujet",
+   "predit": "aide",
+   "origine": "doda"
+  },
+  {
+   "texte": "واش كاين شي مشكل",
+   "sujet": "hors_sujet",
+   "predit": "risque",
+   "origine": "doda"
+  },
+  {
+   "texte": "maskin, rah kati7 chta o ban liya ji3an",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "ina a5ani ki3ejbek tsme3 lihom mli katkoun katseb chta ?",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "jib m3ak mmdal rah kayna chta",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "مسكين، راه كايتحشى الشتا و بان ليا جيعان",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "قادية تح سيحتا",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "إنا أناني كيعجبك تسمع ليهم ملي كتكون كتسب شتا؟",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "شات بدات كاتيه",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  },
+  {
+   "texte": "جيب معاك ممدل راه كاينا شتا",
+   "sujet": "pluie",
+   "predit": "hors_sujet",
+   "origine": "doda"
+  }
+ ]
+}

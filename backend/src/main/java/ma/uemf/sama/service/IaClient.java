@@ -10,6 +10,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -17,7 +18,7 @@ import java.util.Map;
  * <ul>
  *   <li>POST /transcrire (multipart "audio") → {texte, langue}</li>
  *   <li>POST /detecter-langue {texte} → {langue} ; langue null = doute, ou lettres arabes</li>
- *   <li>POST /predire {question, langue, contexte} → {reponse, recommandation}</li>
+ *   <li>POST /predire {question, langue, contexte} → {reponse, recommandation, suggestions}</li>
  *   <li>POST /synthese {texte, langue} → audio (audio/mpeg ou audio/wav)</li>
  * </ul>
  */
@@ -35,7 +36,11 @@ public class IaClient {
                                    String risques, Double confiance, boolean saisonSuivante) {
     }
 
-    public record Prediction(String reponse, RecommandationIa recommandation) {
+    /** suggestions : questions à proposer en boutons quand le modèle doute ou ne sait pas répondre ; sinon vide. */
+    public record Prediction(String reponse, RecommandationIa recommandation, List<String> suggestions) {
+        public Prediction {
+            suggestions = suggestions == null ? List.of() : List.copyOf(suggestions);
+        }
     }
 
     /** Ce que le modèle reçoit pour répondre : la question et tout le contexte de la parcelle. */

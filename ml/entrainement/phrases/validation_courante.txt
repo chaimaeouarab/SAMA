@@ -1,0 +1,258 @@
+# Validation, tournures COURANTES. GÉNÉRÉES PAR UNE IA (Claude), pas par des agriculteurs.
+# Ajoutées après le premier résultat, car validation.txt ne contient que des tournures détournées. Écrites avant tout essai sur elles.
+
+== choix DARIJA latin
+salam khoya chno ghadi nzr3 had l3am f lard dyali
+3afak 9oliya achno nqdr nzre3 f had lwe9t
+wach momkin nzr3 l7omos f la9lim dyalna
+bghit nsewl chno lmzyan bach nzr3o had l3am
+nzr3 lgm7 wla ch3ir chno li hsen
+
+== date DARIJA latin
+gol lia wa9tach ndir zri3a d lgm7
+fou9ach nbdaw nzr3o lbtata
+lful f achmn chhar kayt zre3
+wach 3ad n9der nzr3 ch3ir f decembre
+bghit n3ref lwa9t lmzyan l zra3 d lbsla
+
+== eau DARIJA latin
+chal dyal lma khaso lgm7
+bghit n3rf ch7al mn lma n3ti l matisha
+wach khasni nsqi lful wla la
+sh7al d lma ghadi ykhes lbtata f lmossim kaml
+kol ch7al nsqi felfla
+
+== risque DARIJA latin
+chno lmakhatir li ymken twa9e3 l lgm7
+wach zra3t lbtata fiha lkhatar had l3am
+wach ghaykon jafaf had l3am
+gol lia 3la lkhatar dyal ch3ir
+kayn chi khatar ila zr3t matisha
+
+== pluie DARIJA latin
+wach ghatih chta had simana
+sh7al tahet chta had l3am
+kif ghadi ykon ljaw ghedda
+chta t3etlat had l3am 3lach
+wach kayna chi chta had lyam
+
+== historique DARIJA latin
+ch7al tahet d chta l3am li fat
+ina 3am kan fih ljafaf bzaf
+kif kant chta f 2019
+wach 2022 kan 3am dyal jafaf
+bghit nchouf chta dyal snin li dazo
+
+== aide DARIJA latin
+salam labas 3lik
+bghit chi mosa3ada 3afak
+chno n9der nsewlk 3lih
+chokran bzaf 3la lmosa3ada
+kifach khedam had lprograme
+
+== hors_sujet DARIJA latin
+bch7al lkilo dyal matisha lyouma
+kifach nzr3 lbtata
+chno dwa dyal lmard d lgm7
+mnin nchri zri3a dyal ch3ir
+wa9tach n7sdo lgm7
+
+== choix DARIJA arabe
+السلام خويا شنو غادي نزرع هاد العام ف الارض ديالي
+عافاك قول ليا اش نقدر نزرع ف هاد الوقت
+واش ممكن نزرع الحمص ف المنطقة ديالنا
+نزرع القمح ولا الشعير شنو اللي حسن
+
+== date DARIJA arabe
+قول ليا وقتاش ندير الزريعة ديال القمح
+فوقاش نبداو نزرعو البطاطا
+الفول ف اشمن شهر كيتزرع
+بغيت نعرف الوقت المزيان ل زراعة البصلة
+
+== eau DARIJA arabe
+بغيت نعرف شحال من الما نعطي ل الماطيشة
+واش خاصني نسقي الفول ولا لا
+شحال د الما غادي يخص البطاطا ف الموسم كامل
+كل شحال نسقي الفلفلة
+
+== risque DARIJA arabe
+شنو المخاطر اللي يمكن توقع ل القمح
+واش زراعة البطاطا فيها الخطر هاد العام
+واش غايكون الجفاف هاد العام
+كاين شي خطر الا زرعت الماطيشة
+
+== pluie DARIJA arabe
+واش غاطيح الشتا هاد السيمانة
+شحال طاحت الشتا هاد العام
+كيف غادي يكون الجو غدا
+واش كاينة شي شتا هاد الايام
+
+== historique DARIJA arabe
+شحال طاحت ديال الشتا العام اللي فات
+اينا عام كان فيه الجفاف بزاف
+كيف كانت الشتا ف 2019
+واش 2022 كان عام ديال الجفاف
+
+== aide DARIJA arabe
+السلام لاباس عليك
+بغيت شي مساعدة عافاك
+شنو نقدر نسولك عليه
+كيفاش خدام هاد البرنامج
+
+== hors_sujet DARIJA arabe
+بشحال الكيلو ديال الماطيشة اليوم
+كيفاش نزرع البطاطا
+شنو الدوا ديال المرض د القمح
+منين نشري الزريعة ديال الشعير
+
+== choix ARABE arabe
+السلام عليكم ماذا ازرع في ارضي هذه السنة
+هل من الممكن زراعة الحمص في منطقتنا
+القمح ام الشعير ايهما افضل هذا العام
+ما هو المحصول الذي تنصح به لارضي
+
+== date ARABE arabe
+اريد ان اعرف متى ازرع القمح
+متى نبدا زراعة البطاطس
+في اي شهر يزرع الفول عادة
+ما هو الوقت الملائم لزراعة البصل
+
+== eau ARABE arabe
+كم من الماء اعطي للطماطم
+هل يجب سقي الفول
+ما مقدار الماء الذي تحتاجه البطاطس طوال الموسم
+كل كم يوم اسقي الفلفل
+
+== risque ARABE arabe
+ما المخاطر التي قد تصيب القمح
+هل في زراعة البطاطس خطر هذا العام
+هل سيكون الجفاف هذا العام
+هل توجد مخاطر اذا زرعت الطماطم
+
+== pluie ARABE arabe
+هل ستمطر في الايام القادمة
+كم نزل من المطر هذه السنة
+كيف سيكون الجو يوم الغد
+هل كمية المطر هذا العام عادية
+
+== historique ARABE arabe
+كم نزل من المطر في السنة الماضية
+في اي سنة كان الجفاف شديدا
+كيف كانت الامطار في 2019
+هل كانت 2022 سنة جفاف
+
+== aide ARABE arabe
+السلام عليكم كيف حالك
+اريد بعض المساعدة من فضلك
+ما الاسئلة التي يمكنني طرحها
+كيف يعمل هذا البرنامج
+
+== hors_sujet ARABE arabe
+كم سعر كيلو الطماطم اليوم
+كيف ازرع البطاطس
+ما دواء مرض القمح
+اين اشتري بذور الشعير
+
+== choix FRANCAIS latin
+bonjour je voudrais savoir quoi semer cette année dans mon champ
+est-ce possible de cultiver des pois chiches dans notre région
+blé ou orge, lequel est le meilleur choix
+qu'est-ce que vous me recommandez de planter
+je peu planter koi sur mon terin
+
+== date FRANCAIS latin
+dites-moi quand je dois semer le blé
+on commence à planter les pommes de terre quand
+les fèves ça se sème quel mois
+est-ce que je peux encore semer l'orge en décembre
+quel est le meilleur moment pour l'oignon
+
+== eau FRANCAIS latin
+combien d'eau je dois donner aux tomates
+est-ce que je dois arroser les fèves
+il faut combien d'eau pour la pomme de terre sur toute la saison
+tous les combien de jours j'arrose les poivrons
+les besoins en eau du mais svp
+
+== risque FRANCAIS latin
+quels sont les risques pour le blé cette année
+planter des pommes de terre c'est risqué cette année ?
+est-ce qu'il y aura une sécheresse cette année
+dis moi les dangers pour mon orge
+il y a un risque si je sème des tomates
+
+== pluie FRANCAIS latin
+est-ce qu'il pleuvra cette semaine
+combien il a plu cette année
+quel temps il fera demain
+est-ce que la pluie est normale cette saison
+sa va pleuvoir bientot ?
+
+== historique FRANCAIS latin
+combien il a plu l'année dernière
+quelle année a été la plus sèche
+comment était la pluie en 2019
+est-ce que 2022 était une année de sécheresse
+je veux voir la pluie des années précédentes
+
+== aide FRANCAIS latin
+bonjour comment vas-tu
+j'ai besoin d'un peu d'aide s'il vous plaît
+quelles questions je peux te poser
+merci beaucoup pour ton aide
+comment fonctionne cette appli
+
+== hors_sujet FRANCAIS latin
+combien coûte le kilo de tomates aujourd'hui
+comment planter les pommes de terre
+quel produit contre les maladies du blé
+où acheter des semences d'orge
+quand est-ce qu'on récolte le blé
+
+== choix ANGLAIS latin
+hello i want to know what to plant this year in my field
+is it possible to grow chickpeas in our region
+wheat or barley, which one is the best choice
+what would you recommend planting
+
+== date ANGLAIS latin
+tell me when i should sow wheat
+when do we start planting potatoes
+in which month are fava beans sown
+what is the right moment for onions
+
+== eau ANGLAIS latin
+how much water should i give to tomatoes
+do i have to water the fava beans
+how much water do potatoes need for the whole season
+every how many days do i water peppers
+
+== risque ANGLAIS latin
+what are the risks for wheat this year
+is planting potatoes risky this year
+will there be drought this year
+are there risks if i sow tomatoes
+
+== pluie ANGLAIS latin
+will it rain in the coming days
+how much did it rain this year
+what will the weather be tomorrow
+is the rain normal this season
+
+== historique ANGLAIS latin
+how much did it rain last year
+which year was the driest
+how was the rain in 2019
+was 2022 a drought year
+
+== aide ANGLAIS latin
+hello how are you
+i need some help please
+what questions can i ask you
+how does this application work
+
+== hors_sujet ANGLAIS latin
+how much is a kilo of tomatoes today
+how do you plant potatoes
+what product against wheat disease
+where do i buy barley seeds
