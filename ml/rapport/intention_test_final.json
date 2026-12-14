@@ -1,0 +1,420 @@
+{
+ "origine": "questions synthétiques, écrites par une IA indépendante ; aucune ne vient d'un agriculteur",
+ "objectif": {
+  "justes_min": 0.85,
+  "erreurs_max": 0.05
+ },
+ "reussi": true,
+ "tableau": {
+  "Ensemble": {
+   "mots-clés": {
+    "n": 100,
+    "justes": 46,
+    "precisions": 37,
+    "erreurs": 17,
+    "part_justes": 0.46,
+    "part_erreurs": 0.17,
+    "justes_intervalle_95": [
+     0.366,
+     0.557
+    ]
+   },
+   "modèle": {
+    "n": 100,
+    "justes": 93,
+    "precisions": 4,
+    "erreurs": 3,
+    "part_justes": 0.93,
+    "part_erreurs": 0.03,
+    "justes_intervalle_95": [
+     0.863,
+     0.966
+    ]
+   }
+  },
+  "DARIJA (LATIN)": {
+   "mots-clés": {
+    "n": 40,
+    "justes": 12,
+    "precisions": 21,
+    "erreurs": 7,
+    "part_justes": 0.3,
+    "part_erreurs": 0.175,
+    "justes_intervalle_95": [
+     0.181,
+     0.454
+    ]
+   },
+   "modèle": {
+    "n": 40,
+    "justes": 33,
+    "precisions": 4,
+    "erreurs": 3,
+    "part_justes": 0.825,
+    "part_erreurs": 0.075,
+    "justes_intervalle_95": [
+     0.68,
+     0.913
+    ]
+   }
+  },
+  "Sujet : choix": {
+   "mots-clés": {
+    "n": 19,
+    "justes": 11,
+    "precisions": 6,
+    "erreurs": 2,
+    "part_justes": 0.579,
+    "part_erreurs": 0.105,
+    "justes_intervalle_95": [
+     0.363,
+     0.769
+    ]
+   },
+   "modèle": {
+    "n": 19,
+    "justes": 17,
+    "precisions": 2,
+    "erreurs": 0,
+    "part_justes": 0.895,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.686,
+     0.971
+    ]
+   }
+  },
+  "Sujet : date": {
+   "mots-clés": {
+    "n": 15,
+    "justes": 5,
+    "precisions": 3,
+    "erreurs": 7,
+    "part_justes": 0.333,
+    "part_erreurs": 0.467,
+    "justes_intervalle_95": [
+     0.152,
+     0.583
+    ]
+   },
+   "modèle": {
+    "n": 15,
+    "justes": 14,
+    "precisions": 0,
+    "erreurs": 1,
+    "part_justes": 0.933,
+    "part_erreurs": 0.067,
+    "justes_intervalle_95": [
+     0.702,
+     0.988
+    ]
+   }
+  },
+  "Sujet : eau": {
+   "mots-clés": {
+    "n": 13,
+    "justes": 11,
+    "precisions": 1,
+    "erreurs": 1,
+    "part_justes": 0.846,
+    "part_erreurs": 0.077,
+    "justes_intervalle_95": [
+     0.578,
+     0.957
+    ]
+   },
+   "modèle": {
+    "n": 13,
+    "justes": 13,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.772,
+     1.0
+    ]
+   }
+  },
+  "Sujet : risque": {
+   "mots-clés": {
+    "n": 12,
+    "justes": 9,
+    "precisions": 2,
+    "erreurs": 1,
+    "part_justes": 0.75,
+    "part_erreurs": 0.083,
+    "justes_intervalle_95": [
+     0.468,
+     0.911
+    ]
+   },
+   "modèle": {
+    "n": 12,
+    "justes": 11,
+    "precisions": 1,
+    "erreurs": 0,
+    "part_justes": 0.917,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.646,
+     0.985
+    ]
+   }
+  },
+  "Sujet : pluie": {
+   "mots-clés": {
+    "n": 12,
+    "justes": 10,
+    "precisions": 2,
+    "erreurs": 0,
+    "part_justes": 0.833,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.552,
+     0.953
+    ]
+   },
+   "modèle": {
+    "n": 12,
+    "justes": 10,
+    "precisions": 1,
+    "erreurs": 1,
+    "part_justes": 0.833,
+    "part_erreurs": 0.083,
+    "justes_intervalle_95": [
+     0.552,
+     0.953
+    ]
+   }
+  },
+  "Sujet : historique": {
+   "mots-clés": {
+    "n": 9,
+    "justes": 0,
+    "precisions": 5,
+    "erreurs": 4,
+    "part_justes": 0.0,
+    "part_erreurs": 0.444,
+    "justes_intervalle_95": [
+     0.0,
+     0.299
+    ]
+   },
+   "modèle": {
+    "n": 9,
+    "justes": 9,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.701,
+     1.0
+    ]
+   }
+  },
+  "Sujet : hors_sujet": {
+   "mots-clés": {
+    "n": 9,
+    "justes": 0,
+    "precisions": 7,
+    "erreurs": 2,
+    "part_justes": 0.0,
+    "part_erreurs": 0.222,
+    "justes_intervalle_95": [
+     0.0,
+     0.299
+    ]
+   },
+   "modèle": {
+    "n": 9,
+    "justes": 9,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.701,
+     1.0
+    ]
+   }
+  },
+  "Sujet : aide": {
+   "mots-clés": {
+    "n": 11,
+    "justes": 0,
+    "precisions": 11,
+    "erreurs": 0,
+    "part_justes": 0.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.0,
+     0.259
+    ]
+   },
+   "modèle": {
+    "n": 11,
+    "justes": 10,
+    "precisions": 0,
+    "erreurs": 1,
+    "part_justes": 0.909,
+    "part_erreurs": 0.091,
+    "justes_intervalle_95": [
+     0.623,
+     0.984
+    ]
+   }
+  },
+  "DARIJA (ARABE)": {
+   "mots-clés": {
+    "n": 20,
+    "justes": 10,
+    "precisions": 5,
+    "erreurs": 5,
+    "part_justes": 0.5,
+    "part_erreurs": 0.25,
+    "justes_intervalle_95": [
+     0.299,
+     0.701
+    ]
+   },
+   "modèle": {
+    "n": 20,
+    "justes": 20,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  "ARABE (ARABE)": {
+   "mots-clés": {
+    "n": 15,
+    "justes": 10,
+    "precisions": 4,
+    "erreurs": 1,
+    "part_justes": 0.667,
+    "part_erreurs": 0.067,
+    "justes_intervalle_95": [
+     0.417,
+     0.848
+    ]
+   },
+   "modèle": {
+    "n": 15,
+    "justes": 15,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.796,
+     1.0
+    ]
+   }
+  },
+  "FRANCAIS (LATIN)": {
+   "mots-clés": {
+    "n": 15,
+    "justes": 8,
+    "precisions": 5,
+    "erreurs": 2,
+    "part_justes": 0.533,
+    "part_erreurs": 0.133,
+    "justes_intervalle_95": [
+     0.301,
+     0.752
+    ]
+   },
+   "modèle": {
+    "n": 15,
+    "justes": 15,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.796,
+     1.0
+    ]
+   }
+  },
+  "ANGLAIS (LATIN)": {
+   "mots-clés": {
+    "n": 10,
+    "justes": 6,
+    "precisions": 2,
+    "erreurs": 2,
+    "part_justes": 0.6,
+    "part_erreurs": 0.2,
+    "justes_intervalle_95": [
+     0.313,
+     0.832
+    ]
+   },
+   "modèle": {
+    "n": 10,
+    "justes": 10,
+    "precisions": 0,
+    "erreurs": 0,
+    "part_justes": 1.0,
+    "part_erreurs": 0.0,
+    "justes_intervalle_95": [
+     0.722,
+     1.0
+    ]
+   }
+  }
+ },
+ "confusions": {
+  "choix -> None": 2,
+  "date -> choix": 1,
+  "risque -> None": 1,
+  "pluie -> None": 1,
+  "pluie -> historique": 1,
+  "aide -> hors_sujet": 1
+ },
+ "rates": [
+  {
+   "texte": "bghit nzr3 chi haja tjib lflous chno nsiyb",
+   "sujet": "choix",
+   "predit": null
+  },
+  {
+   "texte": "nzr3 l7mes wla lfoul?",
+   "sujet": "choix",
+   "predit": null
+  },
+  {
+   "texte": "3la ach7al nzr3 lbtata",
+   "sujet": "date",
+   "predit": "choix"
+  },
+  {
+   "texte": "l7rara ghadi tdrb lmahsoul?",
+   "sujet": "risque",
+   "predit": null
+  },
+  {
+   "texte": "ch7al tay7 mn oktobr",
+   "sujet": "pluie",
+   "predit": null
+  },
+  {
+   "texte": "had l3am fih chta ktar mn l3am li fat?",
+   "sujet": "pluie",
+   "predit": "historique"
+  },
+  {
+   "texte": "kifach nkhdm b had tatbi9",
+   "sujet": "aide",
+   "predit": "hors_sujet"
+  }
+ ],
+ "modele_sha256": "ab7692fc8879331b1276d6a0504ec3f1b328e15a32fb774d4efa7e137c63e360"
+}

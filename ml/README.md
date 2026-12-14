@@ -71,5 +71,7 @@ Téléchargés par `python -m entrainement.corpus_langue` dans `corpus/`, **hors
 python -m entrainement.corpus_langue      # une fois : mêmes corpus que la langue
 python -m entrainement.intention          # entraîne, compare aux mots-clés, écrit le candidat
 ```
-- Résultats, origine des phrases et limites : `rapport/intention_validation.md`. **Modèle figé le 14/12/2026** : relancer `entrainement.intention` remplacerait le fichier figé (un test vérifie son empreinte).
+- Validation (78 %, objectif de 85 % non atteint, a servi au réglage) et origine des phrases : `rapport/intention_validation.md`.
+- Test final sur 100 questions **synthétiques** : 93 bons sujets, 3 erreurs ; darija latine 33 sur 40, sous l'objectif. `rapport/intention_test_final.md`. Un test avec de vraies questions reste à faire.
+- **Modèle figé le 14/12/2026** : relancer `entrainement.intention` remplacerait le fichier figé (un test vérifie son empreinte).
 - Entraîné en partie sur DODa (CC BY-NC) et MASSIVE (CC BY 4.0) : usage non commercial, avec citation.

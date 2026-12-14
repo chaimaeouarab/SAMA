@@ -67,4 +67,4 @@ Chaque groupe (sujet, langue, alphabet, origine) pèse autant. « Erreur » = ma
 `phrases/non_regression.csv` : 2 phrases réelles (celles essayées en production) et 17 générées. « guliya shnu nqdr nzr3 had leam? » ressemble à des phrases d'entraînement : qu'elle marche ne prouve rien sur les phrases nouvelles.
 
 ## Test final
-`entrainement/tester_intention.py`, écrit avant d'ouvrir les questions : 100 questions **synthétiques**, écrites par une IA indépendante. À lancer une seule fois, modèle figé. Un test avec de vraies questions d'agriculteurs reste à faire.
+`entrainement/tester_intention.py`, écrit avant d'ouvrir les questions : 100 questions **synthétiques**, écrites par une IA indépendante. Lancé une seule fois, modèle figé : `intention_test_final.md`. Un test avec de vraies questions d'agriculteurs reste à faire.
