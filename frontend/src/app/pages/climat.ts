@@ -74,6 +74,9 @@ import { Langues } from '../coeur/langues';
     :host {
       display: block;
     }
+    h2 {
+      margin: 0 0 0.25rem;
+    }
     p {
       margin: 0.25rem 0;
     }
@@ -87,7 +90,7 @@ import { Langues } from '../coeur/langues';
       position: relative;
       display: flex;
       height: 150px;
-      border-bottom: 1px solid var(--secondaire);
+      border-bottom: 1px solid var(--secondary);
       touch-action: pan-y;
     }
     .case {
@@ -101,21 +104,22 @@ import { Langues } from '../coeur/langues';
       max-width: 24px;
       margin: 0 auto;
       border-radius: 4px 4px 0 0;
-      background: var(--eau);
+      background: #5b6b7c;
     }
     .choisie .barre {
-      background: var(--texte);
+      background: var(--lime);
+      outline: 2px solid var(--ink);
     }
     .moyenne {
       position: absolute;
       inset-inline: 0;
-      border-top: 2px solid var(--texte);
+      border-top: 2px solid var(--ink);
       pointer-events: none;
     }
     .trait {
       display: inline-block;
       width: 1.5rem;
-      border-top: 2px solid var(--texte);
+      border-top: 2px solid var(--ink);
       vertical-align: middle;
     }
     .bornes {
@@ -126,7 +130,7 @@ import { Langues } from '../coeur/langues';
       display: flex;
       align-items: center;
       min-height: 56px;
-      color: var(--vert);
+      color: var(--ink);
       font-weight: 700;
       cursor: pointer;
     }

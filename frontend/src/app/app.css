@@ -1,0 +1,174 @@
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 1rem var(--gouttiere);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 56px;
+}
+
+.logo img {
+  width: auto;
+  height: 40px;
+}
+
+.onglets {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 72%);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--ombre);
+}
+
+.onglets a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.onglets a:hover {
+  background: rgb(16 16 16 / 6%);
+}
+
+/* L'onglet choisi : fond vert-citron et un trait sous le mot, jamais la couleur seule. */
+.onglets a.ici {
+  background: var(--lime);
+  font-weight: 800;
+}
+
+.onglets a.ici span {
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+
+.outils {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.langue,
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.langue {
+  padding: 0 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+}
+
+.avatar {
+  background: var(--lime);
+  border: 2px solid transparent;
+}
+
+.avatar.ici {
+  border-color: var(--ink);
+}
+
+main {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0.5rem var(--gouttiere) 3rem;
+}
+
+app-avis {
+  margin-bottom: 1rem;
+}
+
+/* Tablette et téléphone : les onglets en bas, toujours visibles. */
+@media (max-width: 899px) {
+  header {
+    grid-template-columns: 1fr auto;
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  .langue span {
+    max-width: 6.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .onglets {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    justify-content: space-around;
+    gap: 0;
+    padding: 0.4rem 0.5rem max(0.4rem, env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--ligne);
+    border-radius: 0;
+    background: rgb(255 255 255 / 96%);
+  }
+
+  .onglets a {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.1rem;
+    min-width: 0;
+    min-height: 64px;
+    padding: 0.25rem 0.2rem;
+    border-radius: 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  .onglets a.ici {
+    background: transparent;
+  }
+
+  .onglets a.ici app-icone {
+    padding: 0.2rem 1rem;
+    border-radius: 999px;
+    background: var(--lime);
+  }
+
+  main.avec-barre {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  .langue span {
+    display: none;
+  }
+}

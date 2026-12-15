@@ -1,16 +1,41 @@
-/* Mêmes couleurs et mêmes formes que l'application mobile (CLAUDE.md, section 7). */
+/*
+ * Couleurs, polices et formes du kit SAMA (SAMA-DESIGN-KIT/design-tokens), les mêmes que sur le mobile.
+ * Polices dans public/fonts (licence OFL) : aucune demande à un service extérieur.
+ */
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Alexandria';
+  src: url('/fonts/Alexandria.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 :root {
-  --vert: #0c5a3b;
-  --vert2: #2a7556;
-  --teinte: #e3f0e8;
-  --fond: #f4f6f4;
-  --texte: #1b2b23;
-  --secondaire: #6b7a72;
-  --ligne: #e6ece8;
-  --eau: #2f7fb5;
-  --ambre: #c98a1c;
-  --danger: #b4531a;
-  --ombre: 0 6px 18px rgb(12 90 59 / 12%);
+  --ink: #101010;
+  --paper: #fafaf8;
+  --lime: #d2fa32;
+  --sky: #a8d9ff;
+  --surface: #ffffff;
+  --secondary: #344353;
+  --error: #96251d;
+  --ligne: rgb(16 16 16 / 12%);
+  --ombre: 0 8px 24px rgb(0 0 0 / 7%);
+  --rayon: 24px;
+  --gouttiere: 20px;
+  --largeur: 1360px;
+  --police: 'Manrope', 'Alexandria', system-ui, 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gouttiere: 48px;
+  }
 }
 
 *,
@@ -19,43 +44,69 @@
   box-sizing: border-box;
 }
 
+html {
+  background: var(--paper);
+}
+
 body {
   margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  /* Polices de l'appareil : aucune demande à un service extérieur. */
-  font:
-    1.0625rem/1.5 system-ui,
-    'Segoe UI',
-    'Noto Sans Arabic',
-    sans-serif;
+  min-height: 100vh;
+  /* Le ciel qui se fond dans le papier. */
+  background: linear-gradient(180deg, var(--sky) 0, #d7ecfc 380px, var(--paper) 860px) no-repeat;
+  color: var(--ink);
+  font-family: var(--police);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(ar),
+:lang(ary) {
+  line-height: 1.7;
+  letter-spacing: normal !important;
+}
+
+img {
+  max-width: 100%;
 }
 
 h1 {
-  font-size: 1.6rem;
-  line-height: 1.3;
   margin: 0 0 1rem;
+  font-size: clamp(2.125rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: 1.15rem;
   margin: 0 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--eau);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--lime);
 }
 
 /* Le titre reçoit le focus au changement de page pour le lecteur d'écran, pas pour le clavier. */
 h1:focus {
   outline: none;
+  box-shadow: none;
 }
 
 .carte {
-  background: #fff;
-  border-radius: 22px;
-  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
   box-shadow: var(--ombre);
 }
 
@@ -63,27 +114,49 @@ h1:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
   min-height: 56px;
-  padding: 0.75rem 1.5rem;
-  border: 2px solid var(--vert);
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--ink);
   border-radius: 999px;
-  background: var(--vert);
+  background: var(--ink);
   color: #fff;
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 100ms ease;
+}
+
+.bouton:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .bouton.clair {
-  background: #fff;
-  color: var(--vert);
+  background: var(--surface);
+  border-color: var(--ligne);
+  color: var(--ink);
+}
+
+.bouton.lime {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
 }
 
 .bouton:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+/* L'étincelle vert-citron devant « Demander à SAMA ». */
+.bouton .accent {
+  color: var(--lime);
+}
+
+/* Les flèches suivent le sens de lecture. */
+[dir='rtl'] .sens {
+  transform: scaleX(-1);
 }
 
 form {
@@ -97,23 +170,31 @@ form {
 }
 
 .champ label {
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .champ input,
-.champ select {
+.champ select,
+.champ textarea {
   width: 100%;
   min-height: 56px;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--secondaire);
+  border: 1px solid #8a96a3;
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
 
+.champ input:focus-visible,
+.champ select:focus-visible,
+.champ textarea:focus-visible {
+  border-color: var(--ink);
+}
+
 .champ input[aria-invalid='true'] {
-  border-color: var(--danger);
+  border: 2px solid var(--error);
 }
 
 .champ small {
@@ -122,12 +203,12 @@ form {
 
 /* Le texte est accompagné d'une icône : jamais la couleur seule. */
 .erreur {
-  color: #8f3d0e;
-  font-weight: 600;
+  color: var(--error);
+  font-weight: 700;
 }
 
 .etroit {
-  max-width: 34rem;
+  max-width: 36rem;
   margin: 0 auto;
 }
 
@@ -141,15 +222,60 @@ form {
   margin: 0;
 }
 
+/* Bulle de la question : vert-citron, alignée du côté de la personne. */
 .question {
   justify-self: end;
   max-width: 90%;
-  padding: 0.75rem 1rem;
-  border-radius: 16px;
-  background: var(--vert);
-  color: #fff;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+[dir='rtl'] .question {
+  border-radius: 20px 20px 20px 6px;
+}
+
+/* Petite étiquette arrondie : date, lieu, source. */
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--ligne);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.discret {
+  color: var(--secondary);
+  font-size: 1rem;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Changement de page : un fondu court. */
+main > :not(router-outlet, app-avis) {
+  animation: apparaitre 180ms ease-out;
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,170 @@
+:host {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Téléphone : bonjour, la scène, puis l'action. Ordinateur : 5 colonnes de texte, 7 pour la scène. */
+.heros {
+  display: grid;
+  grid-template-areas: 'lieu' 'titre' 'scene' 'action';
+  gap: 0.75rem;
+}
+
+.lieu {
+  grid-area: lieu;
+  justify-self: start;
+  margin: 0;
+}
+
+h1 {
+  grid-area: titre;
+  margin: 0;
+  font-size: clamp(2.125rem, 9vw, 4.5rem);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.asterisque {
+  margin-inline-start: 0.1em;
+  color: var(--lime);
+  -webkit-text-stroke: 1px rgb(16 16 16 / 15%);
+}
+
+.scene {
+  grid-area: scene;
+  justify-self: center;
+  max-width: 420px;
+}
+
+.action {
+  grid-area: action;
+  justify-self: stretch;
+  min-height: 60px;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 900px) {
+  .heros {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      'lieu lieu lieu lieu lieu scene scene scene scene scene scene scene'
+      'titre titre titre titre titre scene scene scene scene scene scene scene'
+      'action action action action action scene scene scene scene scene scene scene';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .lieu {
+    align-self: end;
+    margin-top: 3rem;
+  }
+
+  .scene {
+    max-width: none;
+  }
+
+  .action {
+    justify-self: start;
+    padding-inline: 2rem;
+  }
+}
+
+/* La pluie de la saison et le dernier conseil. */
+.resume {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+}
+
+.tuile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.tuile img {
+  flex: none;
+  width: clamp(72px, 20vw, 120px);
+  height: auto;
+}
+
+.tuile div {
+  min-width: 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--ligne);
+}
+
+.tuile h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.tuile p {
+  margin: 0.2rem 0 0;
+}
+
+.grand {
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+#saison .grand {
+  display: inline-block;
+  padding-bottom: 0.2rem;
+  border-bottom: 5px solid var(--lime);
+}
+
+.sombre {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.sombre div {
+  border-color: rgb(255 255 255 / 20%);
+}
+
+.sombre .provisoire {
+  margin-top: 0.6rem;
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+/* Le détail : le climat depuis 1984, les conseils, les activités. */
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.details h2 {
+  margin: 0;
+}
+
+.attente {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sablier {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--lime);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: tourne 0.9s linear infinite;
+}
+
+@keyframes tourne {
+  to {
+    transform: rotate(1turn);
+  }
+}

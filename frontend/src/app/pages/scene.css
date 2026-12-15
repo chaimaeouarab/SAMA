@@ -1,0 +1,138 @@
+/* Boîte 1,7:1 ; les couches sont placées en pourcentage (ANIMATIONS.md). */
+:host {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.7;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.parallaxe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 300ms ease-out;
+}
+
+img,
+.ombre,
+.orbite {
+  position: absolute;
+  user-select: none;
+}
+
+.nuage {
+  width: 20%;
+  height: auto;
+  animation: derive 18s ease-in-out infinite alternate;
+}
+
+.n1 {
+  inset-inline-start: 6%;
+  top: 10%;
+}
+
+.n2 {
+  inset-inline-start: 80%;
+  top: 20%;
+  width: 16%;
+  animation-duration: 26s;
+  animation-direction: alternate-reverse;
+}
+
+.orbite {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 24%;
+  overflow: visible;
+}
+
+.orbite ellipse {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+}
+
+.ombre {
+  left: 18%;
+  bottom: 2%;
+  width: 64%;
+  height: 9%;
+  border-radius: 50%;
+  background: rgb(16 40 70 / 28%);
+  filter: blur(18px);
+}
+
+.ferme {
+  left: 4%;
+  bottom: 6%;
+  width: 92%;
+  height: auto;
+  animation: flotte 6s ease-in-out infinite;
+}
+
+/* x = 50 + 29 cos t %, y = 12 + 5 sin t % : une ellipse en 24 s. */
+.satellite {
+  left: 0;
+  top: 0;
+  width: 15%;
+  height: auto;
+  offset-path: ellipse(29% 5% at 50% 12%);
+  offset-rotate: 0deg;
+  offset-distance: 12%;
+  animation: orbite 24s linear infinite;
+}
+
+@keyframes flotte {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes derive {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes orbite {
+  from {
+    offset-distance: 12%;
+  }
+  to {
+    offset-distance: 112%;
+  }
+}
+
+:host(.immobile) *,
+:host(.cachee) * {
+  animation-play-state: paused !important;
+}
+
+.pause {
+  position: absolute;
+  inset-inline-end: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ligne);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 85%);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallaxe {
+    transform: none !important;
+  }
+}

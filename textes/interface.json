@@ -131,5 +131,11 @@
   "hi_vide": {"dar": "باقي ما سولتي على والو.", "ar": "لم تطرح أي سؤال بعد.", "en": "You have not asked anything yet.", "fr": "Vous n’avez pas encore posé de question."},
   "voir_plus": {"dar": "شوف كثر", "ar": "عرض المزيد", "en": "Show more", "fr": "Voir plus"},
   "re_langue_note": {"dar": "هادي لغة التطبيق. إلا كتبتي بالحروف العربية، سما كتجاوب باللغة اللي ختاريتي فاش درتي الحساب.", "ar": "هذه لغة التطبيق. إذا كتبت بالحروف العربية، تجيب سما باللغة المختارة عند إنشاء الحساب.", "en": "This is the app language. For questions in Arabic letters, SAMA answers in the language chosen when you created the account.", "fr": "C’est la langue de l’application. Pour une question en lettres arabes, SAMA répond dans la langue choisie à l’inscription."},
-  "re_apropos": {"dar": "سما كتحسب على 40 عام ديال المعلومات ديال ناسا. ما كتعرفش كيفاش غادي يكون الجو وما كتضمنش الغلة.", "ar": "تعتمد سما على 40 سنة من بيانات ناسا. لا تتوقع الطقس ولا تضمن المحصول.", "en": "SAMA uses 40 years of NASA data. It does not forecast the weather or guarantee a harvest.", "fr": "SAMA s’appuie sur 40 ans de données NASA. Elle ne prévoit pas la météo et ne garantit pas une récolte."}
+  "re_apropos": {"dar": "سما كتحسب على 40 عام ديال المعلومات ديال ناسا. ما كتعرفش كيفاش غادي يكون الجو وما كتضمنش الغلة.", "ar": "تعتمد سما على 40 سنة من بيانات ناسا. لا تتوقع الطقس ولا تضمن المحصول.", "en": "SAMA uses 40 years of NASA data. It does not forecast the weather or guarantee a harvest.", "fr": "SAMA s’appuie sur 40 ans de données NASA. Elle ne prévoit pas la météo et ne garantit pas une récolte."},
+  "n_menu": {"dar": "القائمة", "ar": "القائمة الرئيسية", "en": "Main menu", "fr": "Menu principal"},
+  "anim_pause": {"dar": "وقف الحركة ديال الصورة", "ar": "إيقاف حركة الصورة", "en": "Stop the animation", "fr": "Arrêter l’animation"},
+  "anim_reprendre": {"dar": "رجع الحركة ديال الصورة", "ar": "تشغيل حركة الصورة", "en": "Play the animation", "fr": "Relancer l’animation"},
+  "tb_dernier": {"dar": "آخر نصيحة", "ar": "آخر نصيحة", "en": "Latest advice", "fr": "Dernier conseil"},
+  "tb_ma_culture": {"dar": "الزراعة اللي نصحاتك بيها سما", "ar": "الزراعة التي نصحت بها سما", "en": "Crop suggested by SAMA", "fr": "Culture conseillée"},
+  "source_court": {"dar": "NASA POWER · حسب المواسم اللي فاتو، ماشي ضمانة.", "ar": "NASA POWER · حسب المواسم السابقة، وليس ضمانًا.", "en": "NASA POWER · based on past seasons, not a guarantee.", "fr": "NASA POWER · d’après les saisons passées, ce n’est pas une garantie."}
 }
