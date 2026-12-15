@@ -1,3 +1,5 @@
+import { Scene } from './scene';
+import { Icone } from './icone';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,61 +21,77 @@ const auMaroc = (lat: number, lon: number) => lat > 20.5 && lat < 36.2 && lon > 
 /** Juste après l'inscription : expliquer, puis demander la position et charger les données NASA. */
 @Component({
   selector: 'app-position',
-  imports: [Avis, Deconnexion, FormsModule],
+  imports: [Scene, Icone, Avis, Deconnexion, FormsModule],
   template: `
-    <div class="etroit pile">
-      <h1 tabindex="-1">{{ i18n.t('pos_titre') }}</h1>
-      <p>{{ i18n.t('pos_pourquoi') }}</p>
-      <app-avis>{{ i18n.t('pos_prive') }}</app-avis>
-      @if (erreur(); as e) {
-        <app-avis [alerte]="true">{{ i18n.t(e.cle, ...e.valeurs) }}</app-avis>
-      }
-      <div role="status">
-        @if (etape(); as cle) {
-          <p class="carte"><span aria-hidden="true">⏳</span> {{ i18n.t(cle) }}</p>
+    <app-scene class="survol" />
+    <div class="duo">
+      <div class="carte pile">
+        <h1 tabindex="-1">
+          {{ i18n.langue().rtl ? 'سلام' : 'Salam,' }}
+          <bdi class="nom">{{ session.compte()?.nom }}</bdi>
+        </h1>
+        <p>{{ i18n.t('pos_titre') }}</p>
+        <p>{{ i18n.t('pos_pourquoi') }}</p>
+        <app-avis>{{ i18n.t('pos_prive') }}</app-avis>
+        @if (erreur(); as e) {
+          <app-avis [alerte]="true">{{ i18n.t(e.cle, ...e.valeurs) }}</app-avis>
+        }
+        <div role="status">
+          @if (etape(); as cle) {
+            @if (cle === 'pos_nasa') {
+              <h2><bdi dir="ltr">NASA POWER</bdi></h2>
+            }
+            <progress
+              style="width:100%;accent-color:var(--lime)"
+              [attr.aria-label]="i18n.t(cle)"
+            ></progress>
+            <p class="carte">
+              <span class="chargement" aria-hidden="true"></span> {{ i18n.t(cle) }}
+            </p>
+          }
+        </div>
+        @if (!etape()) {
+          <p>{{ i18n.t('pos_dans_champ') }}</p>
+          <button id="position" type="button" class="bouton" (click)="localiser()">
+            <app-icone nom="repere" /> {{ i18n.t('pos_bouton') }}
+          </button>
+          <form class="carte" (ngSubmit)="ecrire()" novalidate>
+            <h2>{{ i18n.t('pos_main') }}</h2>
+            <span id="aide">{{ i18n.t('pos_main_aide') }}</span>
+            <div class="champ">
+              <label for="latitude">{{ i18n.t('latitude') }}</label>
+              <input
+                id="latitude"
+                name="latitude"
+                dir="ltr"
+                autocomplete="off"
+                aria-describedby="aide"
+                [(ngModel)]="latitude"
+              />
+            </div>
+            <div class="champ">
+              <label for="longitude">{{ i18n.t('longitude') }}</label>
+              <input
+                id="longitude"
+                name="longitude"
+                dir="ltr"
+                autocomplete="off"
+                aria-describedby="aide"
+                [(ngModel)]="longitude"
+              />
+            </div>
+            <button id="ecrire" class="bouton clair">{{ i18n.t('pos_main_bouton') }}</button>
+          </form>
+          <app-deconnexion />
         }
       </div>
-      @if (!etape()) {
-        <p>{{ i18n.t('pos_dans_champ') }}</p>
-        <button id="position" type="button" class="bouton" (click)="localiser()">
-          <span aria-hidden="true">📍</span> {{ i18n.t('pos_bouton') }}
-        </button>
-        <form class="carte" (ngSubmit)="ecrire()" novalidate>
-          <h2>{{ i18n.t('pos_main') }}</h2>
-          <span id="aide">{{ i18n.t('pos_main_aide') }}</span>
-          <div class="champ">
-            <label for="latitude">{{ i18n.t('latitude') }}</label>
-            <input
-              id="latitude"
-              name="latitude"
-              dir="ltr"
-              autocomplete="off"
-              aria-describedby="aide"
-              [(ngModel)]="latitude"
-            />
-          </div>
-          <div class="champ">
-            <label for="longitude">{{ i18n.t('longitude') }}</label>
-            <input
-              id="longitude"
-              name="longitude"
-              dir="ltr"
-              autocomplete="off"
-              aria-describedby="aide"
-              [(ngModel)]="longitude"
-            />
-          </div>
-          <button id="ecrire" class="bouton clair">{{ i18n.t('pos_main_bouton') }}</button>
-        </form>
-        <app-deconnexion />
-      }
     </div>
   `,
 })
 export class Position {
   protected readonly i18n = inject(Langues);
   private readonly api = inject(Api);
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   private readonly localisation = inject(Localisation);
   private readonly routeur = inject(Router);
 

@@ -7,7 +7,7 @@ import { Session } from './session';
 /** [chemin] : la réponse concernée. Une seule voix à la fois. */
 export interface Lecture {
   chemin: string;
-  etat: 'charge' | 'joue' | 'panne';
+  etat: 'charge' | 'joue' | 'pause' | 'panne';
 }
 
 @Injectable({ providedIn: 'root' })
@@ -33,8 +33,19 @@ export class Lecteur {
     });
   }
 
+  readonly progression = this.hautParleur.progression;
+
+  pause(): void {
+    const lecture = this.lecture();
+    if (lecture?.etat !== 'joue') return;
+    this.tour++;
+    this.hautParleur.pause();
+    this.etat.set({ ...lecture, etat: 'pause' });
+  }
+
   async lire(chemin: string): Promise<void> {
-    this.arreter();
+    const avant = this.lecture();
+    if (avant?.etat !== 'pause' || avant.chemin !== chemin) this.arreter();
     const tour = this.tour;
     this.etat.set({ chemin, etat: 'charge' });
     try {

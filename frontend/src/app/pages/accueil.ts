@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Api, Tableau } from '../coeur/api';
-import { imageCulture, nomCulture } from '../coeur/cultures';
+import { nomCulture } from '../coeur/cultures';
 import { dateLongue } from '../coeur/formats';
 import { CleTexte, Langues } from '../coeur/langues';
 import { Panne, panneDe, textePanne } from '../coeur/pannes';
@@ -29,11 +29,8 @@ import { Scene } from './scene';
         </p>
       }
       <h1 tabindex="-1">
-        {{ i18n.t('tb_bonjour', session.compte()?.nom ?? '') }}<span
-          class="asterisque"
-          aria-hidden="true"
-          >✱</span
-        >
+        {{ i18n.langue().rtl ? 'سلام' : 'Salam,' }}
+        <bdi class="nom">{{ session.compte()?.nom }}</bdi>
       </h1>
       <app-scene class="scene" [prioritaire]="true" />
       <a routerLink="/assistant" class="bouton action">
@@ -53,14 +50,12 @@ import { Scene } from './scene';
     } @else if (tableau(); as t) {
       <div class="resume">
         <section class="carte tuile" id="saison">
-          <img src="images/rain.webp" alt="" width="430" height="422" />
+          <app-icone nom="eau" />
           <div>
             <h2>{{ i18n.t('tb_saison') }}</h2>
             @if (t.saisonEnCours; as s) {
               <p class="grand">{{ arrondi(s.pluieCumulee) }} {{ i18n.t('mm') }}</p>
-              @if (s.normale !== null) {
-                <p>{{ i18n.t('tb_normale', arrondi(s.normale)) }}</p>
-              }
+              <p>{{ i18n.t('tb_normale', s.normale === null ? '—' : arrondi(s.normale)) }}</p>
               @if (ecart(); as e) {
                 <p class="ecart">
                   <span aria-hidden="true">{{ e.icone }}</span>
@@ -77,7 +72,7 @@ import { Scene } from './scene';
         </section>
         <section class="carte tuile sombre">
           @if (t.dernieresRecommandations[0]; as c) {
-            <img [src]="imageCulture(c.cultureConseillee)" alt="" width="430" height="400" />
+            <app-icone nom="pousse" />
             <div>
               <h2>{{ i18n.t('tb_dernier') }}</h2>
               <p class="grand">
@@ -89,7 +84,8 @@ import { Scene } from './scene';
               </p>
               @if (c.dateSemis; as jour) {
                 <p>
-                  {{ i18n.t('co_semis') }} : {{ i18n.t('co_vers', dateLongue(jour, i18n.langue())) }}
+                  {{ i18n.t('co_semis') }} :
+                  {{ i18n.t('co_vers', dateLongue(jour, i18n.langue())) }}
                 </p>
               }
               <p class="pastille provisoire">
@@ -97,7 +93,7 @@ import { Scene } from './scene';
               </p>
             </div>
           } @else {
-            <img src="images/ai-sprout.webp" alt="" width="407" height="409" />
+            <app-icone nom="pousse" />
             <div>
               <h2>{{ i18n.t('tb_dernier') }}</h2>
               <p>{{ i18n.t('tb_conseils_vide') }}</p>
@@ -136,7 +132,7 @@ import { Scene } from './scene';
         <span class="sablier" aria-hidden="true"></span> {{ i18n.t('attente') }}
       </p>
     }
-    <app-avis class="source">{{ i18n.t('tb_source') }}</app-avis>
+    <app-avis class="source">{{ i18n.t('tb_source') }} {{ i18n.t('source_court') }}</app-avis>
   `,
   styleUrl: './accueil.css',
 })
@@ -151,7 +147,7 @@ export class Accueil {
   protected readonly textePanne = textePanne;
   protected readonly dateLongue = dateLongue;
   protected readonly nomCulture = nomCulture;
-  protected readonly imageCulture = imageCulture;
+
   protected readonly arrondi = Math.round;
 
   protected readonly ecart = computed<{ icone: string; cle: CleTexte; valeur: number } | null>(

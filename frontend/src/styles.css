@@ -1,35 +1,58 @@
-/*
- * Couleurs, polices et formes du kit SAMA (SAMA-DESIGN-KIT/design-tokens), les mêmes que sur le mobile.
- * Polices dans public/fonts (licence OFL) : aucune demande à un service extérieur.
- */
 @font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/Manrope.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Alexandria';
-  src: url('/fonts/Alexandria.woff2') format('woff2');
+  font-family: 'DM Sans';
+  src: url('/v4/dm-sans-latin-wght-normal.woff2');
   font-weight: 100 900;
+  font-style: normal;
   font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }
-
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/v4/fraunces-latin-wght-italic.woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/v4/fraunces-latin-wght-normal.woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/v4/tajawal-arabic-400-normal.woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/v4/tajawal-arabic-500-normal.woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/v4/tajawal-arabic-700-normal.woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
-  --ink: #101010;
-  --paper: #fafaf8;
-  --lime: #d2fa32;
-  --sky: #a8d9ff;
-  --surface: #ffffff;
-  --secondary: #344353;
-  --error: #96251d;
-  --ligne: rgb(16 16 16 / 12%);
+  --ink: #ffffff;
+  --paper: #041009;
+  --lime: #8dfaa1;
+  --surface: #081e13da;
+  --secondary: #d2e5d8;
+  --error: #ffb4a9;
+  --ligne: #ffffff42;
   --ombre: 0 8px 24px rgb(0 0 0 / 7%);
   --rayon: 24px;
   --gouttiere: 20px;
   --largeur: 1360px;
-  --police: 'Manrope', 'Alexandria', system-ui, 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+  --police: 'DM Sans', 'Tajawal', system-ui, 'Segoe UI', 'Noto Sans Arabic', sans-serif;
 }
 
 @media (min-width: 1024px) {
@@ -51,8 +74,6 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  /* Le ciel qui se fond dans le papier. */
-  background: linear-gradient(180deg, var(--sky) 0, #d7ecfc 380px, var(--paper) 860px) no-repeat;
   color: var(--ink);
   font-family: var(--police);
   font-size: 1.125rem;
@@ -74,7 +95,7 @@ img {
 h1 {
   margin: 0 0 1rem;
   font-size: clamp(2.125rem, 4vw, 3rem);
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -82,7 +103,7 @@ h1 {
 h2 {
   margin: 0 0 0.5rem;
   font-size: 1.375rem;
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1.25;
 }
 
@@ -122,7 +143,7 @@ h1:focus {
   background: var(--ink);
   color: #fff;
   font: inherit;
-  font-weight: 800;
+  font-weight: 650;
   text-decoration: none;
   cursor: pointer;
   transition: transform 100ms ease;
@@ -171,7 +192,7 @@ form {
 
 .champ label {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .champ input,
@@ -204,7 +225,7 @@ form {
 /* Le texte est accompagné d'une icône : jamais la couleur seule. */
 .erreur {
   color: var(--error);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .etroit {
@@ -231,7 +252,7 @@ form {
   border-radius: 20px 20px 6px 20px;
   background: var(--lime);
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -250,7 +271,7 @@ form {
   background: var(--surface);
   border: 1px solid var(--ligne);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .discret {
@@ -269,11 +290,12 @@ form {
 
 /* Changement de page : un fondu court. */
 main > :not(router-outlet, app-avis) {
-  animation: apparaitre 180ms ease-out;
+  animation: apparaitre 380ms ease-out;
 }
 
 @keyframes apparaitre {
   from {
+    transform: translateY(8px);
     opacity: 0;
   }
 }
@@ -285,5 +307,390 @@ main > :not(router-outlet, app-avis) {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+body {
+  overflow-wrap: anywhere;
+}
+.pile > *,
+.champ,
+form,
+input,
+textarea,
+select {
+  min-width: 0;
+}
+.champ small:empty {
+  display: none;
+}
+/* Orbit × Canopy */
+body {
+  background: #041009;
+  font-size: 16px;
+  font-weight: 450;
+  color-scheme: dark;
+  isolation: isolate;
+}
+body::before,
+.demarrage {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #031509 15%, transparent),
+    url('/v4/dew.webp') right 22%/60% auto no-repeat;
+}
+body:has(app-accueil, app-connexion)::before {
+  background:
+    linear-gradient(#0009, transparent 23%, #00100555 67%, #001207ee),
+    linear-gradient(90deg, #000b, transparent 65%),
+    url('/v4/hero.webp') center/cover;
+}
+body:has(app-position, .intro)::before,
+.demarrage {
+  background:
+    linear-gradient(90deg, #000e, #0002),
+    url('/v4/earth.webp') center/cover;
+}
+.demarrage {
+  display: grid;
+  place-items: center;
+}
+body main {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 110px);
+  grid-template-columns: minmax(0, 1fr);
+}
+main > :not(router-outlet, app-avis, app-accueil) {
+  width: min(100%, 530px);
+  margin: 0;
+  display: block;
+}
+main .duo,
+main .discussion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+main .action .accent {
+  display: none;
+}
+body .carte,
+main app-choix-langue {
+  border: 1px solid var(--ligne);
+  border-radius: 20px;
+  background: #081e13ed;
+  padding: 24px;
+}
+@supports (backdrop-filter: blur(1px)) {
+  body .carte,
+  main app-choix-langue {
+    background: #081e13c7;
+    backdrop-filter: blur(17px);
+  }
+}
+body .carte .carte,
+main app-choix-langue button.carte {
+  background: #ffffff0b;
+  backdrop-filter: none;
+  padding: 14px;
+  border-radius: 14px;
+}
+main app-choix-langue ul {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+body :is(h1, h2, .grand) {
+  font-family: Fraunces, Tajawal, serif;
+  font-weight: 480;
+  letter-spacing: -0.042em;
+  line-height: 1.13;
+  overflow-wrap: anywhere;
+}
+main h1 {
+  font-size: clamp(32px, 3vw, 42px);
+}
+main h2 {
+  font-size: 30px;
+}
+.nom {
+  color: #ffdb92;
+  font-style: italic;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+[dir='rtl'],
+:lang(ar),
+:lang(ary) {
+  --police: Tajawal, 'DM Sans', sans-serif;
+  font-family: var(--police);
+  letter-spacing: 0;
+}
+[dir='rtl'] :is(h1, h2, .grand, .nom),
+h1 [dir='rtl'] {
+  font-family: Tajawal, 'DM Sans', sans-serif;
+  letter-spacing: 0;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.35;
+}
+body .question {
+  background: #215237;
+}
+body .bouton:not(.clair):not(.stop) {
+  color: #151206;
+  background: linear-gradient(105deg, #ffdf97, #ffbc38);
+  border: 1px solid #ffdb92;
+  border-radius: 40px;
+  min-height: 60px;
+  padding: 8px 20px;
+  font-size: 18px;
+  font-weight: 650;
+  box-shadow:
+    inset 0 1px #fff8,
+    0 6px 24px #ffbc381f;
+}
+body .bouton.clair {
+  background: #142f22;
+  border-radius: 14px;
+}
+body .champ :is(input, select, textarea),
+main textarea {
+  background: #03130dd9;
+  border: 1px solid var(--ligne);
+  color: white;
+  border-radius: 12px;
+}
+main .exemple::after,
+main app-choix-langue button::after {
+  content: '↗';
+  margin-inline-start: auto;
+  color: var(--lime);
+}
+main .exemple {
+  min-height: 58px;
+  justify-content: flex-start;
+}
+body header .onglets a.ici {
+  background: transparent;
+  box-shadow: inset 0 -2px var(--lime);
+}
+body header .onglets a {
+  font-weight: 550;
+}
+.chargement {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid var(--ligne);
+  border-top-color: var(--lime);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chargement {
+    animation: rotation 1s linear infinite;
+  }
+  @keyframes rotation {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  body::before {
+    animation: aube 4.5s ease-out;
+  }
+  @keyframes aube {
+    from {
+      filter: brightness(0.72);
+      transform: scale(1.025);
+    }
+  }
+  button,
+  .bouton {
+    transition:
+      transform 0.18s,
+      filter 0.18s;
+  }
+  button:hover,
+  .bouton:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
+  button:active,
+  .bouton:active {
+    transform: scale(0.98);
+  }
+}
+@media (max-width: 760px) {
+  body::before,
+  body:has(app-connexion)::before {
+    background:
+      linear-gradient(#0008, transparent 35%, #041009),
+      url('/v4/dew.webp') center 18% / cover;
+    height: 385px;
+  }
+  body:has(app-accueil)::before,
+  body:has(app-position, .intro)::before {
+    height: 470px;
+    background-position: 65% center;
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+  body main {
+    align-content: start;
+    padding-top: 68px;
+  }
+  body:has(app-accueil) main {
+    padding-top: 0;
+  }
+  body .carte,
+  main app-choix-langue {
+    padding: 16px;
+  }
+  main h1,
+  main h2 {
+    font-size: 31px;
+  }
+  body .bouton:not(.clair):not(.stop) {
+    font-size: 16px;
+    padding-inline: 14px;
+  }
+}
+
+main :is(.tuile, .exemple, app-activite-ligne) app-icone {
+  color: var(--lime);
+}
+body main .duo form.carte {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+body main .discussion {
+  grid-template-columns: minmax(0, 1fr);
+}
+body main .reduit {
+  display: none;
+}
+body main .carte .champ small:empty {
+  display: none;
+}
+body main #valider::after,
+body main #position::after {
+  content: '↗';
+  background: #071c11;
+  color: #ffdb92;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+body header:not(:has(nav)) .outils {
+  grid-column: -2/-1;
+}
+body main app-choix-langue:has(.intro) {
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+.intro {
+  padding-block: 120px 36px;
+}
+.intro h1 {
+  font-size: clamp(40px, 5.6vw, 92px);
+}
+.intro p {
+  font: 500 24px Tajawal;
+  text-align: left;
+}
+body main .intro button {
+  width: fit-content;
+}
+main .survol {
+  position: absolute;
+  top: 100px;
+  left: 40%;
+  width: 39%;
+  height: 24%;
+  pointer-events: none;
+}
+main .survol .pause {
+  display: none;
+}
+main .fil:has([role='log']:empty) {
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+}
+main .fil:has([role='log']:empty) .barre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body main .bouton.voix:not(.clair):not(.stop) {
+  color: var(--lime);
+  background: #0a2819;
+  border-color: var(--ligne);
+}
+body main :is(.titre, .discussion aside, .profil) > :is(h1, p),
+body main .discussion aside p {
+  text-shadow: 0 2px 6px #000;
+}
+body main .duo form.carte {
+  box-shadow: none;
+}
+@media (min-width: 761px) {
+  body header .onglets {
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  body header .onglets a {
+    border-radius: 0;
+  }
+  body header .onglets a.ici span {
+    text-decoration: none;
+  }
+  body:has(app-assistant) main .discussion aside p {
+    width: fit-content;
+    background: #041009c9;
+    padding: 6px 12px;
+    border-radius: 12px;
+  }
+  html[dir='rtl'] body:not(:has(app-accueil, app-position, .intro, app-connexion))::before {
+    background-image: linear-gradient(270deg, #031509 10%, transparent), url('/v4/dew.webp');
+    background-position: left 22%;
+  }
+}
+@media (max-width: 760px) {
+  body app-root main:not(:has(app-accueil)) {
+    padding-top: 68px;
+  }
+  body app-root main:has(.intro) {
+    padding-top: 120px;
+  }
+  body main .survol {
+    top: 74px;
+    left: 5%;
+    width: 58%;
+    height: 90px;
+  }
+  body header .onglets a {
+    padding-inline: 2px;
+    font-size: 13px;
+  }
+  body header .onglets a.ici {
+    box-shadow: none;
+  }
+  body header .onglets a.ici app-icone {
+    background: none;
+    padding: 0;
+  }
+  body:has(app-accueil)::before {
+    background-position: 76% center;
   }
 }

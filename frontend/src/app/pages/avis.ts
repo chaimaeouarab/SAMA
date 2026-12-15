@@ -15,11 +15,11 @@ import { Icone } from './icone';
       padding: 0.9rem 1.1rem;
       border: 1px solid var(--ligne);
       border-radius: 16px;
-      background: rgb(255 255 255 / 80%);
+      background: #081e13ed;
     }
     :host(.alerte) {
       border: 2px solid var(--error);
-      background: #fbefed;
+      background: #431c17;
     }
     app-icone {
       margin-top: 0.1rem;

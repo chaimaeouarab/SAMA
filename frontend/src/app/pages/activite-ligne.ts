@@ -1,14 +1,15 @@
+import { Icone, NomIcone } from './icone';
 import { Component, computed, inject, input } from '@angular/core';
 import { Activite, TypeActivite } from '../coeur/api';
 import { nomCulture } from '../coeur/cultures';
 import { dateLongue } from '../coeur/formats';
 import { CleTexte, Langues } from '../coeur/langues';
 
-export const ICONES: Record<TypeActivite, string> = {
-  SEMIS: '🌱',
-  IRRIGATION: '💧',
-  TRAITEMENT: '🧴',
-  RECOLTE: '🌾',
+export const ICONES: Record<TypeActivite, NomIcone> = {
+  SEMIS: 'pousse',
+  IRRIGATION: 'eau',
+  TRAITEMENT: 'couches',
+  RECOLTE: 'recolte',
 };
 
 /**
@@ -24,9 +25,10 @@ export const UNITES: Record<TypeActivite, CleTexte | null> = {
 
 @Component({
   selector: 'app-activite-ligne',
+  imports: [Icone],
   template: `
     @let a = activite();
-    <span aria-hidden="true">{{ icones[a.type] }}</span>
+    <app-icone [nom]="icones[a.type]" />
     <div>
       <strong>{{ i18n.t(cle()) }} · {{ nomCulture(a.cultureCode, i18n.langue()) }}</strong>
       <p>{{ dateLongue(a.date, i18n.langue()) }}{{ quantite() }}</p>
@@ -38,8 +40,17 @@ export const UNITES: Record<TypeActivite, CleTexte | null> = {
   styles: `
     :host {
       display: flex;
+      align-items: flex-start;
       gap: 0.75rem;
-      padding: 0.5rem 0;
+      min-height: 88px;
+      padding: 0 0 1.25rem 1.25rem;
+      border: 0;
+      border-inline-start: 2px solid #76bd8a80;
+    }
+    :host:last-child {
+      min-height: auto;
+      padding-bottom: 0;
+      border-inline-start-color: transparent;
     }
     div {
       min-width: 0;

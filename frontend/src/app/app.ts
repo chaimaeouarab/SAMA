@@ -16,7 +16,7 @@ import { Icone } from './pages/icone';
   template: `
     <header>
       <a routerLink="/" class="logo">
-        <img src="images/sama.svg" alt="SAMA" width="142" height="40" />
+        <img src="v4/sama.svg" alt="SAMA" width="142" height="40" />
       </a>
       @if (avecOnglets()) {
         <nav class="onglets" [attr.aria-label]="i18n.t('n_menu')">
@@ -54,7 +54,7 @@ import { Icone } from './pages/icone';
             [attr.aria-label]="i18n.t('n_reglages')"
             [title]="i18n.t('n_reglages')"
           >
-            <app-icone nom="personne" />
+            <app-icone nom="personne" /><span>{{ i18n.t('n_reglages') }}</span>
           </a>
         }
       </div>

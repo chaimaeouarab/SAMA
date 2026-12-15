@@ -391,10 +391,10 @@ const Map<String, List<String>> textes = {
     'Données jusqu’au %s',
   ],
   'tb_question': [
-    'سول سما على أرضك',
+    'سول سما',
     'اسأل سما عن أرضك',
     'Ask SAMA about your field',
-    'Poser une question à SAMA',
+    'Poser une question',
   ],
   'tb_saison': [
     'الشتا من 1 أكتوبر',
@@ -575,4 +575,11 @@ const Map<String, List<String>> textes = {
     'SAMA uses 40 years of NASA data. It does not forecast the weather or guarantee a harvest.',
     'SAMA s’appuie sur 40 ans de données NASA. Elle ne prévoit pas la météo et ne garantit pas une récolte.',
   ],
+  'n_menu': ['القائمة', 'القائمة الرئيسية', 'Main menu', 'Menu principal'],
+  'pause_audio': ['وقف شوية', 'إيقاف مؤقت', 'Pause', 'Pause'],
+  'anim_pause': ['وقف الحركة ديال الصورة', 'إيقاف حركة الصورة', 'Stop the animation', 'Arrêter l’animation'],
+  'anim_reprendre': ['رجع الحركة ديال الصورة', 'تشغيل حركة الصورة', 'Play the animation', 'Relancer l’animation'],
+  'tb_dernier': ['آخر نصيحة', 'آخر نصيحة', 'Latest advice', 'Dernier conseil'],
+  'tb_ma_culture': ['الزراعة اللي نصحاتك بيها سما', 'الزراعة التي نصحت بها سما', 'Crop suggested by SAMA', 'Culture conseillée'],
+  'source_court': ['NASA POWER · حسب المواسم اللي فاتو، ماشي ضمانة.', 'NASA POWER · حسب المواسم السابقة، وليس ضمانًا.', 'NASA POWER · based on past seasons, not a guarantee.', 'NASA POWER · d’après les saisons passées, ce n’est pas une garantie.'],
 };

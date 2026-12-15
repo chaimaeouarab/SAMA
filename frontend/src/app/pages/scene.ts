@@ -3,7 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { Langues } from '../coeur/langues';
 
 /**
- * La ferme qui flotte, deux nuages et le satellite (SAMA-DESIGN-KIT/ANIMATIONS.md).
+ * Orbite décorative.
  * Purement décorative : ignorée par le lecteur d'écran et la souris, sauf le bouton pause.
  * Immobile si l'appareil demande moins d'animations, économise ses données, ou est très lent.
  */
@@ -19,23 +19,17 @@ import { Langues } from '../coeur/langues';
     <div
       class="parallaxe"
       aria-hidden="true"
-      [style.transform]="decalage() ? 'translate(' + decalage()!.x + 'px,' + decalage()!.y + 'px)' : null"
+      [style.transform]="
+        decalage() ? 'translate(' + decalage()!.x + 'px,' + decalage()!.y + 'px)' : null
+      "
     >
-      <img class="nuage n1" src="images/cloud-01.webp" alt="" width="386" height="349" />
-      <img class="nuage n2" src="images/cloud-02.webp" alt="" width="440" height="325" />
-      <svg class="orbite" viewBox="0 0 100 24" preserveAspectRatio="none">
-        <ellipse cx="50" cy="12" rx="29" ry="5" />
-      </svg>
-      <div class="ombre"></div>
+      <div class="orbite"></div>
       <img
-        class="ferme"
-        src="images/floating-farm.webp"
+        class="satellite"
+        src="v4/satellite.webp"
         alt=""
-        width="1200"
-        height="600"
-        [attr.fetchpriority]="prioritaire() ? 'high' : null"
+        [attr.fetchpriority]="prioritaire() ? 'high' : 'auto'"
       />
-      <img class="satellite" src="images/satellite.webp" alt="" width="429" height="361" />
     </div>
     @if (!reduit && !faible) {
       <button
@@ -53,6 +47,7 @@ import { Langues } from '../coeur/langues';
             <path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor" />
           }
         </svg>
+        <span>{{ i18n.t(arretee() ? 'anim_reprendre' : 'anim_pause') }}</span>
       </button>
     }
   `,
@@ -67,7 +62,8 @@ export class Scene {
   protected readonly cachee = signal(false);
   private readonly racine: HTMLElement = inject(ElementRef).nativeElement;
 
-  protected readonly reduit = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  protected readonly reduit =
+    globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   /** Économie de données ou appareil à 2 cœurs : pas de mouvement continu. */
   protected readonly faible =
     (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
@@ -80,9 +76,7 @@ export class Scene {
     const document = inject(DOCUMENT);
     const changer = () => this.cachee.set(document.hidden);
     document.addEventListener('visibilitychange', changer);
-    inject(DestroyRef).onDestroy(() =>
-      document.removeEventListener('visibilitychange', changer),
-    );
+    inject(DestroyRef).onDestroy(() => document.removeEventListener('visibilitychange', changer));
   }
 
   /** Parallaxe de 5 px au plus, à la souris seulement. */

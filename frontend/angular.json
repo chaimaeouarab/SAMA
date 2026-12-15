@@ -22,11 +22,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["images/**", "fonts/**"]
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/layout-correction.css"
             ]
           },
           "configurations": {

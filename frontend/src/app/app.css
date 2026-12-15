@@ -24,10 +24,10 @@ header {
   display: flex;
   gap: 0.25rem;
   padding: 0.3rem;
-  border: 1px solid rgb(255 255 255 / 70%);
+  border: none;
   border-radius: 999px;
-  background: rgb(255 255 255 / 72%);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  backdrop-filter: none;
   box-shadow: var(--ombre);
 }
 
@@ -35,11 +35,11 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 48px;
+  min-height: 56px;
   padding: 0 1.25rem;
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 550;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -48,10 +48,11 @@ header {
   background: rgb(16 16 16 / 6%);
 }
 
-/* L'onglet choisi : fond vert-citron et un trait sous le mot, jamais la couleur seule. */
+/* L'onglet choisi : fond vert et un trait sous le mot, jamais la couleur seule. */
 .onglets a.ici {
-  background: var(--lime);
-  font-weight: 800;
+  background: #18452d;
+  color: var(--lime);
+  font-weight: 600;
 }
 
 .onglets a.ici span {
@@ -76,7 +77,7 @@ header {
   min-height: 56px;
   border-radius: 999px;
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .langue {
@@ -86,7 +87,8 @@ header {
 }
 
 .avatar {
-  background: var(--lime);
+  background: #18452d;
+  color: var(--lime);
   border: 2px solid transparent;
 }
 
@@ -105,7 +107,7 @@ app-avis {
 }
 
 /* Tablette et téléphone : les onglets en bas, toujours visibles. */
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   header {
     grid-template-columns: 1fr auto;
     padding-top: max(0.75rem, env(safe-area-inset-top));
@@ -133,7 +135,7 @@ app-avis {
     border: 0;
     border-top: 1px solid var(--ligne);
     border-radius: 0;
-    background: rgb(255 255 255 / 96%);
+    background: #03140cf7;
   }
 
   .onglets a {
@@ -145,7 +147,7 @@ app-avis {
     min-height: 64px;
     padding: 0.25rem 0.2rem;
     border-radius: 18px;
-    font-size: 1rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     text-align: center;
     white-space: normal;
@@ -159,7 +161,8 @@ app-avis {
   .onglets a.ici app-icone {
     padding: 0.2rem 1rem;
     border-radius: 999px;
-    background: var(--lime);
+    background: #18452d;
+    color: var(--lime);
   }
 
   main.avec-barre {
@@ -168,7 +171,85 @@ app-avis {
 }
 
 @media (max-width: 380px) {
+  .logo img {
+    height: 26px;
+  }
+  .langue {
+    padding-inline: 0.5rem;
+  }
+  .outils {
+    gap: 0.25rem;
+  }
+  header {
+    gap: 0.25rem;
+  }
+}
+
+.avatar {
+  padding-inline: 0.8rem;
+}
+@media (min-width: 1100px) and (max-width: 1260px) {
+  .onglets a {
+    padding-inline: 0.65rem;
+  }
+  .avatar,
+  .langue {
+    flex-direction: column;
+    font-size: 0.8125rem;
+    gap: 0;
+    padding-inline: 0.5rem;
+  }
+}
+@media (max-width: 440px) {
+  .outils {
+    gap: 0.25rem;
+  }
+  header {
+    gap: 0.25rem;
+    padding-inline: 10px;
+  }
+  .logo img {
+    width: 26vw;
+    height: auto;
+  }
+  .avatar,
+  .langue {
+    padding-inline: 0.25rem;
+    flex-direction: column;
+    gap: 0;
+    font-size: 13px;
+    border-radius: 18px;
+  }
   .langue span {
-    display: none;
+    max-width: 26vw;
+  }
+}
+
+@media (min-width: 1100px) {
+  header:has(.onglets) {
+    grid-template-columns: minmax(120px, 1fr) auto minmax(max-content, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  main:not(:has(app-accueil)) {
+    padding-top: 76px;
+  }
+  .onglets a {
+    font-size: 12px;
+    padding-inline: 0;
+    overflow-wrap: normal;
+  }
+  .onglets a.ici app-icone {
+    padding: 0;
+    background: transparent;
+  }
+}
+@media (max-width: 360px) {
+  .onglets {
+    padding-inline: 2px;
+  }
+  .onglets a {
+    font-size: 11.5px;
   }
 }

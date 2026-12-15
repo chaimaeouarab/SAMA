@@ -17,8 +17,11 @@ describe('Application', () => {
     return { f, page: f.nativeElement as HTMLElement };
   }
 
-  it('demande la langue avant tout, puis passe de droite à gauche en darija', async () => {
+  it('affiche le démarrage et les langues, puis passe de droite à gauche en darija', async () => {
     const { f, page } = await ouvrir('/');
+    expect(page.textContent).toContain('Du ciel à la terre');
+    page.querySelector<HTMLButtonElement>('.intro > button')!.click();
+    await f.whenStable();
     const choix = [...page.querySelectorAll<HTMLButtonElement>('li button')];
     expect(choix.map((b) => b.textContent.trim())).toEqual([
       'الدارجة',

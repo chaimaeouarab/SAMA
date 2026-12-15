@@ -1,3 +1,4 @@
+import { Icone } from './icone';
 import { Component, ElementRef, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Message } from '../coeur/api';
@@ -12,7 +13,7 @@ import { Reponse } from './reponse';
 /** Question écrite, réponse en texte et en voix. */
 @Component({
   selector: 'app-assistant',
-  imports: [Avis, Reponse],
+  imports: [Icone, Avis, Reponse],
   template: `
     <div class="titre">
       <h1 tabindex="-1">{{ i18n.t('n_assistant') }}</h1>
@@ -22,66 +23,122 @@ import { Reponse } from './reponse';
         </button>
       }
     </div>
-    @if (!conversation.echanges().length) {
-      <div class="pile">
-        <p>{{ i18n.t('q_bienvenue') }}</p>
-        @for (cle of exemples; track cle) {
-          <button type="button" class="bouton clair exemple" (click)="envoyer(i18n.t(cle))">
-            <span aria-hidden="true">💬</span> {{ i18n.t(cle) }}
-          </button>
-        }
-      </div>
-    }
-    <div role="log" class="pile">
-      @for (e of conversation.echanges(); track $index) {
-        <section class="echange pile">
-          <p class="question" dir="auto">{{ e.question }}</p>
-          @if (e.reponse; as r) {
-            <app-reponse [message]="r" />
-            <!-- Sous la dernière réponse seulement : plus haut, ces questions n’ont plus de sens. -->
-            @if ($last) {
-              @for (s of e.suggestions; track s) {
-                <button type="button" class="bouton clair exemple suggestion" (click)="envoyer(s)">
-                  <span aria-hidden="true">💬</span> <bdi [lang]="langueDe(r)">{{ s }}</bdi>
-                </button>
-              }
-            }
-          } @else if (e.panne) {
-            <app-avis [alerte]="true">{{ i18n.t(textePanne(e.panne)) }}</app-avis>
-            <button id="reessayer" type="button" class="bouton clair" (click)="envoyer(e.question)">
-              {{ i18n.t('retry') }}
+    <div class="discussion">
+      <aside [class.reduit]="conversation.echanges().length">
+        <div class="pile">
+          <p>{{ i18n.t('q_bienvenue') }}</p>
+          @for (cle of exemples; track cle) {
+            <button
+              type="button"
+              class="bouton clair exemple"
+              [disabled]="conversation.enCours()"
+              (click)="envoyer(i18n.t(cle))"
+            >
+              <app-icone [nom]="images[$index]" /> {{ i18n.t(cle) }}
             </button>
-          } @else {
-            <p class="carte"><span aria-hidden="true">⏳</span> {{ i18n.t('q_calcul') }}</p>
           }
-        </section>
-      }
-    </div>
-    <div class="barre">
-      <!-- La voix démarre seule : ce bouton reste visible même quand la réponse défile. -->
-      @if (voixActive()) {
-        <button id="stop" type="button" class="bouton stop" (click)="lecteur.arreter()">
-          <span aria-hidden="true">⏹</span> {{ i18n.t('arreter') }}
-        </button>
-      }
-      <form (submit)="ecrite($event)">
-        <textarea
-          id="question"
-          name="question"
-          rows="1"
-          maxlength="1000"
-          dir="auto"
-          [attr.aria-label]="i18n.t('q_champ')"
-          [placeholder]="i18n.t('q_champ')"
-          (keydown.enter)="ecrite($event)"
-        ></textarea>
-        <button id="envoyer" class="bouton" [disabled]="conversation.enCours()">
-          {{ i18n.t('q_envoyer') }}
-        </button>
-      </form>
+        </div>
+      </aside>
+      <div class="fil carte">
+        <div role="log" class="pile">
+          @for (e of conversation.echanges(); track $index) {
+            <section class="echange pile">
+              <p class="question" dir="auto">{{ e.question }}</p>
+              @if (e.reponse; as r) {
+                <app-reponse [message]="r" />
+                <!-- Sous la dernière réponse seulement : plus haut, ces questions n’ont plus de sens. -->
+                @if ($last) {
+                  @for (s of e.suggestions; track s) {
+                    <button
+                      type="button"
+                      class="bouton clair exemple suggestion"
+                      (click)="envoyer(s)"
+                    >
+                      <app-icone nom="bulle" /> <bdi [lang]="langueDe(r)">{{ s }}</bdi>
+                    </button>
+                  }
+                }
+              } @else if (e.panne) {
+                <app-avis [alerte]="true">{{ i18n.t(textePanne(e.panne)) }}</app-avis>
+                <button
+                  id="reessayer"
+                  type="button"
+                  class="bouton clair"
+                  (click)="envoyer(e.question)"
+                >
+                  {{ i18n.t('retry') }}
+                </button>
+              } @else {
+                <p class="carte">
+                  <span class="chargement" aria-hidden="true"></span> {{ i18n.t('q_calcul') }}
+                </p>
+              }
+            </section>
+          }
+        </div>
+        <div class="barre">
+          <!-- La voix démarre seule : ce bouton reste visible même quand la réponse défile. -->
+          @if (voixActive()) {
+            <button id="stop" type="button" class="bouton stop" (click)="lecteur.arreter()">
+              <span aria-hidden="true">⏹</span> {{ i18n.t('arreter') }}
+            </button>
+          }
+          <form (submit)="ecrite($event)">
+            <textarea
+              id="question"
+              name="question"
+              rows="1"
+              maxlength="1000"
+              dir="auto"
+              [attr.aria-label]="i18n.t('q_champ')"
+              [placeholder]="i18n.t('q_champ')"
+              (keydown.enter)="ecrite($event)"
+            ></textarea>
+            <button id="envoyer" class="bouton" [disabled]="conversation.enCours()">
+              {{ i18n.t('q_envoyer') }}
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   `,
   styles: `
+    .discussion {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .fil {
+      background: #081e13cf;
+      display: flex;
+      flex-direction: column;
+    }
+    .fil > .pile {
+      flex: 1;
+      align-content: start;
+    }
+    .exemple:hover {
+      box-shadow: 0 0 0 3px var(--lime);
+    }
+    @media (max-width: 1099px) {
+      .discussion {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reduit {
+        display: none;
+      }
+      .fil .barre {
+        bottom: calc(100px + env(safe-area-inset-bottom));
+      }
+      #envoyer {
+        padding-inline: 0.75rem;
+      }
+    }
+    @media (max-width: 380px) {
+      .barre form {
+        grid-template-columns: 1fr;
+      }
+    }
     .titre {
       display: flex;
       flex-wrap: wrap;
@@ -103,19 +160,20 @@ import { Reponse } from './reponse';
       scroll-margin-top: 1rem;
     }
     .barre {
+      border-radius: 20px;
       position: sticky;
       bottom: 0;
       display: grid;
       gap: 0.75rem;
       margin: 1.5rem -1rem 0;
       padding: 0.75rem 1rem;
-      background: #fff;
+      background: #102c20;
       border-top: 2px solid var(--ligne);
     }
     .stop {
       min-height: 60px;
-      border-color: var(--texte);
-      background: var(--texte);
+      border-color: var(--ink);
+      background: #102c20;
       font-size: 1.15rem;
     }
     form {
@@ -128,16 +186,16 @@ import { Reponse } from './reponse';
       min-height: 56px;
       max-height: 9rem;
       padding: 0.8rem 1rem;
-      border: 2px solid var(--secondaire);
+      border: 2px solid var(--secondary);
       border-radius: 16px;
-      background: #fff;
+      background: #102c20;
       color: inherit;
       font: inherit;
       resize: none;
       field-sizing: content;
     }
     textarea::placeholder {
-      color: #5a6961;
+      color: #d2e5d8;
       opacity: 1;
     }
   `,
@@ -150,6 +208,7 @@ export class Assistant {
   private readonly routeur = inject(Router);
   private readonly racine: HTMLElement = inject(ElementRef).nativeElement;
 
+  protected readonly images = ['pousse', 'calendrier', 'eau', 'alerte'] as const;
   protected readonly exemples = ['q_ex1', 'q_ex2', 'q_ex3', 'q_ex4'] as const;
   protected readonly textePanne = textePanne;
   protected readonly voixActive = computed(() => {

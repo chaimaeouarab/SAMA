@@ -5,6 +5,8 @@ import { Component, computed, input } from '@angular/core';
  * le texte à côté, ou l'aria-label du bouton, dit la même chose.
  */
 const TRACES = {
+  eau: 'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z',
+  recolte: 'M3 10h18l-3 10H6zM7 10l5-7 5 7',
   accueil: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
   etincelle:
     'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',

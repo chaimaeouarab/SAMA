@@ -1,3 +1,4 @@
+import { Icone } from './icone';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Langues } from '../coeur/langues';
@@ -9,21 +10,23 @@ import { Deconnexion } from './deconnexion';
 /** Compte, langue, voix, déconnexion. */
 @Component({
   selector: 'app-compte',
-  imports: [Avis, Deconnexion, RouterLink],
+  imports: [Icone, Avis, Deconnexion, RouterLink],
   template: `
     @let voix = reglages.voix();
-    <div class="etroit pile">
+    <div class="profil pile">
       <h1 tabindex="-1">{{ i18n.t('n_reglages') }}</h1>
       @if (session.compte(); as c) {
         <section class="carte">
-          <h2><span aria-hidden="true">👤</span> {{ c.nom }}</h2>
+          <h2>
+            <app-icone nom="personne" /> <bdi class="nom">{{ c.nom }}</bdi>
+          </h2>
           <bdi dir="ltr">{{ c.telephone }}</bdi>
         </section>
       }
       <section class="carte pile">
         <h2>{{ i18n.t('language') }}</h2>
         <a routerLink="/langue" class="bouton clair">
-          <span aria-hidden="true">🌐</span> {{ i18n.langue().nom }}
+          <app-icone nom="globe" /> {{ i18n.langue().nom }}
         </a>
         <p>{{ i18n.t('re_langue_note') }}</p>
       </section>
@@ -67,6 +70,25 @@ import { Deconnexion } from './deconnexion';
     </div>
   `,
   styles: `
+    .profil {
+      max-width: 56rem;
+      margin: auto;
+    }
+    section:first-of-type {
+      background: #205133;
+    }
+    section:first-of-type h2 {
+      font-size: 1.75rem;
+    }
+    @media (min-width: 800px) {
+      .profil {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .profil > :not(section),
+      section:first-of-type {
+        grid-column: 1/-1;
+      }
+    }
     .ligne {
       display: flex;
       align-items: center;
@@ -81,7 +103,8 @@ import { Deconnexion } from './deconnexion';
       min-width: 0;
       padding: 0;
       border: 0;
-      accent-color: var(--vert);
+      min-height: 56px;
+      accent-color: var(--ink);
     }
   `,
 })

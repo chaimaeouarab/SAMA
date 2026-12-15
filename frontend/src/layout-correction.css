@@ -1,0 +1,552 @@
+/* Full-width V4 workspace. Photography belongs to the dashboard and authentication only. */
+:root {
+  --largeur: 1440px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 12%, #14553242, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, #0d49332b, transparent 42%),
+    #041009;
+  font-weight: 400;
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 12% 12%, #14553242, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, #0d49332b, transparent 42%);
+}
+
+body:has(app-accueil, app-connexion)::before {
+  background:
+    linear-gradient(#0009, transparent 23%, #00100555 67%, #001207ee),
+    linear-gradient(90deg, #000b, transparent 65%),
+    url('/v4/hero.webp') center/cover;
+}
+
+body:has(app-position, .intro)::before,
+.demarrage,
+body:not(:has(app-accueil, app-connexion))::before {
+  background:
+    radial-gradient(ellipse at 12% 12%, #14553242, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, #0d49332b, transparent 42%);
+}
+
+html[dir='rtl'] body:not(:has(app-accueil, app-position, .intro, app-connexion))::before {
+  background-image: none !important;
+}
+
+body main {
+  display: block;
+  width: min(100%, 1440px);
+  min-height: calc(100svh - 100px);
+  margin-inline: auto;
+  padding: 1rem clamp(16px, 3vw, 40px) 3rem;
+}
+
+main > :not(router-outlet, app-avis, app-accueil) {
+  display: block;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+body main app-connexion {
+  max-width: 760px;
+}
+
+body main app-position {
+  max-width: 920px;
+}
+
+body main app-choix-langue:has(.intro) {
+  width: min(100%, 860px);
+  padding: 24px;
+}
+
+/* Assistant: centered, readable messages and a sticky composer that stays in flow. */
+body app-assistant {
+  display: block;
+  width: 100%;
+}
+
+body app-assistant > .titre,
+body app-assistant .discussion {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+body app-assistant .discussion {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+body app-assistant .discussion aside .pile {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+body app-assistant .discussion aside p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--secondary);
+}
+
+body app-assistant .fil {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  min-height: min(62vh, 560px);
+  max-height: calc(100svh - 190px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body app-assistant .fil > [role='log'] {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 0 1rem;
+}
+
+body app-assistant .echange {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 900px);
+  margin: 0 auto;
+  scroll-margin-top: 1.5rem;
+}
+
+body app-assistant .question {
+  max-width: min(82%, 720px);
+  justify-self: end;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid #8dfaa14a;
+  border-radius: 22px 22px 6px 22px;
+  background: #174a32;
+  color: white;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+html[dir='rtl'] body app-assistant .question {
+  border-radius: 22px 22px 22px 6px;
+}
+
+body app-assistant app-reponse {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  justify-self: start;
+}
+
+body app-assistant app-reponse > .carte {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(18px, 3vw, 30px);
+  border-color: #a5c4ae45;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #102b1f, #081a12 78%);
+}
+
+body app-assistant app-reponse .texte {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+body app-assistant .barre {
+  position: static;
+  z-index: 5;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: 0.85rem;
+  border: 1px solid #b5d0be4d;
+  border-radius: 24px;
+  background: #0a2118f5;
+  box-shadow: 0 12px 38px #0008;
+  backdrop-filter: blur(18px);
+}
+
+body app-assistant .barre form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+body app-assistant .barre textarea {
+  min-height: 56px;
+  max-height: 10rem;
+  line-height: 1.5;
+}
+
+body app-assistant .fil:has([role='log']:empty) .barre {
+  margin: 0 auto;
+  padding: 0.85rem;
+  border: 1px solid #b5d0be4d;
+  background: #0a2118f5;
+}
+
+/* History: a compact conversation list beside the full detail pane. */
+body app-historique {
+  display: block;
+  width: 100%;
+}
+
+body app-historique > .pile {
+  width: 100%;
+  gap: 1.25rem;
+}
+
+body app-historique .archives {
+  display: grid;
+  grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(18px, 2.5vw, 32px);
+  min-height: min(72vh, 780px);
+}
+
+body app-historique .archives > .carte {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  max-height: min(76vh, 820px);
+  padding: 0.75rem;
+  overflow: auto;
+}
+
+body app-historique .archives > .carte > button {
+  min-height: 76px;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  white-space: normal;
+}
+
+body app-historique .archives > .carte bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+body app-historique .archives > .echange {
+  width: 100%;
+  min-width: 0;
+  max-width: 1000px;
+  align-content: start;
+  justify-self: stretch;
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--ligne);
+  border-radius: 24px;
+  background: #081e13b8;
+}
+
+body app-historique .archives > .echange .question {
+  justify-self: start;
+  max-width: 100%;
+}
+
+body app-historique app-reponse {
+  display: block;
+  width: 100%;
+}
+
+/* Activities: a broad timeline and a spacious form drawer. */
+body app-activites {
+  display: block;
+  width: 100%;
+}
+
+body app-activites > .pile {
+  width: 100%;
+  gap: 1.5rem;
+}
+
+body app-activites #ajouter {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 210px;
+  min-height: 64px;
+  margin-inline-end: auto;
+  font-size: 1.125rem;
+}
+
+body app-activites .filtre-saison select {
+  border: 1px solid #a5c4ae55;
+  border-radius: 14px;
+  padding-inline: 0.9rem;
+  background: #0a2118;
+  color: #f4f6f2;
+  font: 500 1rem var(--police);
+}
+
+body app-activites .saison h2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 0 0.65rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid #8dfaa148;
+  border-radius: 999px;
+  background: #123a27;
+  font: 600 1.125rem var(--police);
+  letter-spacing: 0;
+}
+
+body app-activites .frise {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: clamp(18px, 3vw, 34px);
+}
+
+body app-activites app-activite-ligne {
+  position: relative;
+  display: flex;
+  min-height: 88px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0 0 1.25rem;
+  border: 0;
+  border-inline-start: 2px solid #76bd8a80;
+  padding-inline-start: 1.25rem;
+}
+
+body app-activites app-activite-ligne:last-child {
+  min-height: auto;
+  padding-bottom: 0;
+  border-inline-start-color: transparent;
+}
+
+body app-activites app-activite-ligne app-icone {
+  flex: 0 0 44px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #ffdb9255;
+  border-radius: 14px;
+  background: #173b28;
+}
+
+body app-activites .tiroir app-ajout-activite {
+  display: block;
+}
+
+body app-activites .tiroir app-ajout-activite .etroit {
+  width: 100%;
+  max-width: none;
+}
+
+body app-activites .tiroir app-ajout-activite form.carte {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+body app-activites .tiroir app-ajout-activite fieldset,
+body app-activites .tiroir app-ajout-activite legend,
+body app-activites .tiroir app-ajout-activite app-avis,
+body app-activites .tiroir app-ajout-activite form > button {
+  grid-column: 1 / -1;
+}
+
+/* One active navigation treatment on desktop and mobile. */
+body header {
+  max-width: 1440px;
+}
+
+body header .onglets {
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border: 1px solid #a9c7b238;
+  border-radius: 999px;
+  background: #07180fbd;
+  box-shadow: none;
+}
+
+body header .onglets a {
+  min-height: 52px;
+  padding-inline: clamp(0.6rem, 1.2vw, 1.15rem);
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+body header .onglets a.ici,
+body header .onglets a.ici:hover {
+  border-radius: 999px;
+  background: #18452d;
+  color: var(--lime);
+  box-shadow: none;
+}
+
+body header .onglets a.ici span {
+  text-decoration: none !important;
+}
+
+body header .avatar.ici {
+  border-color: #8dfaa1;
+}
+
+/* Tajawal uses readable Arabic weights instead of making every line bold. */
+html[dir='rtl'] body {
+  font-family: Tajawal, 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+html[dir='rtl'] body :is(h1, h2, h3) {
+  font-family: Tajawal, 'DM Sans', sans-serif;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+html[dir='rtl'] body h1 {
+  font-size: clamp(32px, 3vw, 36px);
+  font-weight: 700;
+}
+
+html[dir='rtl'] body h2 {
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 600;
+}
+
+html[dir='rtl'] body .bouton,
+html[dir='rtl'] body button {
+  font-family: Tajawal, 'DM Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+html[dir='rtl'] body .question {
+  font-weight: 500;
+}
+
+@media (max-width: 1099px) {
+  body main {
+    min-height: calc(100svh - 156px);
+    padding-top: 1rem;
+  }
+
+  body app-assistant .discussion {
+    width: 100%;
+  }
+
+  body app-assistant .barre {
+    bottom: auto;
+  }
+
+  body app-historique .archives {
+    grid-template-columns: minmax(220px, 28%) minmax(0, 1fr);
+    min-height: 65vh;
+  }
+}
+
+@media (max-width: 760px) {
+  body main {
+    padding: 0.5rem 16px calc(100px + env(safe-area-inset-bottom));
+  }
+
+  body main:has(app-accueil) {
+    padding-bottom: 2rem;
+  }
+
+  body:has(app-accueil)::before,
+  body:has(app-connexion)::before {
+    height: 430px;
+    background-size: cover;
+  }
+
+  body app-assistant .discussion aside .pile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body app-assistant .discussion aside p {
+    grid-column: 1;
+  }
+
+  body app-assistant .barre {
+    padding: 0.65rem;
+    border-radius: 20px;
+  }
+
+  body app-assistant .fil {
+    min-height: min(68vh, 560px);
+    max-height: calc(100svh - 245px - env(safe-area-inset-bottom));
+  }
+
+  body app-assistant .barre form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  body app-assistant #envoyer {
+    min-width: 56px;
+    padding-inline: 0.8rem;
+  }
+
+  body app-assistant .question {
+    max-width: 92%;
+  }
+
+  body app-historique .archives {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  body app-historique .archives > .carte {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    max-height: 34vh;
+  }
+
+  body app-historique .archives > .echange {
+    padding: 16px;
+  }
+
+  body app-activites #ajouter {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  body app-activites .tiroir app-ajout-activite form.carte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  body app-assistant .barre form {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    gap: 0.45rem;
+  }
+
+  body app-assistant #envoyer {
+    overflow: hidden;
+    width: 56px;
+    padding-inline: 4px;
+    white-space: normal;
+    line-height: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body header .onglets a {
+    transition: none;
+  }
+}

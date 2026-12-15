@@ -36,7 +36,12 @@ describe('Assistant', () => {
   let page: HTMLElement;
   let serveur: HttpTestingController;
   let finDuSon: () => void;
-  const parleur = { jouer: vi.fn<HautParleur['jouer']>(), arreter: vi.fn() };
+  const parleur = {
+    progression: () => 0,
+    pause: vi.fn(),
+    jouer: vi.fn<HautParleur['jouer']>(),
+    arreter: vi.fn(),
+  };
 
   beforeEach(async () => {
     localStorage.clear();
@@ -44,6 +49,7 @@ describe('Assistant', () => {
     localStorage.setItem('sama.langue', 'fr');
     URL.createObjectURL = vi.fn(() => 'blob:x');
     URL.revokeObjectURL = vi.fn();
+    parleur.pause.mockReset();
     parleur.arreter.mockReset();
     parleur.jouer.mockReset();
     parleur.jouer.mockImplementation(() => new Promise<void>((ok) => (finDuSon = ok)));
@@ -125,6 +131,9 @@ describe('Assistant', () => {
     expect(page.querySelector('#stop')).not.toBeNull();
     await donnerSon();
     expect(parleur.jouer).toHaveBeenCalledWith('blob:x', 0.8, 1);
+    await cliquer('.voix');
+    expect(parleur.pause).toHaveBeenCalled();
+    expect(page.querySelector('.voix')!.textContent).toContain('Écouter');
     parleur.arreter.mockClear();
     await cliquer('#stop');
     expect(parleur.arreter).toHaveBeenCalled();

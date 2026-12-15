@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Icone } from './icone';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Api, TypeActivite } from '../coeur/api';
@@ -11,17 +12,20 @@ import { Avis } from './avis';
 
 @Component({
   selector: 'app-ajout-activite',
-  imports: [Avis, FormsModule, RouterLink],
+  imports: [Icone, Avis, FormsModule, RouterLink],
   template: `
     <div class="etroit pile">
-      <h1 tabindex="-1">{{ i18n.t('ac_ajouter') }}</h1>
+      @if (!integre()) {
+        <h1 tabindex="-1">{{ i18n.t('ac_ajouter') }}</h1>
+      }
       <form class="carte" (ngSubmit)="enregistrer()" novalidate>
         <fieldset>
           <legend>{{ i18n.t('ac_quoi') }}</legend>
           @for (t of types; track t.code) {
             <label class="choix">
               <input type="radio" name="type" [value]="t.code" [(ngModel)]="type" />
-              <span aria-hidden="true">{{ t.icone }}</span> {{ i18n.t(t.cle) }}
+              <app-icone [nom]="t.icone" />
+              {{ i18n.t(t.cle) }}
             </label>
           }
         </fieldset>
@@ -69,11 +73,18 @@ import { Avis } from './avis';
           {{ i18n.t(enCours() ? 'attente' : 'ac_enregistrer') }}
         </button>
       </form>
-      <a routerLink="/activites" class="bouton clair">{{ i18n.t('cancel') }}</a>
+      @if (!integre()) {
+        <a routerLink="/activites" class="bouton clair">{{ i18n.t('cancel') }}</a>
+      }
     </div>
   `,
   styles: `
+    .choix {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
     fieldset {
+      min-width: 0;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
       gap: 0.6rem;
@@ -92,23 +103,25 @@ import { Avis } from './avis';
       gap: 0.5rem;
       min-height: 56px;
       padding: 0.5rem 0.9rem;
-      border: 2px solid var(--secondaire);
+      border: 2px solid var(--ligne);
       border-radius: 16px;
       cursor: pointer;
     }
     .choix:has(:checked) {
-      border-color: var(--vert);
-      background: var(--teinte);
+      border-color: var(--ink);
+      background: #205133;
       font-weight: 700;
     }
     .choix input {
       width: 1.3rem;
       height: 1.3rem;
-      accent-color: var(--vert);
+      accent-color: var(--ink);
     }
   `,
 })
 export class AjoutActivite {
+  readonly integre = input(false);
+  readonly ajoute = output<void>();
   protected readonly i18n = inject(Langues);
   private readonly api = inject(Api);
   private readonly routeur = inject(Router);
@@ -145,6 +158,12 @@ export class AjoutActivite {
         quantite,
         note: this.note().trim() || null,
       });
+      if (this.integre()) {
+        this.note.set('');
+        this.quantite.set('');
+        this.ajoute.emit();
+        return;
+      }
       await this.routeur.navigateByUrl('/activites', { state: { enregistree: true } });
     } catch (e) {
       this.erreur.set(textePanne(panneDe(e)));

@@ -159,6 +159,36 @@ describe('Activités, historique et compte', () => {
     expect(page.textContent).toContain('n’est pas disponible');
   });
 
+  it('actualise la frise après un ajout dans le panneau intégré', async () => {
+    await aller('/activites');
+    await repondre(ACTIVITES(0), { content: [], last: true });
+    await cliquer('#ajouter');
+    await ecrire('culture', 'barley', 'change');
+    await cliquer('#enregistrer');
+    const a = activite(7, jourLocal(new Date()));
+    await repondre('/api/v1/activites', a, 201);
+    await repondre(ACTIVITES(0), { content: [a], last: true });
+    expect(page.querySelectorAll('app-activite-ligne')).toHaveLength(1);
+    expect(page.querySelector('#ok')).not.toBeNull();
+  });
+
+  it('sélectionne une ancienne question et sa réponse', async () => {
+    await aller('/historique');
+    await repondre('/api/v1/historique?page=0&taille=20', {
+      content: [
+        message(4, 'IA'),
+        message(3, 'AGRICULTEUR'),
+        message(2, 'IA'),
+        message(1, 'AGRICULTEUR'),
+      ],
+      last: true,
+    });
+    expect(page.querySelector('.question')!.textContent).toBe('Message 3');
+    await cliquer('.archives button:nth-of-type(2)');
+    expect(page.querySelector('.question')!.textContent).toBe('Message 1');
+    expect(page.querySelector('#detail')!.textContent).toContain('Message 2');
+  });
+
   it('historique : questions et réponses remises ensemble', async () => {
     const paires = echanges([
       message(6, 'IA', 2),

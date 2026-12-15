@@ -8,9 +8,9 @@ import { jetonInterceptor } from '../coeur/jeton.interceptor';
 import { Localisation, PositionErreur } from '../coeur/localisation';
 import { Session } from '../coeur/session';
 
-const jeton = (aUneParcelle = false) => ({
+const jeton = (aUneParcelle = false, nom = 'Test') => ({
   jeton: 'abc',
-  agriculteur: { id: 1, nom: 'Test', telephone: '0612345678', langue: 'FRANCAIS' },
+  agriculteur: { id: 1, nom, telephone: '0612345678', langue: 'FRANCAIS' },
   aUneParcelle,
 });
 const PARCELLE = {
@@ -104,6 +104,7 @@ describe('Compte et position', () => {
   it('inscription, position, puis accueil', async () => {
     await ouvrir();
     expect(adresse()).toBe('/connexion');
+    await cliquer('#changer');
     ecrire('nom', ' Test ');
     ecrire('telephone', '٠٦ 12-34.56 78');
     ecrire('motDePasse', 'secret1');
@@ -117,6 +118,7 @@ describe('Compte et position', () => {
     });
     expect(sessionStorage.getItem('sama.compte')).not.toContain('secret1');
     expect(adresse()).toBe('/position');
+    expect(page.textContent).toContain('Salam, Test');
     expect(chercher).not.toHaveBeenCalled();
 
     chercher.mockResolvedValue({ latitude: 33.9, longitude: -5.55, precisionKm: 0.1 });
@@ -127,12 +129,13 @@ describe('Compte et position', () => {
     expect(creation.body).toEqual({ latitude: 33.9, longitude: -5.55 });
     expect(adresse()).toBe('/');
     await repondre('GET', '/tableau-de-bord', TABLEAU);
-    expect(page.textContent).toContain('Bonjour Test');
+    expect(page.textContent).toContain('Salam, Test');
     expect(page.textContent).toContain('Données jusqu’au 8 décembre 2026');
   });
 
   it('champs faux : rien n’est envoyé, le premier champ faux reçoit le focus', async () => {
     await ouvrir();
+    await cliquer('#changer');
     ecrire('nom', 'Test');
     ecrire('telephone', '123');
     await cliquer('#valider');
@@ -144,6 +147,7 @@ describe('Compte et position', () => {
 
   it('numéro déjà pris, puis connexion avec un mauvais mot de passe', async () => {
     await ouvrir();
+    await cliquer('#changer');
     ecrire('nom', 'Test');
     ecrire('telephone', '0612345678');
     ecrire('motDePasse', 'secret1');
@@ -156,7 +160,8 @@ describe('Compte et position', () => {
     await repondre('POST', '/auth/connexion', {}, 401);
     expect(page.textContent).toContain('Numéro ou mot de passe incorrect');
     await cliquer('#valider');
-    await repondre('POST', '/auth/connexion', jeton(true));
+    await repondre('POST', '/auth/connexion', jeton(true, 'Yasmine'));
+    expect(page.textContent).toContain('Salam, Yasmine');
     expect(adresse()).toBe('/');
     await repondre('GET', '/tableau-de-bord', TABLEAU);
   });

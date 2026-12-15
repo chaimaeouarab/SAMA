@@ -1,3 +1,4 @@
+import { Icone } from './icone';
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,95 +12,102 @@ import { Avis } from './avis';
 /** Première page après la langue : créer un compte ou se connecter. */
 @Component({
   selector: 'app-connexion',
-  imports: [Avis, FormsModule],
+  imports: [Icone, Avis, FormsModule],
+  styles: `
+    .lien {
+      background: transparent;
+      min-height: 56px;
+      color: var(--lime);
+      border: 0;
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  `,
   template: `
-    <div class="etroit pile">
-      <h1 tabindex="-1">{{ i18n.t(inscription() ? 'creer_compte' : 'se_connecter') }}</h1>
-      @if (session.expiree() && !panne()) {
-        <app-avis>{{ i18n.t('session_finie') }}</app-avis>
-      }
-      <form class="carte" (ngSubmit)="valider()" novalidate>
-        @if (inscription()) {
+    <div class="duo">
+      <div class="carte pile">
+        <h1 tabindex="-1">{{ i18n.t(inscription() ? 'creer_compte' : 'se_connecter') }}</h1>
+        @if (session.expiree() && !panne()) {
+          <app-avis>{{ i18n.t('session_finie') }}</app-avis>
+        }
+        <form class="carte" (ngSubmit)="valider()" novalidate>
+          @if (inscription()) {
+            <div class="champ">
+              <label for="nom">{{ i18n.t('nom') }}</label>
+              <input
+                id="nom"
+                name="nom"
+                autocomplete="name"
+                maxlength="100"
+                [(ngModel)]="nom"
+                [attr.aria-invalid]="faux().nom"
+                aria-describedby="nom-erreur"
+              />
+              <small id="nom-erreur" class="erreur">
+                @if (faux().nom) {
+                  <app-icone nom="alerte" [taille]="18" /> {{ i18n.t('nom_vide') }}
+                }
+              </small>
+            </div>
+          }
           <div class="champ">
-            <label for="nom">{{ i18n.t('nom') }}</label>
+            <label for="telephone">{{ i18n.t('telephone') }}</label>
+            <!-- Un numéro se lit de gauche à droite, même en arabe. -->
             <input
-              id="nom"
-              name="nom"
-              autocomplete="name"
-              maxlength="100"
-              [(ngModel)]="nom"
-              [attr.aria-invalid]="faux().nom"
-              aria-describedby="nom-erreur"
+              id="telephone"
+              name="telephone"
+              type="tel"
+              dir="ltr"
+              autocomplete="tel"
+              [(ngModel)]="telephone"
+              [attr.aria-invalid]="faux().telephone"
+              aria-describedby="telephone-erreur"
             />
-            <small id="nom-erreur" class="erreur">
-              @if (faux().nom) {
-                ⚠ {{ i18n.t('nom_vide') }}
+            <small id="telephone-erreur" class="erreur">
+              @if (faux().telephone) {
+                <app-icone nom="alerte" [taille]="18" /> {{ i18n.t('tel_faux') }}
               }
             </small>
           </div>
-        }
-        <div class="champ">
-          <label for="telephone">{{ i18n.t('telephone') }}</label>
-          <!-- Un numéro se lit de gauche à droite, même en arabe. -->
-          <input
-            id="telephone"
-            name="telephone"
-            type="tel"
-            dir="ltr"
-            autocomplete="tel"
-            [(ngModel)]="telephone"
-            [attr.aria-invalid]="faux().telephone"
-            aria-describedby="telephone-erreur"
-          />
-          <small id="telephone-erreur" class="erreur">
-            @if (faux().telephone) {
-              ⚠ {{ i18n.t('tel_faux') }}
-            }
-          </small>
-        </div>
-        <div class="champ">
-          <label for="motDePasse">{{ i18n.t('mot_de_passe') }}</label>
-          <input
-            id="motDePasse"
-            name="motDePasse"
-            [type]="visible() ? 'text' : 'password'"
-            [attr.autocomplete]="inscription() ? 'new-password' : 'current-password'"
-            maxlength="100"
-            [(ngModel)]="motDePasse"
-            [attr.aria-invalid]="faux().motDePasse"
-            aria-describedby="mdp-aide mdp-erreur"
-          />
-          <small id="mdp-aide">
-            @if (inscription()) {
-              {{ i18n.t('mdp_aide') }}
-            }
-          </small>
-          <small id="mdp-erreur" class="erreur">
-            @if (faux().motDePasse) {
-              ⚠ {{ i18n.t('mdp_court') }}
-            }
-          </small>
-          <button type="button" class="bouton clair" (click)="visible.set(!visible())">
-            {{ i18n.t(visible() ? 'mdp_cacher' : 'mdp_voir') }}
+          <div class="champ">
+            <label for="motDePasse">{{ i18n.t('mot_de_passe') }}</label>
+            <input
+              id="motDePasse"
+              name="motDePasse"
+              [type]="visible() ? 'text' : 'password'"
+              [attr.autocomplete]="inscription() ? 'new-password' : 'current-password'"
+              maxlength="100"
+              [(ngModel)]="motDePasse"
+              [attr.aria-invalid]="faux().motDePasse"
+              aria-describedby="mdp-aide mdp-erreur"
+            />
+            <small id="mdp-aide">
+              @if (inscription()) {
+                {{ i18n.t('mdp_aide') }}
+              }
+            </small>
+            <small id="mdp-erreur" class="erreur">
+              @if (faux().motDePasse) {
+                <app-icone nom="alerte" [taille]="18" /> {{ i18n.t('mdp_court') }}
+              }
+            </small>
+            <button type="button" class="bouton clair" (click)="visible.set(!visible())">
+              {{ i18n.t(visible() ? 'mdp_cacher' : 'mdp_voir') }}
+            </button>
+          </div>
+          @if (texte(); as cle) {
+            <app-avis [alerte]="true">{{ i18n.t(cle) }}</app-avis>
+          }
+          <button id="valider" class="bouton" [disabled]="enCours()">
+            {{ i18n.t(enCours() ? 'attente' : inscription() ? 'creer_compte' : 'se_connecter') }}
           </button>
-        </div>
-        @if (texte(); as cle) {
-          <app-avis [alerte]="true">{{ i18n.t(cle) }}</app-avis>
-        }
-        <button id="valider" class="bouton" [disabled]="enCours()">
-          {{ i18n.t(enCours() ? 'attente' : inscription() ? 'creer_compte' : 'se_connecter') }}
+        </form>
+        <button id="changer" type="button" class="lien" [disabled]="enCours()" (click)="changer()">
+          {{ i18n.t(inscription() ? 'se_connecter' : 'creer_compte') }}
         </button>
-      </form>
-      <button
-        id="changer"
-        type="button"
-        class="bouton clair"
-        [disabled]="enCours()"
-        (click)="changer()"
-      >
-        {{ i18n.t(inscription() ? 'deja_compte' : 'pas_de_compte') }}
-      </button>
-      <app-avis>{{ i18n.t('re_apropos') }}</app-avis>
+        <app-avis>{{ i18n.t('re_apropos') }}</app-avis>
+      </div>
     </div>
   `,
 })
@@ -117,7 +125,7 @@ export class Connexion {
     sansEspaces(chiffresLatins(this.telephone())).replace(/[.-]/g, ''),
   );
 
-  protected readonly inscription = signal(!this.session.expiree());
+  protected readonly inscription = signal(false);
   protected readonly visible = signal(false);
   protected readonly enCours = signal(false);
   protected readonly panne = signal<Panne | null>(null);

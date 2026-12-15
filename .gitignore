@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+/SAMA-DESIGN-KIT/
+
+/SAMA-V4/
+/apercus-v4/
+
+# Old, unused assets retained locally; the applications use the V4 resources.
+/assets/design/*.webp
+/assets/fonts/

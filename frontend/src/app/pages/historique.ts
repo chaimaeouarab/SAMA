@@ -1,4 +1,5 @@
-import { Component, OnDestroy, computed, inject } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, MessageAncien } from '../coeur/api';
 import { dateLongue, jourLocal } from '../coeur/formats';
 import { Langues } from '../coeur/langues';
@@ -45,28 +46,80 @@ export function echanges(messages: MessageAncien[]): EchangeAncien[] {
 /** Anciennes questions et réponses, en texte et en voix. */
 @Component({
   selector: 'app-historique',
-  imports: [Avis, Reponse, Suite],
+  imports: [RouterLink, Avis, Reponse, Suite],
   template: `
     <div class="pile">
       <h1 tabindex="-1">{{ i18n.t('hi_titre') }}</h1>
-      @for (e of echanges(); track e.repere.id) {
-        <section class="echange pile">
-          <h2>{{ date(e.repere.date) }}</h2>
-          @if (e.question; as q) {
-            <p class="question" dir="auto">{{ q.texte }}</p>
+      @if (echanges().length) {
+        <div class="archives">
+          <div class="pile carte">
+            @for (e of echanges(); track e.repere.id) {
+              <button
+                type="button"
+                class="bouton clair"
+                [class.lime]="detail() === e"
+                [attr.aria-pressed]="detail() === e"
+                (click)="ouvrir(e)"
+              >
+                <bdi>{{ e.question?.texte ?? e.reponse?.texte }}</bdi>
+                <small>{{ date(e.repere.date) }}</small>
+              </button>
+            }
+            <app-suite [liste]="liste" />
+          </div>
+          @if (detail(); as e) {
+            <section class="echange pile" id="detail" tabindex="-1">
+              <h2>{{ date(e.repere.date) }}</h2>
+              @if (e.question; as q) {
+                <p class="question" dir="auto">{{ q.texte }}</p>
+              }
+              @if (e.reponse; as r) {
+                <app-reponse [message]="r" />
+              }
+              <a routerLink="/assistant" class="bouton">{{ i18n.t('q_nouvelle') }}</a>
+            </section>
           }
-          @if (e.reponse; as r) {
-            <app-reponse [message]="r" />
-          }
-        </section>
+        </div>
+      } @else {
+        <app-suite [liste]="liste" />
       }
       @if (liste.elements()?.length === 0) {
         <app-avis>{{ i18n.t('hi_vide') }}</app-avis>
+        <a routerLink="/assistant" class="bouton">{{ i18n.t('q_nouvelle') }}</a>
       }
-      <app-suite [liste]="liste" />
     </div>
   `,
   styles: `
+    .archives {
+      display: grid;
+      gap: 24px;
+      align-items: start;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .carte {
+      max-height: 68vh;
+      overflow: auto;
+    }
+    button {
+      border-radius: 16px;
+      display: grid;
+      text-align: start;
+      justify-content: stretch;
+      padding: 0.75rem;
+    }
+    bdi {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 760px) {
+      .archives {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .carte {
+        max-height: 40vh;
+      }
+    }
     .echange {
       margin-bottom: 1rem;
     }
@@ -81,6 +134,16 @@ export class Historique implements OnDestroy {
   private readonly lecteur = inject(Lecteur);
   protected readonly liste = new Liste((page) => this.api.historique(page));
   protected readonly echanges = computed(() => echanges(this.liste.elements() ?? []));
+
+  private readonly choix = signal<number | null>(null);
+  protected readonly detail = computed(
+    () => this.echanges().find((e) => e.repere.id === this.choix()) ?? this.echanges()[0],
+  );
+  protected ouvrir(e: EchangeAncien): void {
+    this.lecteur.arreter();
+    this.choix.set(e.repere.id);
+    setTimeout(() => document.getElementById('detail')?.focus());
+  }
 
   ngOnDestroy(): void {
     this.lecteur.arreter();

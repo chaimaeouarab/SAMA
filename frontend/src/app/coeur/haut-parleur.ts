@@ -1,13 +1,26 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 /** Joue un son entier. Séparé pour pouvoir tester sans haut-parleur. */
 @Injectable({ providedIn: 'root' })
 export class HautParleur {
-  private readonly audio = new Audio();
+  private audio = new Audio();
+  readonly progression = signal(0);
+  private reprise = 0;
+
+  pause(): void {
+    this.reprise = this.audio.currentTime;
+    this.audio.pause();
+  }
 
   /** Se termine à la fin du son ou après [arreter]. */
   async jouer(adresse: string, volume: number, vitesse: number): Promise<void> {
-    this.audio.src = adresse;
+    const audio = (this.audio = new Audio(adresse));
+    audio.currentTime = this.reprise;
+    this.reprise = 0;
+    audio.ontimeupdate = () => {
+      if (audio === this.audio && audio.duration)
+        this.progression.set(audio.currentTime / audio.duration);
+    };
     this.audio.volume = volume;
     // Une nouvelle adresse remet la vitesse à « defaultPlaybackRate ».
     this.audio.defaultPlaybackRate = this.audio.playbackRate = vitesse;
@@ -19,6 +32,8 @@ export class HautParleur {
   }
 
   arreter(): void {
+    this.reprise = 0;
+    this.progression.set(0);
     this.audio.pause();
   }
 }

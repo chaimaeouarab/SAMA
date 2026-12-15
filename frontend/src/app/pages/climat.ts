@@ -107,7 +107,7 @@ import { Langues } from '../coeur/langues';
       background: #5b6b7c;
     }
     .choisie .barre {
-      background: var(--lime);
+      background: #205133;
       outline: 2px solid var(--ink);
     }
     .moyenne {
