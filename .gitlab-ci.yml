@@ -130,6 +130,7 @@ production:
     - sed -i -e 's/\r$//' -e '$a\' "$SSH_CLE_DEPLOIEMENT" "$SSH_HOTES_CONNUS"
     - |
       OPTIONS=(-i "$SSH_CLE_DEPLOIEMENT" -o IdentitiesOnly=yes -o BatchMode=yes
-               -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$SSH_HOTES_CONNUS")
+               -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$SSH_HOTES_CONNUS"
+               -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
       scp "${OPTIONS[@]}" "sama-$CI_COMMIT_SHA.tar.gz" "deploiement@$PROD_HOTE:/opt/sama/arrivees/"
       ssh "${OPTIONS[@]}" "deploiement@$PROD_HOTE" "sudo /usr/local/sbin/sama-deployer $CI_COMMIT_SHA"

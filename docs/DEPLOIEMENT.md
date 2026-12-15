@@ -662,6 +662,7 @@ et du mot de passe : perdus, plus aucune mise à jour n'est possible.
 | GitLab : erreur 502 | attendez 10 minutes, puis `sudo gitlab-ctl status` et `free -h`. Si besoin : `sudo gitlab-ctl restart` |
 | Tâche *stuck* ou *pending* | build-vm est éteinte, ou le runner n'a pas l'étiquette `sama` |
 | Tâche arrêtée avec `Killed`, `exit code 137` ou *Gradle daemon disappeared* | mémoire pleine. Vérifiez `free -h` (swap de 4 Go), redémarrez build-vm et relancez la tâche avec ↻ |
+| Job production bloqué en canceling, verrou resource_group toujours pris | Sur **build-vm**, `sudo systemctl restart gitlab-runner`, puis faites **Retry** sur le job. Vérifiez que l'ancien job est terminé avant de relancer. |
 | `Java heap space` ou `Metaspace` dans `apk` | sur build-vm, montez `-Xmx1280m` à `-Xmx1536m` dans `/home/gitlab-runner/.gradle/gradle.properties` |
 | `Host key verification failed` | `SSH_HOTES_CONNUS` : il faut `172.16.249.12 ssh-ed25519 AAAA…` sur une seule ligne |
 | Tâche `production` : `cp: cannot create regular file 'deploiement@/home/gitlab-runner/builds/.../PROD_HOTE:/opt/sama/arrivees/'` | `PROD_HOTE` est de type **File** : remettez **Variable** (8.1), puis relancez `production` avec ↻ |
