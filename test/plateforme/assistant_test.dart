@@ -105,15 +105,16 @@ void main() {
     expect(find.textContaining('455 mm'), findsOneWidget);
     expect(find.textContaining('vers le 15 novembre 2026'), findsOneWidget);
     expect(find.textContaining('6 sur 10'), findsOneWidget);
-    expect(find.textContaining('pas une garantie'), findsOneWidget);
-    // Texte clair sur fond vert : ce bouton a déjà été illisible.
+    expect(find.textContaining('pas une garantie'), findsNWidgets(2));
+    expect(find.textContaining('saisons passées'), findsOneWidget);
+    // Texte foncé sur fond doré : ce bouton a déjà été illisible.
     final texte = t.renderObject<RenderParagraph>(
       find.descendant(
         of: find.byKey(const Key('voix/api/v1/messages/2/audio')),
         matching: find.text('Arrêter la voix'),
       ),
     );
-    expect(texte.text.style!.color!.computeLuminance(), greaterThan(0.8));
+    expect(texte.text.style!.color!.computeLuminance(), lessThan(0.08));
     await appuyer(t, find.byKey(const Key('stop')));
     expect(find.byKey(const Key('stop')), findsNothing);
     expect(h.arrets, 1);

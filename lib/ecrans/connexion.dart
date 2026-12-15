@@ -21,7 +21,7 @@ class _ConnexionEcranState extends ConsumerState<ConnexionEcran> {
   final _nom = TextEditingController();
   final _telephone = TextEditingController();
   final _motDePasse = TextEditingController();
-  late bool _inscription = !ref.read(sessionExpireeProvider);
+  bool _inscription = false;
   bool _cache = true;
   bool _enCours = false;
   Panne? _panne;
@@ -72,7 +72,7 @@ class _ConnexionEcranState extends ConsumerState<ConnexionEcran> {
       errorMaxLines: 3,
       prefixIcon: Icon(icone),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: const Color(0xED081E13),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
     );
 
@@ -87,124 +87,141 @@ class _ConnexionEcranState extends ConsumerState<ConnexionEcran> {
               children: [
                 Row(
                   children: [
-                    const SamaLogo(height: 56),
-                    const Spacer(),
-                    IconButton(
-                      constraints: const BoxConstraints(
-                        minWidth: 56,
-                        minHeight: 56,
+                    const Flexible(child: SamaLogo(height: 34)),
+                    Flexible(
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          backgroundColor: const Color(0xbb041009),
+                        ),
+                        label: Text(t('change_language')),
+                        onPressed: () => showLanguageSheet(context, ref),
+                        icon: const Icon(Icons.translate),
                       ),
-                      tooltip: t('change_language'),
-                      onPressed: () => showLanguageSheet(context, ref),
-                      icon: const Icon(Icons.translate),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    t(_inscription ? 'creer_compte' : 'se_connecter'),
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                if (ref.watch(sessionExpireeProvider) && _panne == null) ...[
-                  Avis(t('session_finie'), icone: Icons.lock_clock),
-                  const SizedBox(height: 16),
-                ],
-                if (_inscription) ...[
-                  TextFormField(
-                    key: const Key('nom'),
-                    controller: _nom,
-                    maxLength: 100,
-                    textInputAction: TextInputAction.next,
-                    autofillHints: const [AutofillHints.name],
-                    decoration: champ('nom', Icons.person_outline),
-                    validator: (v) =>
-                        (v ?? '').trim().isEmpty ? t('nom_vide') : null,
-                  ),
-                  const SizedBox(height: 16),
-                ],
-                TextFormField(
-                  key: const Key('telephone'),
-                  controller: _telephone,
-                  keyboardType: TextInputType.phone,
-                  // Un numéro se lit de gauche à droite, même en arabe.
-                  textDirection: TextDirection.ltr,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const [AutofillHints.telephoneNumber],
-                  decoration: champ('telephone', Icons.phone_outlined),
-                  validator: (v) =>
-                      RegExp(r'^\+?[0-9]{9,15}$').hasMatch(_numero(v ?? ''))
-                      ? null
-                      : t('tel_faux'),
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  key: const Key('motDePasse'),
-                  controller: _motDePasse,
-                  obscureText: _cache,
-                  maxLength: 100,
-                  autofillHints: [
-                    _inscription
-                        ? AutofillHints.newPassword
-                        : AutofillHints.password,
-                  ],
-                  onFieldSubmitted: (_) => _valider(),
-                  decoration: champ('mot_de_passe', Icons.lock_outline)
-                      .copyWith(
-                        helperText: _inscription ? t('mdp_aide') : null,
-                        suffixIcon: IconButton(
-                          tooltip: t(_cache ? 'mdp_voir' : 'mdp_cacher'),
-                          onPressed: () => setState(() => _cache = !_cache),
-                          icon: Icon(
-                            _cache ? Icons.visibility : Icons.visibility_off,
+                const SizedBox(height: 88),
+                SamaCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          t(_inscription ? 'creer_compte' : 'se_connecter'),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      if (ref.watch(sessionExpireeProvider) &&
+                          _panne == null) ...[
+                        Avis(t('session_finie'), icone: Icons.lock_clock),
+                        const SizedBox(height: 16),
+                      ],
+                      if (_inscription) ...[
+                        TextFormField(
+                          key: const Key('nom'),
+                          controller: _nom,
+                          maxLength: 100,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: const [AutofillHints.name],
+                          decoration: champ('nom', Icons.person_outline),
+                          validator: (v) =>
+                              (v ?? '').trim().isEmpty ? t('nom_vide') : null,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                      TextFormField(
+                        key: const Key('telephone'),
+                        controller: _telephone,
+                        keyboardType: TextInputType.phone,
+                        // Un numéro se lit de gauche à droite, même en arabe.
+                        textDirection: TextDirection.ltr,
+                        textInputAction: TextInputAction.next,
+                        autofillHints: const [AutofillHints.telephoneNumber],
+                        decoration: champ('telephone', Icons.phone_outlined),
+                        validator: (v) =>
+                            RegExp(r'^\+?[0-9]{9,15}$')
+                                .hasMatch(_numero(v ?? ''))
+                            ? null
+                            : t('tel_faux'),
+                      ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        key: const Key('motDePasse'),
+                        controller: _motDePasse,
+                        obscureText: _cache,
+                        maxLength: 100,
+                        autofillHints: [
+                          _inscription
+                              ? AutofillHints.newPassword
+                              : AutofillHints.password,
+                        ],
+                        onFieldSubmitted: (_) => _valider(),
+                        decoration: champ('mot_de_passe', Icons.lock_outline)
+                            .copyWith(
+                              helperText: _inscription ? t('mdp_aide') : null,
+                              suffixIcon: IconButton(
+                                tooltip: t(_cache ? 'mdp_voir' : 'mdp_cacher'),
+                                onPressed: () =>
+                                    setState(() => _cache = !_cache),
+                                icon: Icon(
+                                  _cache
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                ),
+                              ),
+                            ),
+                        validator: (v) =>
+                            (v ?? '').length < 6 ? t('mdp_court') : null,
+                      ),
+                      const SizedBox(height: 20),
+                      if (_panne != null) ...[
+                        Avis(
+                          t('err_${_panne!.name}'),
+                          icone: Icons.error_outline,
+                          alerte: true,
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                      FilledButton.icon(
+                        key: const Key('valider'),
+                        onPressed: _enCours ? null : _valider,
+                        icon: _enCours
+                            ? const SizedBox.square(
+                                dimension: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3,
+                                ),
+                              )
+                            : Icon(
+                                _inscription ? Icons.person_add : Icons.login,
+                              ),
+                        label: Text(
+                          t(
+                            _enCours
+                                ? 'attente'
+                                : _inscription
+                                ? 'creer_compte'
+                                : 'se_connecter',
                           ),
                         ),
                       ),
-                  validator: (v) =>
-                      (v ?? '').length < 6 ? t('mdp_court') : null,
-                ),
-                const SizedBox(height: 20),
-                if (_panne != null) ...[
-                  Avis(
-                    t('err_${_panne!.name}'),
-                    icone: Icons.error_outline,
-                    alerte: true,
-                  ),
-                  const SizedBox(height: 16),
-                ],
-                FilledButton.icon(
-                  key: const Key('valider'),
-                  onPressed: _enCours ? null : _valider,
-                  icon: _enCours
-                      ? const SizedBox.square(
-                          dimension: 22,
-                          child: CircularProgressIndicator(strokeWidth: 3),
-                        )
-                      : Icon(_inscription ? Icons.person_add : Icons.login),
-                  label: Text(
-                    t(
-                      _enCours
-                          ? 'attente'
-                          : _inscription
-                          ? 'creer_compte'
-                          : 'se_connecter',
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  key: const Key('changer'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(56),
-                    shape: const StadiumBorder(),
-                  ),
-                  onPressed: _enCours ? null : _changer,
-                  child: Text(
-                    t(_inscription ? 'deja_compte' : 'pas_de_compte'),
-                    style: const TextStyle(fontSize: 16),
+                      const SizedBox(height: 12),
+                      OutlinedButton(
+                        key: const Key('changer'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(56),
+                          shape: const StadiumBorder(),
+                        ),
+                        onPressed: _enCours ? null : _changer,
+                        child: Text(
+                          t(_inscription ? 'deja_compte' : 'pas_de_compte'),
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

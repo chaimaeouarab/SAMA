@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/colors.dart';
 import '../widgets/common.dart';
+import '../widgets/language_sheet.dart';
+import '../state/settings.dart';
 import '../widgets/sama_logo.dart';
 import 'commun.dart';
 
@@ -31,26 +33,59 @@ class Cadre extends ConsumerWidget {
         children: [
           Container(
             width: double.infinity,
-            color: Colors.white,
+            color: Colors.transparent,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             alignment: AlignmentDirectional.centerStart,
-            child: const SamaLogo(height: 38),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Flexible(child: SamaLogo(height: 32)),
+                Flexible(
+                  child: TextButton(
+                    onPressed: () => showLanguageSheet(context, ref),
+                    child: Text(
+                      ref.watch(langProvider).label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+                Flexible(
+                  child: _Bouton(
+                    onglets.last,
+                    actif: chemin == onglets.last.chemin,
+                    ouvrir: () {
+                      if (chemin != onglets.last.chemin) auDepart();
+                      context.go(onglets.last.chemin);
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
           const BandeauHorsLigne(),
-          Expanded(child: child),
+          Expanded(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1440),
+                child: child,
+              ),
+            ),
+          ),
         ],
       ),
     ),
     bottomNavigationBar: Material(
-      color: Colors.white,
+      color: const Color(0xED081E13),
       elevation: 8,
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 74,
+          height: 52 + MediaQuery.textScalerOf(context).scale(14) * 2,
           child: Row(
             children: [
-              for (final o in onglets)
+              for (final o in onglets.take(4))
                 Expanded(
                   child: _Bouton(
                     o,
@@ -82,31 +117,37 @@ class _Bouton extends ConsumerWidget {
     child: InkWell(
       key: Key('onglet${onglet.chemin}'),
       onTap: ouvrir,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
-            decoration: BoxDecoration(
-              color: actif ? SamaColors.greenTint : null,
-              borderRadius: BorderRadius.circular(16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56, minWidth: 56),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+              decoration: BoxDecoration(
+                color: actif ? SamaColors.greenTint : null,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(
+                onglet.icone,
+                color: actif ? SamaColors.green : SamaColors.muted,
+              ),
             ),
-            child: Icon(
-              onglet.icone,
-              color: actif ? SamaColors.green : SamaColors.muted,
+            Text(
+              trOf(ref)(onglet.texte),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                height: 1.25,
+                fontSize: 13,
+                fontWeight: actif ? FontWeight.w600 : FontWeight.w500,
+                color: actif ? SamaColors.green : SamaColors.ink,
+              ),
             ),
-          ),
-          Text(
-            trOf(ref)(onglet.texte),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: actif ? FontWeight.w800 : FontWeight.w600,
-              color: actif ? SamaColors.green : SamaColors.ink,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );

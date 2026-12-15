@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:go_router/go_router.dart';
+
 import '../api/modeles.dart';
+import '../session/lecteur.dart';
 import '../session/donnees.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
-import 'assistant.dart';
+import '../widgets/scene.dart';
 import 'commun.dart';
 import 'reponse.dart';
 
@@ -23,7 +26,13 @@ class HistoriqueEcran extends ConsumerWidget {
       suite: ref.read(historiqueProvider.notifier).suite,
       vide: t('hi_vide'),
       lignes: (messages) => [
-        for (final e in echanges(messages)) _EchangeAncien(e.$1, e.$2),
+        if (messages.isEmpty)
+          FilledButton(
+            onPressed: () => context.go('/assistant'),
+            child: Text(t('q_nouvelle')),
+          ),
+        for (final (i, e) in echanges(messages).indexed)
+          _EchangeAncien(e.$1, e.$2, i == 0),
       ],
     );
   }
@@ -52,32 +61,48 @@ List<(MessageVue?, MessageVue?)> echanges(List<MessageVue> messages) {
 }
 
 class _EchangeAncien extends ConsumerWidget {
-  const _EchangeAncien(this.question, this.reponse);
+  const _EchangeAncien(this.question, this.reponse, this.ouvert);
+  final bool ouvert;
   final MessageVue? question;
   final MessageVue? reponse;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final date = (question ?? reponse)!.date;
+    final t = trOf(ref);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (date != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                dateLongue(date, ref.watch(langProvider)),
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SamaCard(
+        padding: const EdgeInsets.all(6),
+        child: ExpansionTile(
+          initiallyExpanded: ouvert,
+          onExpansionChanged: (visible) {
+            if (!visible &&
+                reponse?.audioUrl != null &&
+                ref.read(lecteurProvider).chemin == reponse?.audioUrl) {
+              ref.read(lecteurProvider.notifier).arreter();
+            }
+          },
+          leading: const Illustration('ai-sprout', taille: 44),
+          title: Text(
+            question?.texte ?? t('hi_titre'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          subtitle: date == null
+              ? null
+              : Text(dateLongue(date, ref.watch(langProvider))),
+          children: [
+            if (reponse != null) ReponseCarte(reponse!),
+            TextButton.icon(
+              onPressed: () {
+                ref.read(lecteurProvider.notifier).arreter();
+                context.go('/assistant');
+              },
+              icon: const Icon(Icons.add_comment_outlined),
+              label: Text(t('q_nouvelle')),
             ),
-          if (question != null) BulleQuestion(question!.texte),
-          if (reponse != null) ...[
-            const SizedBox(height: 10),
-            ReponseCarte(reponse!),
           ],
-        ],
+        ),
       ),
     );
   }

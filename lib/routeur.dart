@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/colors.dart';
+import 'widgets/scene.dart';
 import 'ecrans/activites.dart';
 import 'ecrans/assistant.dart';
 import 'ecrans/cadre.dart';
@@ -75,22 +77,38 @@ final routeurProvider = Provider<GoRouter>((ref) {
       return surOnglet ? null : _onglets.first.$1.chemin;
     },
     routes: [
-      GoRoute(path: _langue, builder: (_, _) => const LanguageScreen()),
+      GoRoute(path: _langue, builder: (_, _) => const PremierLancement()),
       GoRoute(
         path: _chargement,
-        builder: (_, _) =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (_, _) => const Center(child: CircularProgressIndicator()),
       ),
-      GoRoute(path: _connexion, builder: (_, _) => const ConnexionEcran()),
+      GoRoute(
+        path: _connexion,
+        builder: (_, _) => const Canopy('dew', child: ConnexionEcran()),
+      ),
       GoRoute(path: _position, builder: (_, _) => const PositionEcran()),
       ShellRoute(
-        builder: (_, state, child) => Cadre(
-          onglets: [for (final o in _onglets) o.$1],
-          chemin: state.uri.path,
-          // La voix d'une page ne continue pas sur la suivante.
-          auDepart: () => ref.read(lecteurProvider.notifier).arreter(),
-          child: child,
-        ),
+        builder: (_, state, child) {
+          final cadre = Cadre(
+            onglets: [for (final o in _onglets) o.$1],
+            chemin: state.uri.path,
+            // La voix d'une page ne continue pas sur la suivante.
+            auDepart: () => ref.read(lecteurProvider.notifier).arreter(),
+            child: child,
+          );
+          if (state.uri.path == '/accueil') return Canopy('hero', child: cadre);
+          return DecoratedBox(
+            decoration: const BoxDecoration(
+              color: SamaColors.bg,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xff0b2115), SamaColors.bg, Color(0xff071c14)],
+              ),
+            ),
+            child: cadre,
+          );
+        },
         routes: [
           for (final (o, ecran) in _onglets)
             GoRoute(path: o.chemin, builder: (_, _) => ecran),

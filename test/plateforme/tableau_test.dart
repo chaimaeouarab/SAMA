@@ -70,7 +70,7 @@ void main() {
     t,
   ) async {
     await lancer(t, s, coffre: coffreOuvert());
-    expect(find.text('Bonjour Test'), findsOneWidget);
+    expect(find.text('Salam, Test'), findsOneWidget);
     expect(find.textContaining('jusqu’au 8 décembre 2026'), findsOneWidget);
     expect(find.text('71 mm'), findsOneWidget);
     expect(find.text('Normale à cette date : 104 mm'), findsOneWidget);
@@ -80,8 +80,10 @@ void main() {
     expect(find.text('Orge'), findsOneWidget);
     expect(find.text('Semis · Blé tendre'), findsOneWidget);
     expect(find.textContaining('120 kg'), findsOneWidget);
-    expect(find.textContaining('NASA POWER'), findsOneWidget);
-    expect(find.textContaining('pas une garantie'), findsOneWidget);
+    expect(find.textContaining('NASA POWER'), findsNWidgets(2));
+    expect(find.textContaining('50 km'), findsOneWidget);
+    expect(find.textContaining('pas une garantie'), findsNWidgets(2));
+    expect(find.textContaining('saisons passées'), findsOneWidget);
   });
 
   testWidgets('compte neuf et été : états vides expliqués', (t) async {

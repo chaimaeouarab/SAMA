@@ -51,7 +51,7 @@ class Avis extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: alerte ? const Color(0xFFFBEDE4) : SamaColors.greenTint,
+        color: alerte ? const Color(0xFF491D1A) : SamaColors.greenTint,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(

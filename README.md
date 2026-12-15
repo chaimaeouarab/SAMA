@@ -59,3 +59,11 @@ SAMA was designed and directed by the team. We used **Claude Code (Anthropic)** 
 
 ## Privacy
 No accounts, no usage tracking, no keys in the code. Location is requested only when the user chooses it.
+
+## Polices de l’interface SAMA
+
+Les fichiers WOFF2 et TrueType de SAMA V4 sont servis localement. Aucun appel à Google Fonts.
+
+### SAMA V4
+
+Fraunces (romain et italique), DM Sans et Tajawal sont embarquées sous licence SIL OFL. Les licences sont dans frontend/public/v4/ et assets/design/v2/.

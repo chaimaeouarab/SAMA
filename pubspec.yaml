@@ -30,7 +30,25 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/design/v2/dm-sans-latin-wght-normal.ttf
+    - family: Fraunces
+      fonts:
+        - asset: assets/design/v2/fraunces-latin-wght-italic.ttf
+          style: italic
+        - asset: assets/design/v2/fraunces-latin-wght-normal.ttf
+    - family: Tajawal
+      fonts:
+        - asset: assets/design/v2/tajawal-arabic-400-normal.ttf
+          weight: 400
+        - asset: assets/design/v2/tajawal-arabic-500-normal.ttf
+          weight: 500
+        - asset: assets/design/v2/tajawal-arabic-700-normal.ttf
+          weight: 700
   assets:
+    - assets/design/v2/
     - assets/data/crops.json
     - assets/images/crops/barley.jpg
     - assets/images/brand/

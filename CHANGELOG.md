@@ -34,3 +34,9 @@
 - Étape 5, adaptation à un PC de 7,8 Go : VM de 3, 2 et 1,5 Go avec swap, GitLab, construction et services limités en mémoire, guide pour débutante sous VMware. APK pour téléphones ARM seulement (37,5 Mo au lieu de 57,5). Limites essayées sur le PC, pas sur de vraies VM.
 - Compréhension des questions : classifieur de sujet entraîné (4 langues, darija en lettres arabes et latines) à la place des mots-clés, questions proposées en boutons en cas de doute, réponses sur les saisons passées. Modèle figé ; test final synthétique : 93 bons sujets sur 100, 33 sur 40 en darija latine.
 - Étape 5 : déploiement réel fait sur les 3 VM, pipeline GitLab vert ; guide complété (types de variables, jeton d'accès).
+
+## 15 décembre 2026 — Refonte SAMA V4
+
+- Angular — écrans V4, conversations, historique, activités et saisie responsive.
+- Flutter — écrans V4, typographie embarquée, RTL et navigation adaptée au mobile.
+- Validation locale : build Angular, 51 tests web, `flutter analyze` sans remarque et 52 tests Flutter réussis.

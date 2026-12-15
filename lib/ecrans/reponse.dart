@@ -11,6 +11,7 @@ import '../data/crops_catalog.dart';
 import '../session/lecteur.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../widgets/scene.dart';
 import 'commun.dart';
 
 /// Noms des cultures dans les 4 langues, rangés par code (les mêmes codes que le backend).
@@ -76,7 +77,12 @@ class ConseilCarte extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.eco, color: SamaColors.green),
+              Illustration(switch (c.culture) {
+                'softwheat' || 'durumwheat' => 'wheat',
+                'barley' => 'barley',
+                'olive' => 'olive-tree',
+                _ => 'seedling',
+              }),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -168,11 +174,20 @@ class ReponseCarte extends ConsumerWidget {
             textDirection: langue.rtl ? TextDirection.rtl : TextDirection.ltr,
             child: SelectableText(
               message.texte,
-              style: const TextStyle(fontSize: 18, height: 1.5),
+              style: const TextStyle(
+                fontSize: 18,
+                height: 1.75,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
           const SizedBox(height: 12),
           BoutonVoix(message.audioUrl),
+          const SizedBox(height: 12),
+          Text(
+            trOf(ref)('source_court'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           if (message.conseil != null) ...[
             const SizedBox(height: 12),
             ConseilCarte(message.conseil!),
@@ -193,6 +208,7 @@ class BoutonVoix extends ConsumerWidget {
     final c = chemin;
     if (c == null) return Avis(t('sans_audio'), icone: Icons.volume_off);
     final l = ref.watch(lecteurProvider);
+    final h = ref.watch(hautParleurProvider);
     final ici = l.chemin == c && !l.panne;
     final n = ref.read(lecteurProvider.notifier);
     return Column(
@@ -200,6 +216,43 @@ class BoutonVoix extends ConsumerWidget {
         if (l.chemin == c && l.panne) ...[
           Avis(t('audio_panne'), icone: Icons.volume_off, alerte: true),
           const SizedBox(height: 10),
+        ],
+        if (ici && !l.charge && h is HautParleurReel) ...[
+          StreamBuilder<Duration>(
+            stream: h.positions,
+            builder: (context, snap) {
+              final total = h.duree?.inMilliseconds ?? 0;
+              final position = snap.data?.inMilliseconds ?? 0;
+              return total == 0
+                  ? const SizedBox.shrink()
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        for (var i = 0; i < 36; i++)
+                          Flexible(
+                            child: Container(
+                              width: 3,
+                              height: 5 + (i * 13 % 23).toDouble(),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(2),
+                                color: i * total < position * 36
+                                    ? SamaColors.green
+                                    : SamaColors.line,
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+            },
+          ),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: n.basculer,
+
+            icon: Icon(l.pause ? Icons.play_arrow : Icons.pause),
+            label: Text(t(l.pause ? 'ecouter' : 'pause_audio')),
+          ),
+          const SizedBox(height: 8),
         ],
         FilledButton.icon(
           key: Key('voix$c'),
@@ -209,7 +262,7 @@ class BoutonVoix extends ConsumerWidget {
                   dimension: 22,
                   child: CircularProgressIndicator(
                     strokeWidth: 3,
-                    color: Colors.white,
+                    color: Color(0xED081E13),
                   ),
                 )
               : Icon(ici ? Icons.stop : Icons.volume_up),

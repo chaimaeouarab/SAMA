@@ -16,7 +16,7 @@ class SamaCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.color = Colors.white,
+    this.color = const Color(0xED081E13),
   });
   final Widget child;
   final EdgeInsets padding;
@@ -27,7 +27,8 @@ class SamaCard extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: color,
-      borderRadius: BorderRadius.circular(22),
+      border: Border.all(color: SamaColors.line),
+      borderRadius: BorderRadius.circular(20),
       boxShadow: samaCardShadow,
     ),
     // A transparent Material gives ListTile/ExpansionTile their own ink surface above the coloured box.

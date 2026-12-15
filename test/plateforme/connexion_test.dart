@@ -14,16 +14,20 @@ Future<void> _remplir(WidgetTester t, {String? nom}) async {
 }
 
 void main() {
-  testWidgets('langue, puis inscription comme première page', (t) async {
+  testWidgets('langue, puis connexion et accès à l’inscription', (t) async {
     await lancer(t, FauxServeur(), langue: null);
+    await appuyer(t, find.byKey(const Key('commencer')));
     expect(find.text('Choisissez votre langue'), findsOneWidget);
     await appuyer(t, find.text('Français'));
+    expect(find.byKey(const Key('nom')), findsNothing);
+    await appuyer(t, find.byKey(const Key('changer')));
     expect(find.text('Créer un compte'), findsWidgets);
   });
 
   testWidgets('les champs faux sont expliqués, rien n’est envoyé', (t) async {
     final s = FauxServeur();
     await lancer(t, s);
+    await appuyer(t, find.byKey(const Key('changer')));
     await appuyer(t, _valider);
     expect(find.text('Écrivez votre nom'), findsOneWidget);
     expect(find.textContaining('Ce numéro n’est pas valide'), findsOneWidget);
@@ -36,6 +40,7 @@ void main() {
       ..reponses['POST /auth/inscription'] = (201, compteApi);
     final coffre = CoffreMemoire();
     await lancer(t, s, coffre: coffre);
+    await appuyer(t, find.byKey(const Key('changer')));
     await _remplir(t, nom: 'Test');
     expect(s.appels.first, 'POST /auth/inscription');
     expect(_valider, findsNothing);
@@ -47,6 +52,7 @@ void main() {
       ..reponses['POST /auth/inscription'] = (409, const <String, dynamic>{})
       ..reponses['POST /auth/connexion'] = (401, const <String, dynamic>{});
     await lancer(t, s);
+    await appuyer(t, find.byKey(const Key('changer')));
     await _remplir(t, nom: 'Test');
     expect(find.textContaining('a déjà un compte'), findsOneWidget);
     await appuyer(t, find.byKey(const Key('changer')));
@@ -58,6 +64,7 @@ void main() {
 
   testWidgets('sans réseau : message clair et formulaire gardé', (t) async {
     await lancer(t, FauxServeur()..coupe = true);
+    await appuyer(t, find.byKey(const Key('changer')));
     await _remplir(t, nom: 'Test');
     expect(find.textContaining('Vérifiez Internet'), findsOneWidget);
     expect(find.text('Test'), findsOneWidget);
@@ -65,6 +72,7 @@ void main() {
 
   testWidgets('darija : de droite à gauche', (t) async {
     await lancer(t, FauxServeur(), langue: 'dar');
+    await appuyer(t, find.byKey(const Key('changer')));
     expect(find.text('دير حساب جديد'), findsWidgets);
     expect(Directionality.of(t.element(_valider)), TextDirection.rtl);
   });

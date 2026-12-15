@@ -8,6 +8,7 @@ import '../core/strings.dart';
 import '../session/donnees.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../widgets/scene.dart';
 import 'activite_ligne.dart';
 import 'commun.dart';
 import 'reponse.dart';
@@ -75,7 +76,16 @@ class _Saison extends ConsumerWidget {
         ),
       ),
       SamaCard(
-        child: Column(children: [for (final a in activites) ActiviteLigne(a)]),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            border: BorderDirectional(
+              start: BorderSide(color: SamaColors.greenTint, width: 4),
+            ),
+          ),
+          child: Column(
+            children: [for (final a in activites) ActiviteLigne(a)],
+          ),
+        ),
       ),
       const SizedBox(height: 12),
     ],
@@ -144,7 +154,9 @@ class _AjoutActiviteEcranState extends ConsumerState<AjoutActiviteEcran> {
             children: [
               const Icon(Icons.check_circle, color: Colors.white),
               const SizedBox(width: 10),
-              Text(texte, style: const TextStyle(fontSize: 16)),
+              Expanded(
+                child: Text(texte, style: const TextStyle(fontSize: 16)),
+              ),
             ],
           ),
         ),
@@ -214,7 +226,7 @@ class _AjoutActiviteEcranState extends ConsumerState<AjoutActiviteEcran> {
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(56),
             alignment: AlignmentDirectional.centerStart,
-            backgroundColor: Colors.white,
+            backgroundColor: const Color(0xED081E13),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
@@ -228,11 +240,12 @@ class _AjoutActiviteEcranState extends ConsumerState<AjoutActiviteEcran> {
       labelStyle: const TextStyle(fontSize: 16),
       counterText: '',
       filled: true,
-      fillColor: Colors.white,
+      fillColor: const Color(0xED081E13),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
     );
 
     return Scaffold(
+      backgroundColor: SamaColors.bg,
       appBar: AppBar(title: Text(t('ac_ajouter'))),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -241,35 +254,64 @@ class _AjoutActiviteEcranState extends ConsumerState<AjoutActiviteEcran> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               titre('ac_quoi'),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final x in TypeActivite.values)
-                    ChoiceChip(
-                      key: Key(x.code),
-                      avatar: Icon(iconeActivite(x), color: SamaColors.green),
-                      // La coche remplacerait l'icône : le choix se voit au contour et au fond.
-                      showCheckmark: false,
-                      label: Text(t('ac_${x.code}')),
-                      labelStyle: TextStyle(
-                        fontSize: 17,
-                        color: SamaColors.ink,
-                        fontWeight: x == _type
-                            ? FontWeight.w800
-                            : FontWeight.w500,
-                      ),
-                      padding: const EdgeInsets.all(14),
-                      side: BorderSide(
-                        width: x == _type ? 3 : 1,
-                        color: x == _type ? SamaColors.green : SamaColors.muted,
-                      ),
-                      selectedColor: SamaColors.greenTint,
-                      backgroundColor: Colors.white,
-                      selected: x == _type,
-                      onSelected: (_) => setState(() => _type = x),
-                    ),
-                ],
+              LayoutBuilder(
+                builder: (context, box) {
+                  final deux =
+                      box.maxWidth >= 280 &&
+                      MediaQuery.textScalerOf(context).scale(16) < 24;
+                  return Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      for (final x in TypeActivite.values)
+                        SizedBox(
+                          width: deux ? (box.maxWidth - 10) / 2 : box.maxWidth,
+                          child: Semantics(
+                            selected: x == _type,
+                            child: OutlinedButton(
+                              key: Key(x.code),
+                              style: OutlinedButton.styleFrom(
+                                padding: const EdgeInsets.all(8),
+                                backgroundColor: x == _type
+                                    ? SamaColors.greenTint
+                                    : const Color(0xED081E13),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                side: BorderSide(
+                                  color: x == _type
+                                      ? SamaColors.ink
+                                      : SamaColors.line,
+                                ),
+                              ),
+                              onPressed: () => setState(() => _type = x),
+                              child: Column(
+                                children: [
+                                  Stack(
+                                    alignment: AlignmentDirectional.topEnd,
+                                    children: [
+                                      Center(
+                                        child: Illustration(
+                                          imageActivite(x),
+                                          taille: 76,
+                                        ),
+                                      ),
+                                      if (x == _type)
+                                        const Icon(Icons.check_circle),
+                                    ],
+                                  ),
+                                  Text(
+                                    t('ac_${x.code}'),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
               titre('ac_culture'),
               choix(

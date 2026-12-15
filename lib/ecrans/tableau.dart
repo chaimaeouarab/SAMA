@@ -11,6 +11,7 @@ import '../session/donnees.dart';
 import '../session/session.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../widgets/scene.dart';
 import 'activite_ligne.dart';
 import 'commun.dart';
 import 'reponse.dart';
@@ -21,7 +22,7 @@ class TableauEcran extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = ref.watch(langProvider);
+    final donnees = ref.watch(tableauProvider);
     final nom = ref.watch(sessionProvider).value?.nom ?? '';
     return RefreshIndicator(
       onRefresh: () async {
@@ -38,19 +39,52 @@ class TableauEcran extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            TitrePage(trf('tb_bonjour', l, [nom])),
+            const SizedBox(height: 158),
+            if (donnees.value case final d?)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.location_on_outlined,
+                      color: SamaColors.green,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        d.parcelle,
+                        style: const TextStyle(
+                          shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            Salutation(nom),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: FilledButton.icon(
                 key: const Key('versAssistant'),
                 onPressed: () => context.go('/assistant'),
-                icon: const Icon(Icons.forum),
+                iconAlignment: IconAlignment.end,
+                icon: const DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Color(0xff081e13),
+                    borderRadius: BorderRadius.all(Radius.circular(11)),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(7),
+                    child: Icon(Icons.north_east, color: Color(0xffffdb92)),
+                  ),
+                ),
                 label: Text(trOf(ref)('tb_question')),
               ),
             ),
             const SizedBox(height: 14),
             VueAsync(
-              valeur: ref.watch(tableauProvider),
+              valeur: donnees,
               reessayer: () => ref.invalidate(tableauProvider),
               contenu: (t) => Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -83,33 +117,15 @@ class _Contenu extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SamaCard(
-          child: Row(
-            children: [
-              const Icon(Icons.location_on, color: SamaColors.green, size: 30),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      t('tb_parcelle'),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    if (d.jusquAu != null)
-                      Text(
-                        trf('tb_jusquau', l, [dateLongue(d.jusquAu!, l)]),
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
         _Saison(d.enCours),
-        if (d.saisons.isNotEmpty) ...[const SizedBox(height: 12), _Climat(d)],
+        if (d.jusquAu != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              trf('tb_jusquau', l, [dateLongue(d.jusquAu!, l)]),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
         titre('tb_conseils'),
         if (d.conseils.isEmpty)
           Avis(t('tb_conseils_vide'))
@@ -119,6 +135,7 @@ class _Contenu extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: ConseilCarte(c),
             ),
+        if (d.saisons.isNotEmpty) ...[const SizedBox(height: 12), _Climat(d)],
         titre('ac_titre'),
         if (d.activites.isEmpty)
           Avis(t('ac_vide'))
@@ -129,6 +146,7 @@ class _Contenu extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: 16),
+        Text(t('source_court')),
         Text(t('tb_source'), style: const TextStyle(fontSize: 14)),
       ],
     );
@@ -160,7 +178,7 @@ class _Saison extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.water_drop, color: SamaColors.water),
+              const Illustration('rain', taille: 76),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -172,10 +190,10 @@ class _Saison extends ConsumerWidget {
           ),
           Text(
             '${s.pluie.round()} ${t('mm')}',
-            style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w800),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontSize: 36),
           ),
-          if (s.normale != null)
-            Text(trf('tb_normale', l, [s.normale!.round()])),
+          Text(trf('tb_normale', l, [s.normale?.round() ?? '—'])),
           if (texte != null)
             Row(
               children: [

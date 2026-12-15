@@ -7,7 +7,53 @@ import '../../state/settings.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/sama_logo.dart';
 
-/// First launch. A hero with a real crop photo and the logo, then four language cards
+class PremierLancement extends StatefulWidget {
+  const PremierLancement({super.key});
+  @override
+  State<PremierLancement> createState() => _PremierLancementState();
+}
+
+class _PremierLancementState extends State<PremierLancement> {
+  bool introduction = true;
+  @override
+  Widget build(BuildContext context) {
+    if (!introduction) return const LanguageScreen();
+    return Scaffold(
+      backgroundColor: SamaColors.bg,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SamaLogo(height: 38),
+              const SizedBox(height: 32),
+              Text(
+                'Du ciel à la terre',
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontSize: 44, fontFamily: 'Fraunces'),
+              ),
+              const Text(
+                'من السما للأرض ديالك',
+                textDirection: TextDirection.rtl,
+                style: TextStyle(fontFamily: 'Tajawal', fontSize: 24),
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                key: const Key('commencer'),
+                onPressed: () => setState(() => introduction = false),
+                icon: const Icon(Icons.north_east),
+                label: const Text('Commencer · بدا'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// First launch. Four language cards
 /// (each in its own script). Everything is shown in all four languages at once.
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
@@ -43,8 +89,9 @@ class LanguageScreen extends ConsumerWidget {
                             'اختار اللغة ديالك',
                             textDirection: TextDirection.rtl,
                             style: TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 30,
+                              fontFamily: "Tajawal",
+                              fontWeight: FontWeight.w600,
                               color: SamaColors.green,
                             ),
                           ),
@@ -95,80 +142,17 @@ class LanguageScreen extends ConsumerWidget {
 
 class _Hero extends StatelessWidget {
   const _Hero();
-
   @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(40)),
-      child: SizedBox(
-        height: 330,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              'assets/images/crops/barley.jpg',
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) =>
-                  const ColoredBox(color: SamaColors.green),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    SamaColors.green.withValues(alpha: 0.55),
-                    SamaColors.green.withValues(alpha: 0.82),
-                    SamaColors.green,
-                  ],
-                ),
-              ),
-            ),
-            SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(22, 16, 22, 22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // White logo straight on the photo: no background box.
-                    const FadeSlideIn(child: SamaLogo(height: 74, white: true)),
-                    const Spacer(),
-                    const FadeSlideIn(
-                      index: 1,
-                      child: Text(
-                        'The sky still tells us when to plant',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 30,
-                          height: 1.12,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    const FadeSlideIn(
-                      index: 2,
-                      child: Text(
-                        'السما كتقول لينا فاش نزرعو · Le ciel nous dit quand semer',
-                        style: TextStyle(
-                          color: Color(0xFFE3F0E8),
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const SafeArea(
+    bottom: false,
+    child: Column(
+      children: [
+        SizedBox(height: 16),
+        SamaLogo(height: 48),
+        SizedBox(height: 72),
+      ],
+    ),
+  );
 }
 
 class _LangCard extends ConsumerWidget {
@@ -182,7 +166,7 @@ class _LangCard extends ConsumerWidget {
       button: true,
       label: lang.label,
       child: Material(
-        color: Colors.white,
+        color: const Color(0xED081E13),
         elevation: 3,
         shadowColor: const Color(0x330C5A3B),
         borderRadius: BorderRadius.circular(26),
@@ -190,13 +174,14 @@ class _LangCard extends ConsumerWidget {
           borderRadius: BorderRadius.circular(26),
           onTap: () => ref.read(settingsProvider.notifier).setLang(lang),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 84),
+            constraints: const BoxConstraints(minHeight: 68),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(26),
-              border: Border.all(color: SamaColors.greenTint, width: 2),
+              border: Border.all(color: SamaColors.line, width: 1),
             ),
             child: Row(
+              textDirection: lang.rtl ? TextDirection.rtl : TextDirection.ltr,
               children: [
                 Container(
                   width: 52,
@@ -207,14 +192,14 @@ class _LangCard extends ConsumerWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [SamaColors.green2, SamaColors.green],
+                      colors: [SamaColors.green2, SamaColors.greenTint],
                     ),
                   ),
                   child: Text(
                     badge,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       fontSize: 19,
                     ),
                   ),
@@ -227,16 +212,19 @@ class _LangCard extends ConsumerWidget {
                     children: [
                       Text(
                         lang.label,
+                        textDirection: lang.rtl
+                            ? TextDirection.rtl
+                            : TextDirection.ltr,
                         style: const TextStyle(
                           fontSize: 25,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: SamaColors.green,
                         ),
                       ),
                       Text(
                         tr('lang_sub_${lang.code}', AppLang.en),
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 16,
                           color: SamaColors.muted,
                         ),
                       ),
@@ -271,7 +259,7 @@ class _TrustRow extends StatelessWidget {
           Text(
             t,
             style: const TextStyle(
-              fontSize: 12.5,
+              fontSize: 16,
               fontWeight: FontWeight.w700,
               color: SamaColors.green,
             ),

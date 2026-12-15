@@ -62,6 +62,7 @@ void main() {
     t,
   ) async {
     await lancer(t, FauxServeur(), langue: null);
+    await appuyer(t, find.byKey(const Key('commencer')));
     for (final l in AppLang.values) {
       expect(find.text(l.label), findsOneWidget);
     }

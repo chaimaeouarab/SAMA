@@ -31,7 +31,16 @@ class SamaApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'SAMA',
       debugShowCheckedModeBanner: false,
-      theme: samaTheme(),
+      theme: samaTheme(rtl: lang.rtl),
+      builder: (context, child) => ColoredBox(
+        color: const Color(0xff041009),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: child,
+          ),
+        ),
+      ),
       // Darija uses the Arabic locale, which mirrors the whole tree (RTL).
       locale: Locale(lang.localeCode),
       supportedLocales: const [Locale('ar'), Locale('en'), Locale('fr')],

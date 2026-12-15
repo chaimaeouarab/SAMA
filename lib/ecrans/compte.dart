@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/colors.dart';
 import '../session/session.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
@@ -27,10 +28,20 @@ class CompteEcran extends ConsumerWidget {
               children: [
                 if (compte != null)
                   SamaCard(
+                    color: SamaColors.greenTint,
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.person),
-                      title: Text(compte.nom),
+                      title: Text(
+                        compte.nom,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: const Color(0xffffdb92),
+                              fontStyle: ref.watch(langProvider).rtl
+                                  ? FontStyle.normal
+                                  : FontStyle.italic,
+                            ),
+                      ),
                       subtitle: Text(
                         compte.telephone,
                         textDirection: TextDirection.ltr,
@@ -66,27 +77,41 @@ class CompteEcran extends ConsumerWidget {
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.volume_up),
                         title: Text(t('volume')),
+                        trailing: Text(
+                          '${(reglages.volume * 100).round()} %',
+                          textDirection: TextDirection.ltr,
+                        ),
                       ),
-                      Slider(
-                        value: reglages.volume,
-                        onChanged: n.setVolume,
-                        semanticFormatterCallback: (v) =>
-                            '${t('volume')} ${(v * 100).round()} %',
+                      SizedBox(
+                        height: 56,
+                        child: Slider(
+                          value: reglages.volume,
+                          onChanged: n.setVolume,
+                          semanticFormatterCallback: (v) =>
+                              '${t('volume')} ${(v * 100).round()} %',
+                        ),
                       ),
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.speed),
                         title: Text(t('speed')),
+                        trailing: Text(
+                          '${reglages.speed.toStringAsFixed(1)} ×',
+                          textDirection: TextDirection.ltr,
+                        ),
                       ),
-                      Slider(
-                        value: reglages.speed,
-                        min: 0.7,
-                        max: 1.3,
-                        divisions: 6,
-                        label: reglages.speed.toStringAsFixed(1),
-                        onChanged: n.setSpeed,
-                        semanticFormatterCallback: (v) =>
-                            '${t('speed')} ${v.toStringAsFixed(1)}',
+                      SizedBox(
+                        height: 56,
+                        child: Slider(
+                          value: reglages.speed,
+                          min: 0.7,
+                          max: 1.3,
+                          divisions: 6,
+                          label: reglages.speed.toStringAsFixed(1),
+                          onChanged: n.setSpeed,
+                          semanticFormatterCallback: (v) =>
+                              '${t('speed')} ${v.toStringAsFixed(1)}',
+                        ),
                       ),
                     ],
                   ),
@@ -94,6 +119,7 @@ class CompteEcran extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Avis(t('re_apropos')),
                 const SizedBox(height: 8),
+                Text(t('source_court'), style: petit),
                 Text(t('tb_source'), style: petit),
                 const SizedBox(height: 20),
                 const BoutonDeconnexion(),

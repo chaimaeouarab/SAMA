@@ -5,14 +5,15 @@ import '../api/modeles.dart';
 import '../core/colors.dart';
 import '../state/settings.dart';
 import '../widgets/common.dart';
+import '../widgets/scene.dart';
 import 'commun.dart';
 import 'reponse.dart';
 
-IconData iconeActivite(TypeActivite t) => switch (t) {
-  TypeActivite.semis => Icons.grass,
-  TypeActivite.irrigation => Icons.water_drop,
-  TypeActivite.traitement => Icons.sanitizer,
-  TypeActivite.recolte => Icons.agriculture,
+String imageActivite(TypeActivite t) => switch (t) {
+  TypeActivite.semis => 'seeds',
+  TypeActivite.irrigation => 'watering-can',
+  TypeActivite.traitement => 'spray',
+  TypeActivite.recolte => 'harvest',
 };
 
 /// Le backend garde un nombre sans unité : l'application fixe une unité par type.
@@ -39,9 +40,9 @@ class ActiviteLigne extends ConsumerWidget {
         ? ''
         : ' · ${q == q.roundToDouble() ? q.round() : q} ${unite == null ? '' : t(unite)}';
     return ListTile(
-      contentPadding: EdgeInsets.zero,
+      contentPadding: const EdgeInsetsDirectional.only(start: 8),
       minTileHeight: 56,
-      leading: Icon(iconeActivite(a.type), color: SamaColors.green),
+      leading: Illustration(imageActivite(a.type), taille: 54),
       title: Text(
         '${t('ac_${a.type.code}')} · ${nomCulture(ref, a.culture)}',
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
