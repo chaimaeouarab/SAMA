@@ -6,8 +6,7 @@
 body {
   background:
     radial-gradient(ellipse at 12% 12%, #14553242, transparent 40%),
-    radial-gradient(ellipse at 90% 80%, #0d49332b, transparent 42%),
-    #041009;
+    radial-gradient(ellipse at 90% 80%, #0d49332b, transparent 42%), #041009;
   font-weight: 400;
 }
 
@@ -384,7 +383,9 @@ body header .onglets a {
   padding-inline: clamp(0.6rem, 1.2vw, 1.15rem);
   border-radius: 999px;
   font-weight: 500;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 body header .onglets a.ici,

@@ -577,9 +577,29 @@ const Map<String, List<String>> textes = {
   ],
   'n_menu': ['القائمة', 'القائمة الرئيسية', 'Main menu', 'Menu principal'],
   'pause_audio': ['وقف شوية', 'إيقاف مؤقت', 'Pause', 'Pause'],
-  'anim_pause': ['وقف الحركة ديال الصورة', 'إيقاف حركة الصورة', 'Stop the animation', 'Arrêter l’animation'],
-  'anim_reprendre': ['رجع الحركة ديال الصورة', 'تشغيل حركة الصورة', 'Play the animation', 'Relancer l’animation'],
+  'anim_pause': [
+    'وقف الحركة ديال الصورة',
+    'إيقاف حركة الصورة',
+    'Stop the animation',
+    'Arrêter l’animation',
+  ],
+  'anim_reprendre': [
+    'رجع الحركة ديال الصورة',
+    'تشغيل حركة الصورة',
+    'Play the animation',
+    'Relancer l’animation',
+  ],
   'tb_dernier': ['آخر نصيحة', 'آخر نصيحة', 'Latest advice', 'Dernier conseil'],
-  'tb_ma_culture': ['الزراعة اللي نصحاتك بيها سما', 'الزراعة التي نصحت بها سما', 'Crop suggested by SAMA', 'Culture conseillée'],
-  'source_court': ['NASA POWER · حسب المواسم اللي فاتو، ماشي ضمانة.', 'NASA POWER · حسب المواسم السابقة، وليس ضمانًا.', 'NASA POWER · based on past seasons, not a guarantee.', 'NASA POWER · d’après les saisons passées, ce n’est pas une garantie.'],
+  'tb_ma_culture': [
+    'الزراعة اللي نصحاتك بيها سما',
+    'الزراعة التي نصحت بها سما',
+    'Crop suggested by SAMA',
+    'Culture conseillée',
+  ],
+  'source_court': [
+    'NASA POWER · حسب المواسم اللي فاتو، ماشي ضمانة.',
+    'NASA POWER · حسب المواسم السابقة، وليس ضمانًا.',
+    'NASA POWER · based on past seasons, not a guarantee.',
+    'NASA POWER · d’après les saisons passées, ce n’est pas une garantie.',
+  ],
 };

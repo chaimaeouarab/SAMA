@@ -47,8 +47,19 @@ import { Suite } from './suite';
       <app-suite [liste]="liste" />
     </div>
     @if (ajoutOuvert()) {
-      <div class="voile" role="presentation" (click)="fermerAjout()" (keydown.escape)="fermerAjout()">
-        <section class="tiroir" role="dialog" aria-modal="true" aria-labelledby="titre-ajout" (click)="$event.stopPropagation()">
+      <div
+        class="voile"
+        role="presentation"
+        (click)="fermerAjout()"
+        (keydown.escape)="fermerAjout()"
+      >
+        <section
+          class="tiroir"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="titre-ajout"
+          (click)="$event.stopPropagation()"
+        >
           <div class="tiroir-entete">
             <h2 id="titre-ajout">{{ i18n.t('ac_ajouter') }}</h2>
             <button class="bouton clair fermer" type="button" autofocus (click)="fermerAjout()">
@@ -61,11 +72,27 @@ import { Suite } from './suite';
     }
   `,
   styles: `
-    :host { display: block; width: 100%; }
-    .pile { width: 100%; }
-    .frise { display: grid; grid-template-columns: 1fr; }
-    .filtre-saison { display: flex; align-items: center; gap: 0.75rem; width: fit-content; }
-    .filtre-saison select { min-height: 56px; min-width: 180px; }
+    :host {
+      display: block;
+      width: 100%;
+    }
+    .pile {
+      width: 100%;
+    }
+    .frise {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .filtre-saison {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: fit-content;
+    }
+    .filtre-saison select {
+      min-height: 56px;
+      min-width: 180px;
+    }
     .voile {
       position: fixed;
       inset: 0;
@@ -92,10 +119,23 @@ import { Suite } from './suite';
       gap: 1rem;
       margin-bottom: 1.25rem;
     }
-    .tiroir-entete h2 { margin: 0; }
-    .fermer { min-width: 56px; }
-    @keyframes entrer { from { transform: translateX(24px); opacity: 0.5; } }
-    @media (prefers-reduced-motion: reduce) { .tiroir { animation: none; } }
+    .tiroir-entete h2 {
+      margin: 0;
+    }
+    .fermer {
+      min-width: 56px;
+    }
+    @keyframes entrer {
+      from {
+        transform: translateX(24px);
+        opacity: 0.5;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tiroir {
+        animation: none;
+      }
+    }
   `,
 })
 export class Activites {

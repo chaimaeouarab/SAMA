@@ -12,7 +12,9 @@ import { Avis } from './avis';
   template: `
     @let l = liste();
     @if (l.enCours()) {
-      <p role="status" class="carte"><span class="chargement" aria-hidden="true"></span> {{ i18n.t('attente') }}</p>
+      <p role="status" class="carte">
+        <span class="chargement" aria-hidden="true"></span> {{ i18n.t('attente') }}
+      </p>
     } @else if (l.panne(); as p) {
       <app-avis [alerte]="true">{{ i18n.t(textePanne(p)) }}</app-avis>
       <button id="reessayer" type="button" class="bouton clair" (click)="l.suite()">
