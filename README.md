@@ -1,69 +1,77 @@
-# SAMA (سما): The sky still tells us when to plant
+# SAMA · سما
 
-> **This page describes the first version (NASA Space Apps). Its screens were removed on 13/12/2026 and stay in the Git history.** The current project (accounts, API, trained model, voice) is described in `CLAUDE.md`, `backend/README.md` and `ml/README.md`.
+**Agricultural advice for Moroccan farmers in Darija, Arabic, French and English.**
 
-**NASA Space Apps Challenge 2026, Meknès · Challenge: Field Shift: Adapting Farms with NASA Data**
+A farmer asks **« شنو نزرع هاد العام؟ »** ("What should I plant this year?"). SAMA uses the field location and daily NASA POWER records dating back to 1984 to compare crops and sowing dates. The farmer can read the answer or play it aloud.
 
-**Team: The Astravia**, Euromed University of Fes, Morocco
-Hajar Belghali (team leader) · Chaimae Ouarab · Houda Fattouh
+[Web app](frontend/) · [Flutter app](lib/) · [API setup](backend/README.md) · [Models and evaluation](ml/README.md) · [Deployment](docs/DEPLOIEMENT.md)
 
-SAMA is a mobile app that helps small farmers in Morocco decide **what to plant, how much water to plan for, when to act, and what risk to watch**. It turns 40 years of NASA POWER data (1984–2024) into clear answers, with the real seasons shown behind each one.
+## What farmers can do
 
-## Why
-Farmers decide before they know how the season will go. The NASA data that could help is in English, in technical tables. SAMA closes that gap.
+| Question | How SAMA helps |
+| --- | --- |
+| How wet has this season been? | Compare rainfall since 1 October with the historical average for the same period. |
+| When should I sow? | Check the usual sowing window and see when a recommendation applies to the next season. |
+| How much water should I plan for? | Review estimated crop water needs and the irrigation shortfall in millimetres and cubic metres per hectare. |
+| What did I do last season? | Review sowing, irrigation, treatment and harvest records by season, then revisit conversations and replay answers. |
 
-## How it works
-1. **Data:** NASA POWER daily data, 1984–2024, bundled for 15 locations. Audit: `docs/DATA_AUDIT.md`.
-2. **Water need:** FAO-56 Penman-Monteith ET0; crop need ETc = Kc × ET0.
-3. **Soil water:** daily balance, rainfed by default, optional irrigation.
-4. **Yield:** FAO-33 relative yield, 1 − Ky × (1 − ETa/ETc); a good season reaches 80% (adjustable).
-5. **Futures:** Monte-Carlo, 1,000 three-season futures from whole real seasons (fixed seed 42). "X in 10" means all three seasons are good.
+Both interfaces support right-to-left navigation, large labelled controls and adjustable speech speed and volume. Farmers type a question or choose a suggested one. The written answer remains available if speech synthesis is unavailable.
 
-See `docs/MODEL.md`. This is **not machine learning** and **not a weather forecast**.
+## Architecture
 
-## Features
-Farmer and Adviser modes · 32 crops · Time Machine (rotations) · Climate Shock Lab · Detective · Satellite Lens · "Why this advice?" · Darija, Arabic, French, English · GPS, search or map location.
+```mermaid
+flowchart LR
+    W[Angular] --> N[Nginx · HTTPS]
+    M[Flutter] --> N
+    N --> A[Spring Boot · Java 17]
+    A --> P[(PostgreSQL)]
+    A --> C[NASA POWER]
+    A --> I[FastAPI · Python]
+    I --> L[scikit-learn]
+    I --> T[Piper speech synthesis]
+```
 
-## Status: what works and what does not yet
-| Area | Status |
-|---|---|
-| Model, data, screens | Working. 112 automated tests pass. |
-| Offline | Works for the 15 bundled locations. New locations need internet once. |
-| Voice | Voice search, speaker buttons and a closed-vocabulary voice assistant exist. Audio clips are **not generated yet**, so the app shows the text instead. Speech recognition is not tested across devices. |
-| Satellite Lens map | Layer information and place comparison work. The base map needs a tile provider (`SAMA_TILE_URL`), not configured yet. |
-| Crop parameters | Provisional, to be verified (`docs/FAO_CHECKLIST.md`). |
-| NASA rainfall vs. local stations | Not compared yet. |
-| Darija and Arabic text | Drafts, awaiting native-speaker review. |
-| Field tests with farmers | Not done yet. |
+The [Spring Boot API](backend/) authenticates requests with JWT and manages field records, climate updates and conversations. The [Python service](ml/) classifies questions, computes recommendations and generates audio. Piper runs on the server with locally installed voices.
 
-## Limits
-Not a forecast and not a guarantee. NASA data is a grid cell, not a field sensor. The model is simple: no growing roots, no direct temperature effect on yield, seasons assumed independent.
+## How to interpret the results
 
-## Run it
+SAMA estimates crop water use with FAO-56 and relates water stress to relative yield with FAO-33. A logistic regression calibrates the crop assessment. The model defines a favourable season as a simulated relative yield of at least 80%. [NASA POWER](https://power.larc.nasa.gov/) provides gridded climate data. Conditions on a particular farm can differ from those of its grid cell.
+
+**These recommendations describe past seasons. They cannot predict the weather or guarantee a harvest.**
+
+In a [test of 100 synthetic questions](ml/rapport/intention_test_final.md), the topic classifier identified 93 topics correctly, requested clarification four times and made three incorrect classifications. It identified 33 of 40 Latin-script Darija questions correctly. Testing with farmers remains necessary. These figures measure question classification, not crop yield accuracy.
+
+## Run and test
+
+1. Start the [FastAPI service](ml/README.md) and install the optional Piper voices.
+2. Set up PostgreSQL and start the [Spring Boot API](backend/README.md). Keep credentials outside the repository.
+3. Run the client checks from the repository root with Flutter and Node.js installed.
+
 ```bash
 flutter pub get
-flutter run -d chrome
+flutter analyze
+flutter test
+cd frontend
+npm ci
+npm test -- --watch=false
+npm run build
 ```
-Tests: `flutter test` · Analysis: `flutter analyze`
 
-## Data and resources
-- NASA POWER: https://power.larc.nasa.gov/
-- NASA GIBS: https://nasa-gibs.github.io/gibs-api-docs/
-- FAO Irrigation and Drainage Papers 56 and 33
-- Flutter: https://flutter.dev
-- SpeechT5 Darija (planned voice): https://huggingface.co/spaces/HAMMALE/speecht5-darija
-- **Crop photos:** collected from public web sources. Owners and licences are not verified. Used for illustration in this competition prototype only. To be replaced with credited free-licence images (`docs/IMAGE_CREDITS.md`).
+## Delivery
 
-## AI use
-SAMA was designed and directed by the team. We used **Claude Code (Anthropic)** as a coding assistant; scientific design, data choices, testing and review were done by the team. Slide images were generated with Canva AI. Text drafts, including translations, were written with AI assistance.
+The [GitLab pipeline](.gitlab-ci.yml) runs on three virtual machines. `gitlab-vm` hosts the repository and schedules jobs. The runner on `build-vm` tests the API, Python service, Angular and Flutter before building the Android APK and release package. A manual job deploys to `prod-vm`. The GitHub repository is maintained separately from the GitLab deployment workflow.
 
-## Privacy
-No accounts, no usage tracking, no keys in the code. Location is requested only when the user chooses it.
+## Project background
 
-## Polices de l’interface SAMA
+SAMA began at NASA Space Apps Challenge 2026 in Meknès, Morocco, for *Field Shift: Adapting Farms with NASA Data*. The original prototype bundled data for selected locations. V4 adds accounts, field-specific climate records, a shared API and multilingual voice output.
 
-Les fichiers WOFF2 et TrueType de SAMA V4 sont servis localement. Aucun appel à Google Fonts.
+**Original team · The Astravia, Euromed University of Fes**  
+Hajar Belghali (team leader) · Chaimae Ouarab · Houda Fattouh
 
-### SAMA V4
+The team directed the original design, data selection, testing and review. Development used AI coding assistance, including Claude Code and Codex. AI tools also assisted with draft translations and presentation artwork.
 
-Fraunces (romain et italique), DM Sans et Tajawal sont embarquées sous licence SIL OFL. Les licences sont dans frontend/public/v4/ et assets/design/v2/.
+### Resources and licences
+
+- See [model and voice notes](ml/README.md) for training data, attribution and non-commercial use restrictions.
+- The original prototype used illustrative crop photographs with unverified licences. Verify rights before reuse.
+- Fraunces, DM Sans and Tajawal are bundled locally under the SIL Open Font License. See [web fonts](frontend/public/v4/) and [Flutter assets](assets/design/v2/).
